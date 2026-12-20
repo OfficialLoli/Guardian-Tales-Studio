@@ -16,7 +16,17 @@ window.projectFiles = (() => {
     if(!res.ok) throw Error(url+" HTTP "+res.status);
     try {return await res.json()} catch {throw Error("Ошибка JSON в "+url)}
   }
+  // Generated in the Pages artifact only.
+  async function publishedFolders(){
+    return json("folders.json");
+  }
+  async function indexed(root){
+    if(root==="items")indexedItems=true;
+    const index=await (fallback??=publishedFolders().catch(err=>{fallback=null;throw err}));
+    return index[root]||[];
+  }
   async function folders(root,inspect=false) {
+    if(!inspect && location.hostname.endsWith(".github.io"))return indexed(root);
     const url=new URL(root+"/",document.baseURI);
     try {
       const res=await fetch(url,{cache:"no-store"});
@@ -36,13 +46,11 @@ window.projectFiles = (() => {
       }
     }catch(err){console.warn(root,err)}
     if(inspect)return null;
-    if(root==="items")manualItems=true;
-    const backup=await (fallback ??= json("folders.json"));
-    return backup[root]||[];
+    return indexed(root);
   }
   // Directory names determine storage only. Item IDs remain global.
   const paths=new Map();
-  let manualItems=false;
+  let indexedItems=false;
   function discoverItems(){
     return once(names,"items",async()=>{
       await categories();
@@ -59,13 +67,13 @@ window.projectFiles = (() => {
       const groupsInUse=roots.filter(name=>groups.has(name));
       for(const name of roots)if(!groups.has(name))add(name);
       const listings=await Promise.all(groupsInUse.map(async name=>{
-        if(manualItems)return null;
+        if(indexedItems)return null;
         return folders("items/"+name,true);
       }));
       groupsInUse.forEach((name,i)=>{
         const dir=listings[i];
         if(!dir){
-          if(manualItems)add(name);
+          if(indexedItems)add(name);
           else throw Error("Недоступен каталог items/"+name);
           return;
         }
