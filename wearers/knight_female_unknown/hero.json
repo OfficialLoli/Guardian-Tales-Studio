@@ -1,6 +1,0 @@
-{
-  "name": "Рыцарь",
-  "model": "media/models/knight_female_unknown/knight_female_unknown.json",
-  "helmet": "media/ui/helmet.png",
-  "mask": "M10 19 L17 11 H26 L38 19 L47 39 L64 29 H114 L121 36 V58 H116 V84 H121 V103 H115 V106 H75 L69 103 H56 L49 99 H36 L31 94 V87 H38 V46 L32 37 L16 40 L10 34 Z"
-}

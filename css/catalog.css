@@ -656,7 +656,7 @@ select {
 .air8 {
   width: 3.8em;
   height: 4.2em;
-  background: #3276bf url(../media/ui/air.png) center/70% auto no-repeat;
+  background: #3276bf url(../media/ui/air_item.png) center/120% auto no-repeat;
   float: left;
   margin-right: 0.8em;
 }
@@ -1053,3 +1053,70 @@ select {
 .reference10 section .rank-medal img+img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:1.05em}
 .skill-row .hex.groggy .coop-locked{opacity:.55}
 .skill-row .hex.groggy:has(.coop-locked)::before{background:#282f44}
+
+/* Put the character origin on the pedestal near the middle of the stage. */
+.stage10 .costume-stage { position:absolute; bottom:50%; transform:translateY(20%); }
+.stage10 .costume-stage:before { top:42% }
+#equipment.large8 .model8.equipped { container-type:size }
+#equipment.large8 .model8.equipped canvas {
+  height:min(87cqh,71cqw);
+  top:auto;
+  bottom:2%;
+}
+
+/* Costume wearers */
+#equipment.cost10 .costume-users {
+  container-type:inline-size;
+  padding:0;
+  background:#26303c;
+}
+#equipment.cost10 .costume-users header {
+  background:#2b374f;
+  padding:.58em .35em;
+  font:400 clamp(12px,4.45cqw,30px)/1.25 Arial,sans-serif;
+  color:#c5d5e9;
+}
+#equipment.cost10 .costume-users :is(.wearer12,section) {
+  box-sizing:border-box;
+  width:95.6%;
+  padding:3.9% 2.8%;
+  margin:2.2%;
+  align-items:flex-start;
+  font:400 clamp(12px,5cqw,32px)/1.32 Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+#equipment.cost10 .costume-users small {
+  display:inline-block;
+  margin-top:.2em;
+  font-size:.89em;
+  color:#b2c3da;
+}
+.costume-users .face10 {
+  width:27.3%;
+  margin-right:4.1%;
+  background:linear-gradient(#596474 62%,#ac7623 88%,#f4ab13);
+  box-shadow:inset 0 0 0 2px #d3e2fc4d;
+}
+.costume-users .mini :is(canvas,img) { transform:scaleX(-1) }
+.costume-users .mini canvas { width:133%;height:133%;inset:-16.5% }
+.costume-users .mini:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 62%,#ac6c18a1 86%,#ffb613e6);
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 2px #deecff38;
+}
+.costume-users .mini b {
+  display:flex;
+  justify-content:center;
+  z-index:1;
+  bottom:4%;
+  height:18%;
+}
+.costume-users .mini b i {
+  width:16%;
+  margin-inline:-3%;
+  background:url(../assets/ui/herostar_gold_on.png) center/100% 100% no-repeat;
+  image-rendering:auto;
+}

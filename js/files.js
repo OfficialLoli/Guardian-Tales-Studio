@@ -16,29 +16,71 @@ window.projectFiles = (() => {
     if(!res.ok) throw Error(url+" HTTP "+res.status);
     try {return await res.json()} catch {throw Error("Ошибка JSON в "+url)}
   }
-  async function folders(root) {
+  async function folders(root,inspect=false) {
     const url=new URL(root+"/",document.baseURI);
     try {
       const res=await fetch(url,{cache:"no-store"});
       if(res.ok && res.headers.get("content-type")?.includes("text/html")){
         const html=new DOMParser().parseFromString(await res.text(),"text/html");
         const ids=new Set();
+        let own=false;
         for(const a of html.querySelectorAll("a[href]")){
           const u=new URL(a.getAttribute("href"),url);
           if(u.origin!==url.origin||!u.pathname.startsWith(url.pathname))continue;
           const name=decodeURIComponent(u.pathname.slice(url.pathname.length)).replace(/\/$/,"");
+          if(name==="item.json")own=true;
           if(/^[a-zA-Z0-9-][a-zA-Z0-9_.-]*$/.test(name) &&
              (u.pathname.endsWith("/")||a.matches(".icon-directory,.directory")||!name.includes(".")))ids.add(name);
         }
-        if(ids.size||html.querySelector('#files')||html.title.startsWith('Directory listing'))return [...ids].sort();
+        if(own||ids.size||html.querySelector('#files')||html.title.startsWith('Directory listing'))return inspect?{own,children:[...ids].sort()}:[...ids].sort();
       }
     }catch(err){console.warn(root,err)}
+    if(inspect)return null;
+    if(root==="items")manualItems=true;
     const backup=await (fallback ??= json("folders.json"));
     return backup[root]||[];
   }
+  // Directory names determine storage only. Item IDs remain global.
+  const paths=new Map();
+  let manualItems=false;
+  function discoverItems(){
+    return once(names,"items",async()=>{
+      await categories();
+      const groups=new Set(store.categories.map(c=>c.id));
+      const roots=await folders("items");
+      const found=new Map();
+      function add(path){
+        if(!/^[a-zA-Z0-9-][a-zA-Z0-9_.-]*(?:\/[a-zA-Z0-9-][a-zA-Z0-9_.-]*)?$/.test(path))return;
+        const id=path.split("/").pop();
+        const old=found.get(id);
+        if(old&&old!==path)throw Error("Повтор ID: items/"+old+" и items/"+path);
+        found.set(id,path);
+      }
+      const groupsInUse=roots.filter(name=>groups.has(name));
+      for(const name of roots)if(!groups.has(name))add(name);
+      const listings=await Promise.all(groupsInUse.map(async name=>{
+        if(manualItems)return null;
+        return folders("items/"+name,true);
+      }));
+      groupsInUse.forEach((name,i)=>{
+        const dir=listings[i];
+        if(!dir){
+          if(manualItems)add(name);
+          else throw Error("Недоступен каталог items/"+name);
+          return;
+        }
+        if(dir.own)add(name);
+        for(const child of dir.children)add(name+"/"+child);
+      });
+      for(const [id,path] of found)paths.set(id,"items/"+path+"/");
+      return [...found.keys()].sort();
+    });
+  }
   function relative(path,v){return v?.startsWith("./")?path+v.slice(2):v}
   async function row(root,id,file){
-    const path=root+"/"+id+"/";
+    if(root==="items")await discoverItems();
+    const path=root==="items"?paths.get(id):root+"/"+id+"/";
+    if(!path)throw Error("Предмет не найден: "+id);
     const data=await json(path+file);
     for(const key of ["model","face","helmet","art","bg"])if(data[key])data[key]=relative(path,data[key]);
     return {...data,id,path};
@@ -71,7 +113,7 @@ window.projectFiles = (() => {
     if(!cache.has(key))cache.set(key,Promise.resolve().then(job).catch(err=>{cache.delete(key);throw err}));
     return cache.get(key);
   }
-  function ids(root){return once(names,root,()=>folders(root))}
+  function ids(root){if(root==="items")return discoverItems();return once(names,root,()=>folders(root))}
   function script(src){
     return new Promise((resolve,reject)=>{
       const tag=document.createElement("script");

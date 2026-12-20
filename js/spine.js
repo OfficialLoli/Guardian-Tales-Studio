@@ -215,7 +215,8 @@ window.GTStage = (() => {
       await helmet.decode();
     }
     const mounts=settings.mounts||[settings];
-    let span=settings.span||92, frame12=null;
+    const camera=settings.camera;
+    let span=camera?.span||settings.span||92, frame12=null;
     if(held)await held.decode();
     let prev=performance.now()-32;
     function update(now){
@@ -228,9 +229,9 @@ window.GTStage = (() => {
         if(spriteRenderer.width!==size)spriteRenderer.resize(size,size);
         rig.update(dt);
         const order=rig.skeleton.drawOrder;
-        const cx=skin==6?.52:.48,cy=settings.baseline??.71;
+        const cx=camera?.x??(skin==6?.52:.48),cy=camera?.y??settings.baseline??.71;
         const parts=[];
-        if(!held&&!frame12){
+        if(!held&&!frame12&&!camera){
           const b=rig.getLocalBounds();
           if(Number.isFinite(b.width+b.height)){
             span=Math.max(span,-b.x/(cx-.04),(b.x+b.width)/(.96-cx),
@@ -242,6 +243,18 @@ window.GTStage = (() => {
             const slot=rig.skeleton.findSlot(m.slot||m.bone);
             const bone=rig.skeleton.findBone(m.bone||m.slot)||slot?.bone;
             if(!bone||!slot)throw Error("Spine slot: "+(m.slot||m.bone));
+            // Local PNG grip in the animated slot. Keep the camera independent of the blade.
+            if(m.grip){
+              const {a,b,c,d}=bone.matrix;
+              const [dx,dy]=m.shift||[0,0];
+              const w=held.naturalWidth*(m.scale??1),h=held.naturalHeight*(m.scale??1);
+              const target=m.beforeSlot && rig.skeleton.findSlot(m.beforeSlot);
+              const index=m.layer==="front"?order.length:m.layer==="back"?0:order.indexOf(target||slot);
+              parts.push({index,x:bone.worldX+dx,y:dy-bone.worldY,
+                a:(m.angle??45)*Math.PI/180, matrix:[a,-b,-c,d],
+                left:-w*m.grip[0],top:-h*m.grip[1],w,h});
+              continue;
+            }
             const factor=64*m.scale/Math.max(held.naturalWidth,held.naturalHeight);
             const w=held.naturalWidth*factor,h=held.naturalHeight*factor;
             const x=bone.worldX+64*(m.offsetX||0),y=64*(m.offsetY||0)-bone.worldY;
@@ -274,8 +287,16 @@ window.GTStage = (() => {
               if(rows[y]>1){top=y;gap=0}
               else if(++gap>size*.022&&y1-top>size*.09)break;
             }
-            const zoom=Math.min(.45*size/(y1-top+1),.745*size/(y1-y0+1),.90*size/(x1-x0+1));
-            frame12={x:.5+(cx-(x0+x1)/(2*size))*zoom,y:.8+(cy-y1/size)*zoom};
+            // Centre the grounded body. Detached effects only constrain the safe margins.
+            let lo=size,hi=0;
+            for(let y=top;y<=y1;y++)for(let x=x0;x<=x1;x++){
+              if(rgba[(y*size+x)*4+3]<45)continue;
+              lo=Math.min(lo,x);hi=Math.max(hi,x);
+            }
+            const center=(lo+hi+1)/2;
+            const zoom=Math.min(.45*size/(y1-top+1),.745*size/(y1-y0+1),
+              .45*size/Math.max(center-x0,x1+1-center));
+            frame12={x:.5+(cx-center/size)*zoom,y:.8+(cy-y1/size)*zoom};
             span/=zoom;
           }
           ctx.clearRect(0,0,size,size);
@@ -292,12 +313,13 @@ window.GTStage = (() => {
           layers.forEach((c,i)=>c.renderable=enabled[i]&&i>=start&&i<end);
           spriteRenderer.render(rig);
           ctx.drawImage(spriteRenderer.view,0,0);
-          start=end+1;
+          start=end;
         }
         try{
           for(let i=0;i<=order.length;i++){
             if(helmet&&order[i]?.data.name==="[base]head"){
               pass(i);
+              start=i+1;
               const bone=order[i].bone;
               ctx.save();
               ctx.translate(rig.x+unit*(bone.worldX-19),rig.y-unit*(bone.worldY+26));
@@ -307,9 +329,10 @@ window.GTStage = (() => {
               ctx.restore();
             }
             for(const part of parts)if(part.index===i){
-              if(start<=i)pass(i);
+              if(start<i)pass(i);
               ctx.save();
               ctx.translate(rig.x+unit*part.x,rig.y+unit*part.y);
+              if(part.matrix)ctx.transform(...part.matrix,0,0);
               ctx.rotate(part.a);
               ctx.drawImage(held,part.left*unit,part.top*unit,part.w*unit,part.h*unit);
               ctx.restore();

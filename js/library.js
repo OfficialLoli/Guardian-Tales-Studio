@@ -116,7 +116,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       if(!data.model){fallback();return}
       const src=data.model.startsWith("./")?item.path+data.model.slice(2):data.model;
       await GTStage.dress(box,src,{loop:data.loop||"idle_side",tracks:data.tracks,skin:data.skin,
-        span:data.span||85,normalize:!data.span&&item.category==="hero_skin",baseline:.8,mounts:[]});
+        camera:data.camera,span:data.span||85,normalize:!data.camera&&!data.span,baseline:.8,mounts:[]});
     }catch(err){
       console.warn("Не удалось открыть чиби",item.path,err);
       fallback();
@@ -128,23 +128,23 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     const pic=f=>`<img src="${esc(it.path+f)}" alt="">`;
     if(skinType(c)){
       const wp=c==="costume_wp";
-      const model='<div class="doll10"></div>';
+      const model=wp?'<div class="doll10"></div>':'<div class="doll10 costume-stage"></div>';
       const users=wp?[{name:category(it.kind)}]:(it.wearers||[]).map(id=>{
         const card=GTKnowledge.find(h=>h.id===id)||GTKnowledge.find(h=>h.id===id.replace(/_[1-6]$/,""));
         if(!card)return {...content.wearers[id],id:null};
         const stars=card.stars||3;
         return {id:card.id,stars,name:card.name,face:card["character-icon"],
-          role:card.rarityLabel||(["","Обычный герой","Редкий герой","Уникальный герой"][stars]||"Герой")};
+          role:card.rarityLabel||(["","Обычный Герой","Редкий Герой","Уникальный Герой"][stars]||"Герой")};
       });
       function wearer(u){
         if(!u.id)return `<section>${u.face?`<img class="face10" src="${esc(u.face)}" alt="">`:""}${esc(u.name)}<br><small>${esc(u.role||"")}</small></section>`;
         return `<button class="wearer12" data-person="${esc(u.id)}">
-          <span class="face10 mini"><img src="${esc(u.face)}" alt=""><canvas data-person="${esc(u.id)}" data-skin="${u.stars}"></canvas><b>${"★".repeat(u.stars)}</b></span>
+          <span class="face10 mini"><img src="${esc(u.face)}" alt=""><canvas data-person="${esc(u.id)}" data-skin="${u.stars}"></canvas><b aria-label="${u.stars} ★">${'<i></i>'.repeat(u.stars)}</b></span>
           <span>${esc(u.name)}<br><small>${esc(u.role)}</small></span></button>`;
       }
       show10(`<article><header>Инфо о костюме</header><div class="costbody"><div class="stage10 ${art?"art10":""}">${art?`<div class="live-art live-gallery" style="background-image:url('${esc(it.bg)}')"></div>`:model}
         ${it.art?'<button data-switch aria-label="Сменить вид">⇆</button>':""}<p>${name}<br><small>${(it.type?esc(it.type):"")||(c==="portrait_skin"?"Специальный костюм":category(c))}</small></p></div>
-        <aside><header>${wp?"Надетая экипировка":"Используемые герои"}</header>${users.map(wearer).join("")}</aside></div></article>`,"cost10","Инфо о костюме");
+        <aside class="${wp?'':'costume-users'}"><header>${wp?"Надетая экипировка":"Используемые герои"}</header>${users.map(wearer).join("")}</aside></div></article>`,"cost10","Инфо о костюме");
       for(const link of dialog.querySelectorAll("button[data-person]")){
         link.onclick=()=>{fromHero=true;dialog.close();openHero(link.dataset.person)};
       }
@@ -224,17 +224,48 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       `<div class="library8"><section><nav>${button("Предмет", "items", !state.collection ? "on" : "")}${button("Коллекция", "sets", state.collection ? "on" : "")}</nav>${body}</section>${side}</div>`
     );
   }
+  // Only paired formatting tags are interpreted. All author text stays escaped.
+  function newsText(value) {
+    const input=String(value??"");
+    const rules={
+      b:"font-weight:700", i:"font-style:italic", u:"text-decoration:underline",
+      mark:"background:#ffdb70;color:#17243a;border-radius:0.15em",
+      big:"font-size:1.25em", small:"font-size:0.85em"
+    };
+    const tags=/\[(\/)?(b|i|u|mark|big|small|size|color)(?:=([^\]\r\n]*))?\]/gi;
+    const out=[], stack=[];
+    let cursor=0;
+    for(const m of input.matchAll(tags)){
+      const [raw,close,key,arg]=m, name=key.toLowerCase();
+      out.push(esc(input.slice(cursor,m.index)));
+      cursor=m.index+raw.length;
+      const top=stack[stack.length-1];
+      if(close && arg===undefined && top?.name===name){
+        stack.pop();
+        out[top.index]='<span style="'+top.style+'">';
+        out.push('</span>');
+        continue;
+      }
+      let style=arg===undefined ? rules[name] : null;
+      if(name==='size' && /^\d{2}$/.test(arg) && +arg>=10 && +arg<=48)style='font-size:'+arg+'px';
+      if(name==='color' && /^#[0-9a-f]{6}$/i.test(arg))style='color:'+arg;
+      if(!close && style)stack.push({name,index:out.length,style});
+      out.push(esc(raw));
+    }
+    out.push(esc(input.slice(cursor)));
+    return out.join("");
+  }
   function feed() {
     const n = news.find((n) => n.id === state.post);
     const start = header("Новости Loli Group");
     if (!n)
       return (
         start +
-        `<section class="feed8 libscroll">${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img loading="lazy" decoding="async" style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${esc(p.title)}</b><small>${esc(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
+        `<section class="feed8 libscroll">${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img loading="lazy" decoding="async" style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${newsText(p.title)}</b><small>${newsText(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
       );
     return (
       start +
-      `<section class="feed8 libscroll reading8"><h2>${esc(n.title)}</h2>${n.blocks.map((block, j) => `<article><small>Loli Group GT</small><p>${esc(block.text || "")}</p><div>${(block.images || []).map((f, k) => button(`<img loading="lazy" decoding="async" src="${esc(n.path + f)}" alt="Иллюстрация ${k + 1}">`, "zoom:" + j + ":" + k)).join("")}</div></article>`).join("")}</section>`
+      `<section class="feed8 libscroll reading8"><h2>${newsText(n.title)}</h2>${n.blocks.map((block, j) => `<article><small>Loli Group GT</small><p>${newsText(block.text || "")}</p><div>${(block.images || []).map((f, k) => button(`<img loading="lazy" decoding="async" src="${esc(n.path + f)}" alt="Иллюстрация ${k + 1}">`, "zoom:" + j + ":" + k)).join("")}</div></article>`).join("")}</section>`
     );
   }
   let current,
@@ -264,8 +295,8 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
         ? `<span class="air8"></span><b>${esc(it.skill)} Ур.${effect.level}</b><p>ATK: DPS <strong>${effect.power}%</strong><br>Время восстановления: ${esc(effect.cooldown)} сек</p><p>${esc(it.effect)}</p>`
         : "";
   }
-  let activeProfile,activeSkin;
-  async function inspect(id, profile = null, skin = 5) {
+  let activeProfile,activeSkin,activeHero;
+  async function inspect(id, profile = null, skin = null, heroId = null) {
     const token = ++revision;
     let it=byId.get(id);
     if(!it)return;
@@ -279,7 +310,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       show10("<article><header>Ошибка чтения</header><p>"+esc(error.message)+"</p></article>","reference10","Ошибка чтения");
       return;
     }
-    activeProfile=profile;activeSkin=skin;
+    activeProfile=profile;activeSkin=skin;activeHero=heroId;
     current = it;
     dialog.dataset.file=it.path+"item.json";
     position = 0;
@@ -296,7 +327,9 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     if(it.pose){
       if(!profile&&it.hero)profile=(await loadHero(it.hero))?.profile;
       if(!profile||token!==revision||!dialog.open)return;
-      await GTStage.preview(box,profile,skin,it.pose);
+      const pose={...it.pose,...it.pose.byHero?.[heroId||it.hero]};
+      const stage=skin??pose.previewSkin??5;
+      await GTStage.preview(box,profile,stage,{...pose,...pose.bySkin?.[stage]});
     }else if(it.attachment){
       box.querySelector(".held").hidden=true;
       dress10(box,it,it.category);
@@ -321,7 +354,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
         position,
         Math.max(0, (current.levels?.length || 1) - 1),
       );
-      inspect(current.id, activeProfile, activeSkin);
+      inspect(current.id, activeProfile, activeSkin, activeHero);
     }
     if (b.dataset.pos !== undefined) {
       position = Number(b.dataset.pos);

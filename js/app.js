@@ -303,14 +303,30 @@ projectFiles.ready.then(() => {
     state[state.mode === "coop" ? "coopIndex" : "stage"] =
       rowsFor(a).indexOf(next);
   }
-  function skillIcon(i, row) {
-    if (i === 3 && !row.awake)
-      return state.mode === "coop"
+  function boundSkills(a,row){
+    if(row.skills)return ["leader","normalAttack","special","chain"].map(key=>row.skills[key]);
+    // Compatibility for profiles using the older shared arrays.
+    return (a.skills||[]).map(([,name,text,min],i)=>{
+      const locked=i===3&&!row.awake||i===2&&row.stars<5;
+      const mode=Object.keys(a.leaderModes||{})[state.mode==="coop"?2:0];
+      return {name,visible:i===2||row.stars>=min,locked,
+        lockReason:i===2?"Необходимо улучшить до 5 класса":"Необходимо изучить Пробуждение",
+        description:i===0&&mode?a.leaderModes[mode]:i===2&&row.stars===5?text.replace("30%","25%"):text.replace(/ Авиа → Ранен\.$/,""),
+        mode,otherModes:a.leaderModes,icon:state.mode==="coop"?"groggy":"air-wound",
+        status:state.mode==="coop"?"Грогги":"Авиа → Ранен"};
+    });
+  }
+  function variants(skill){
+    return [[skill?.mode,skill?.description],...Object.entries(skill?.otherModes||{}).filter(([name])=>name!==skill.mode)];
+  }
+  function skillIcon(i, skill) {
+    if (i === 3 && skill.locked)
+      return skill.icon === "groggy"
         ? '<img class="coop-locked" src="media/ui/actbtn_ic_groggy.png" alt="Требуется пробуждение">'
         : '<span class="chain-pair"><i class="from cross">×</i><i class="to cross">×</i><img class="link" src="media/ui/ic_combo_chain_00.png" alt=""></span>';
     const glyph = (name, cls = "") =>
       `<img class="${cls}" src="media/ui/${name}.png" alt="">`;
-    if (i === 3 && state.mode !== "coop")
+    if (i === 3 && skill.icon !== "groggy")
       return `<span class="chain-pair">${glyph("air", "from")}${glyph("wound", "to")}${glyph("ic_combo_chain_00", "link")}</span>`;
     return glyph(
       [
@@ -325,23 +341,9 @@ projectFiles.ready.then(() => {
     const a = h.ability;
     if (!a?.stages?.length)
       return '<p class="empty">Характеристики ещё не добавлены.</p>';
-    const row = currentStage(a),
-      skill = a.skills[state.skill];
-    const i = state.skill;
-    const locked =
-      i === 3 && !row.awake
-        ? "Необходимо изучить Пробуждение"
-        : i === 2 && row.stars < 5
-          ? "Необходимо улучшить до 5 класса"
-          : "";
-    const leader = Object.keys(a.leaderModes || {})[state.leader];
-    let description = skill?.[2] || "";
-    if (i === 0 && leader) description = a.leaderModes[leader];
-    if (i === 2 && row.stars === 5)
-      description = description.replace("30%", "25%");
-    if (i === 3 && state.mode === "coop")
-      description = description.replace("Авиа → Ранен.", "Статус — Грогги.");
-    if (state.helpOpen && i === 3) description = a.chainHelp;
+    const row=currentStage(a), skills=boundSkills(a,row), i=state.skill;
+    const skill=skills[i], locked=skill?.locked;
+    const [leader,description]=variants(skill)[i===0?state.leader:0]||[];
     const mode = (id, label) =>
       button(label, "mode:" + id, state.mode === id ? "selected" : "");
     const highlight = (x) => esc(x).replace(/(\+[0-9,]+%)/g, "<em>$1</em>");
@@ -354,9 +356,9 @@ projectFiles.ready.then(() => {
             )
             .join("")}</div>
           <div class="bonuses">${row.bonuses.map((x) => `<p>${highlight(x)}</p>`).join("")}</div></div></div>
-          <div class="skill-row">${a.skills.map(([icon, name, _, min], i) => (min <= row.stars || i === 2 ? button(skillIcon(i, row), "skill:" + i, "hex" + (i === 2 && row.stars < 5 ? " unavailable" : "") + (i === 3 ? (state.mode === "coop" ? " groggy" : " paired") : "") + (state.skill === i ? " selected" : ""), `aria-label="${esc(name)}" title="${esc(name)}"`) : "")).join("")}
+          <div class="skill-row">${skills.map((entry,index)=>entry&&entry.visible!==false?button(skillIcon(index,entry),"skill:"+index,"hex"+(entry.locked&&index!==3?" unavailable":"")+(index===3?(entry.icon==="groggy"?" groggy":" paired"):"")+(i===index?" selected":""),`aria-label="${esc(entry.name)}" title="${esc(entry.name)}"`):"").join("")}
           <p>Совместимое снаряжение: ${esc(a.snapshot.equipment)}</p>
-          ${skill ? `<article class="skill-tip"><small>${esc(a.skillTypes?.[i])}</small><h3>${locked ? "???" : esc(skill[1])}${button("×", "skill:" + state.skill, "", 'aria-label="Закрыть"')}</h3><p class="${locked ? "blocked" : ""}">${esc(locked || description.replace(/ (Авиа → Ранен|Статус — Грогги)\.$/, ""))}</p>${i === 3 && !locked ? (state.mode === "coop" ? '<div class="statuses">Грогги</div>' : '<div class="statuses"><img class="from" src="media/ui/air.png" alt=""> Авиа　 〉 <img class="to" src="media/ui/wound.png" alt=""> <b>Ранен</b></div>') : ""}${i === 0 && leader ? button(esc(leader) + ' <img src="media/ui/ic_item_change_00.png" alt="Сменить режим">', "leader", "tip-mode") : i === 3 && !locked ? button("?", "chain-help", "tip-mode info8", 'aria-label="Помощь"') : ""}</article>` : ""}</div>`;
+          ${skill ? `<article class="skill-tip"><small>${esc(a.skillTypes?.[i])}</small><h3>${locked ? "???" : esc(skill.name)}${button("×", "skill:" + state.skill, "", 'aria-label="Закрыть"')}</h3><p class="${locked ? "blocked" : ""}">${esc(locked?(skill.lockReason||"Навык недоступен"):description||"")}</p>${i===3&&!locked&&skill.status?`<div class="statuses">${esc(skill.status)}</div>`:""}${i===0&&leader&&!locked&&variants(skill).length>1 ? button(esc(leader) + ' <img src="media/ui/ic_item_change_00.png" alt="Сменить режим">', "leader", "tip-mode") : i === 3 && !locked ? button("?", "chain-help", "tip-mode info8", 'aria-label="Помощь"') : ""}</article>` : ""}</div>`;
   }
   function progressTab(h) {
     return `<div class="progress-content scroll">${(h.progress.entries || []).map((e) => `<article><h3>${esc(e.title)}</h3><div class="progress-row"><section><div>Прогресс <b>${percentage(e)}%</b><b>${esc(e.count)}</b></div>${bar(percentage(e))}</section><span class="reward">${/^\d+$/.test(e.reward) ? ui("gem") + "<b>" + esc(e.reward) + "</b>" : esc(e.reward)}</span>${button(percentage(e) === 100 ? "Завершено" : "В процессе", "none", "disabled")}</div></article>`).join("")}</div>`;
@@ -563,7 +565,7 @@ projectFiles.ready.then(() => {
         const id =
           a.itemIds?.[weaponChoice.get(state.hero) ?? a.itemIds.length - 1];
         if (id) {
-          lib.inspect(id, hero().profile, currentStage(a).stars);
+          lib.inspect(id, hero().profile, currentStage(a).stars, state.hero);
           return;
         }
         const dialog = document.getElementById("equipment");
@@ -599,16 +601,11 @@ projectFiles.ready.then(() => {
         state.tab = value;
         break;
       case "mode":
-        if (value === "coop" && state.mode !== "coop") {
-          const a = hero().ability,
-            old = currentStage(a);
-          const index = a.coopRows.findIndex(
-            (r) =>
-              r.stars === old.stars &&
-              r.level === old.level &&
-              r.awake === old.awake,
-          );
-          state.coopIndex = Math.max(0, index);
+        if(value!==state.mode){
+          const a=hero().ability, old=currentStage(a), rows=value==="coop"?a.coopRows:a.stages;
+          if(!rows?.length)return toast("Нет данных для этого режима");
+          const score=r=>4*(r.stars!==old.stars)+2*(r.level!==old.level)+(r.awake!==old.awake);
+          state[value==="coop"?"coopIndex":"stage"]=rows.reduce((best,r,k)=>score(r)<score(rows[best])?k:best,0);
         }
         state.mode = value;
         break;
@@ -672,13 +669,13 @@ projectFiles.ready.then(() => {
         break;
       case "leader":
         state.leader =
-          (state.leader + 1) % Object.keys(hero().ability.leaderModes).length;
+          (state.leader + 1) % variants(boundSkills(hero().ability,currentStage(hero().ability))[0]).length;
         break;
       case "chain-help":
         showGuide();
         return;
       case "skill":
-        state.leader = state.mode === "coop" ? 2 : 0;
+        state.leader = 0;
         state.skill = state.skill === Number(value) ? null : Number(value);
         break;
       case "unavailable":
