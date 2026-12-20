@@ -63,7 +63,7 @@ document.body.insertAdjacentHTML("beforeend", `
       <img alt="Новость" />
     </dialog>
 `);
-window.addEventListener("load", () =>
+document.fonts.ready.then(() =>
         document.fonts
           .load("16px Title")
           .then(() => {

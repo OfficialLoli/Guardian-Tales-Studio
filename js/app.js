@@ -460,7 +460,7 @@ projectFiles.ready.then(() => {
       app.animate([{ opacity: 0.94 }, { opacity: 1 }], { duration: 240 });
     app.dataset.page = state.page;
     const active = ["profile", "gallery"].includes(state.page);
-    GTStage.mount(
+    window.GTStage?.mount(
       app,
       active ? hero().profile : null,
       active
@@ -479,9 +479,8 @@ projectFiles.ready.then(() => {
     const entry = catalog.find((h) => h.id === id);
     if (!entry?.dataFile) return Promise.resolve(null);
     if (pending.has(id)) return pending.get(id);
-    const promise = fetch(entry.dataFile).then(async response=>{
-      if(!response.ok)throw Error(entry.dataFile);
-      registerHero({src:response.url},await response.json());
+    const promise=projectFiles.profile(id).then(data=>{
+      registerHero({src:new URL(entry.dataFile,document.baseURI).href},data);
       return db[id];
     }).finally(() => pending.delete(id));
     pending.set(id, promise);
@@ -497,6 +496,7 @@ projectFiles.ready.then(() => {
   }
   async function openHero(value){
         try {
+          await projectFiles.enter("list");
           const loaded = await loadHero(value);
           if (!loaded) return toast("Профиль этого героя ещё не добавлен.");
           state.hero = value;
@@ -534,6 +534,11 @@ projectFiles.ready.then(() => {
     const value = rest.join(":");
     if (!["skill", "leader", "chain-help"].includes(action)) state.skill = null;
     if (action !== "chain-help") state.helpOpen = false;
+    if(projectFiles.busy)return;
+    if(["news","items","list","sets"].includes(action)){
+      try{await projectFiles.enter(action)}
+      catch(err){toast("Не удалось открыть раздел. "+err.message);return}
+    }
     const route = lib.route(action, value, el);
     if (route) {
       if (route !== true) {
@@ -694,7 +699,7 @@ projectFiles.ready.then(() => {
     else render();
   });
   document.addEventListener("keydown", (e) => {
-    if (document.querySelector("dialog[open]")) return;
+    if (projectFiles.busy || document.querySelector("dialog[open]")) return;
     if (e.key === "Escape") {
       if (state.skill !== null) {
         state.skill = null;
@@ -708,14 +713,14 @@ projectFiles.ready.then(() => {
   function scale() {
     const s = Math.min(innerWidth / 1280, innerHeight / 590);
     document.documentElement.style.setProperty("--scale", s);
-    GTStage.fit();
+    window.GTStage?.fit();
   }
   addEventListener("resize", scale);
   scale();
   render();
-  projectFiles.finish();
+
 }).catch(err=>{
   console.error(err);
-  const label=document.getElementById("loading")||document.getElementById("app");
+  const label=document.getElementById("app");
   label.textContent=err.message;
 });

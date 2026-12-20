@@ -1,9 +1,9 @@
-// Каталог локальных данных. Никаких запросов к серверу при просмотре.
+// Данные выбранного раздела загружаются перед его открытием.
 window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   const { items, categories, sets, news } = window.content;
-  const byId = new Map(items.map((i) => [i.id, i]));
+  const byId = projectFiles.byId;
   const state = {
-    category: categories[0].id,
+    category: null,
     collection: false,
     hide: false,
     stat: "",
@@ -51,6 +51,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   function partCard(s,part,index) {
     if(typeof part==="string") {
       const row=byId.get(part);
+      if(!row)return "";
       const [rarity,rank]=s.grades?.[index]||[row.rarity,row.rank];
       return card({...row,book:true,rarity,rank},s.level);
     }
@@ -208,6 +209,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     );
   }
   function library() {
+    state.category ??= categories[0].id;
     const cat = categories.find((c) => c.id === state.category),
       list = items.filter((i) => i.category === cat.id),
       n = list.filter((i) => i.owned !== false).length;
@@ -228,11 +230,11 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     if (!n)
       return (
         start +
-        `<section class="feed8 libscroll">${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${esc(p.title)}</b><small>${esc(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
+        `<section class="feed8 libscroll">${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img loading="lazy" decoding="async" style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${esc(p.title)}</b><small>${esc(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
       );
     return (
       start +
-      `<section class="feed8 libscroll reading8"><h2>${esc(n.title)}</h2>${n.blocks.map((block, j) => `<article><small>Loli Group GT</small><p>${esc(block.text || "")}</p><div>${(block.images || []).map((f, k) => button(`<img src="${esc(n.path + f)}" alt="Иллюстрация ${k + 1}">`, "zoom:" + j + ":" + k)).join("")}</div></article>`).join("")}</section>`
+      `<section class="feed8 libscroll reading8"><h2>${esc(n.title)}</h2>${n.blocks.map((block, j) => `<article><small>Loli Group GT</small><p>${esc(block.text || "")}</p><div>${(block.images || []).map((f, k) => button(`<img loading="lazy" decoding="async" src="${esc(n.path + f)}" alt="Иллюстрация ${k + 1}">`, "zoom:" + j + ":" + k)).join("")}</div></article>`).join("")}</section>`
     );
   }
   let current,
@@ -269,8 +271,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     if(!it)return;
     try{const fresh=await projectFiles.item(id);
       if(token!==revision)return;
-      items[items.indexOf(it)]=fresh;
-      byId.set(id,fresh);
+
       it=fresh;
     }catch(error){
       if(token!==revision)return;
@@ -309,7 +310,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   dialog.onclose = () => {
     delete dialog.dataset.file;
     revision++;
-    if (!fromHero) GTStage.mount(app, null, null);
+    if (!fromHero) window.GTStage?.mount(app, null, null);
   };
   dialog.onclick = (e) => {
     const b = e.target.closest("button");
