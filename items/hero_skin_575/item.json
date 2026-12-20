@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №575",
+  "category": "hero_skin",
+  "priority": 574,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "plague_doctor_male",
+  "model": "./chibi/plague_doctor_male.json",
+  "loop": "idle_side",
+  "wearers": [
+    "plague_doctor_3"
+  ],
+  "needsName": true
+}

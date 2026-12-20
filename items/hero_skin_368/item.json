@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №368",
+  "category": "hero_skin",
+  "priority": 367,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 72,
+  "sprite": "hana_gray_raincoat",
+  "model": "./chibi/hana_gray_raincoat.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hana_3"
+  ],
+  "needsName": true
+}

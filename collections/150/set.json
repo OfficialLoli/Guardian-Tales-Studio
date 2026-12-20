@@ -1,0 +1,15 @@
+{
+  "title": "Тяжелый труд никогда не предает.",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_battleballpitcher"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

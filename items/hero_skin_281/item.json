@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №281",
+  "category": "hero_skin",
+  "priority": 280,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "maam_magicgunner",
+  "model": "./chibi/maam_magicgunner.json",
+  "loop": "idle_side",
+  "wearers": [
+    "maam"
+  ],
+  "needsName": true
+}

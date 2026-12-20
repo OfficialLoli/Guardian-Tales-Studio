@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №355",
+  "category": "hero_skin",
+  "priority": 354,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "villain_android_dirt_racer",
+  "model": "./chibi/villain_android_dirt_racer.json",
+  "loop": "idle_side",
+  "wearers": [
+    "villain_android_3"
+  ],
+  "needsName": true
+}

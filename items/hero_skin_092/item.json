@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №92",
+  "category": "hero_skin",
+  "priority": 91,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "dokkaebi_whipping_cream",
+  "model": "./chibi/dokkaebi_whipping_cream.json",
+  "loop": "idle_side",
+  "wearers": [
+    "dokkaebi_3"
+  ],
+  "needsName": true
+}

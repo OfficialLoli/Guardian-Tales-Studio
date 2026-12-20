@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №12",
+  "category": "portrait_skin",
+  "priority": 11,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "admiral_space_ace",
+  "art": "media/models/illust_admiral_space_ace/illust_admiral_space_ace.json",
+  "bg": "media/models/bg_admiral_space_ace.png",
+  "model": "./chibi/admiral_space_ace.json",
+  "loop": "idle_side",
+  "wearers": [
+    "admiral_3"
+  ],
+  "special": false,
+  "needsName": true
+}

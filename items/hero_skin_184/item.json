@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №184",
+  "category": "hero_skin",
+  "priority": 183,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "milkyway_girl_librarian",
+  "model": "./chibi/milkyway_girl_librarian.json",
+  "loop": "idle_side",
+  "wearers": [
+    "milkyway_girl_3"
+  ],
+  "needsName": true
+}

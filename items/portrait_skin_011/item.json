@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №11",
+  "category": "portrait_skin",
+  "priority": 10,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "garam_black_hunter",
+  "model": "./chibi/garam_black_hunter.json",
+  "art": "media/models/illust_garam_black_hunter/illust_garam_black_hunter.json",
+  "bg": "media/models/bg_garam_black_hunter.png",
+  "loop": "idle_side",
+  "wearers": [
+    "garam_3"
+  ],
+  "special": false,
+  "needsName": true
+}

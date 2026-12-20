@@ -1,0 +1,17 @@
+{
+  "name": "Костюм героя №560",
+  "category": "hero_skin",
+  "priority": 559,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "knight_m_basketball",
+  "model": "./chibi/knight_m_basketball.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "needsName": true
+}

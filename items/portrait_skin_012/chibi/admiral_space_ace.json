@@ -1,0 +1,5 @@
+{
+  "texture": "admiral_space_ace.png",
+  "skeleton": "admiral_space_ace_side.skel.bytes",
+  "atlas": "admiral_space_ace.atlas.txt"
+}

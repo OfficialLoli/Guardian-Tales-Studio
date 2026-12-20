@@ -1,0 +1,16 @@
+{
+  "name": "Аксессуары №63",
+  "category": "acc",
+  "priority": 62,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 5,
+  "rarity": 3,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 36,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

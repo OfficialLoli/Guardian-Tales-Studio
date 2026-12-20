@@ -1,0 +1,15 @@
+{
+  "title": "Поймай меня если сможешь",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_ladythief"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

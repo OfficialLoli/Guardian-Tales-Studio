@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №134",
+  "category": "hero_skin",
+  "priority": 133,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 80,
+  "sprite": "twins_android_spring",
+  "model": "./chibi/twins_android_spring.json",
+  "loop": "idle_side",
+  "wearers": [
+    "twins_android_3"
+  ],
+  "needsName": true
+}

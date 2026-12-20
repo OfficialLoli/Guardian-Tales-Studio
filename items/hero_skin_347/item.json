@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №347",
+  "category": "hero_skin",
+  "priority": 346,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 92,
+  "sprite": "captain_rabbit_moon_rabbit",
+  "model": "./chibi/captain_rabbit_moon_rabbit.json",
+  "loop": "idle_side",
+  "wearers": [
+    "captain_rabbit_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №422",
+  "category": "hero_skin",
+  "priority": 421,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "librarian_fireworks",
+  "model": "./chibi/librarian_fireworks.json",
+  "loop": "idle_side",
+  "wearers": [
+    "librarian_3"
+  ],
+  "needsName": true
+}

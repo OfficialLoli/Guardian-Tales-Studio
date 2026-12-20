@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №250",
+  "category": "hero_skin",
+  "priority": 249,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "innuit_summer_beach",
+  "model": "./chibi/innuit_summer_beach.json",
+  "loop": "idle_side",
+  "wearers": [
+    "innuit_3"
+  ],
+  "needsName": true
+}

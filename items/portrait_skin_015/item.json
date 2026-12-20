@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №15",
+  "category": "portrait_skin",
+  "priority": 14,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "hana_beachball",
+  "art": "media/models/illust_hana_beachball/illust_hana_beachball.json",
+  "bg": "media/models/bg_hana_beachball.png",
+  "model": "./chibi/hana_beachball.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hana_3"
+  ],
+  "special": false,
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №155",
+  "category": "hero_skin",
+  "priority": 154,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "stark_party",
+  "model": "./chibi/stark_party.json",
+  "loop": "idle_side",
+  "wearers": [
+    "stark"
+  ],
+  "needsName": true
+}

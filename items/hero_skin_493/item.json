@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №493",
+  "category": "hero_skin",
+  "priority": 492,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 97,
+  "sprite": "fairy_plitvice",
+  "model": "./chibi/fairy_plitvice.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fairy_plitvice"
+  ],
+  "needsName": true
+}

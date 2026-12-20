@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №125",
+  "category": "hero_skin",
+  "priority": 124,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "invader_knight_sell_sword",
+  "model": "./chibi/invader_knight_sell_sword.json",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "needsName": true
+}

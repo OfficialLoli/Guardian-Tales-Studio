@@ -1,0 +1,15 @@
+{
+  "title": "Одно без другого не бывает.",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_jadeshaman"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

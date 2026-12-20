@@ -1,0 +1,11 @@
+{
+  "name": "Карта №137",
+  "category": "card",
+  "priority": 136,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 68,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

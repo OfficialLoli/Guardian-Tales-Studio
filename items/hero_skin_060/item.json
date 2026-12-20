@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №60",
+  "category": "hero_skin",
+  "priority": 59,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "gnome_doctor_walnutcracker",
+  "model": "./chibi/gnome_doctor_walnutcracker.json",
+  "loop": "idle_side",
+  "wearers": [
+    "gnome_doctor_3"
+  ],
+  "needsName": true
+}

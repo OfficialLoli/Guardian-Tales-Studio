@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №29",
+  "category": "portrait_skin",
+  "priority": 28,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "festival_girl_spring_picnic",
+  "art": "media/models/illust_festival_girl_spring_picnic/illust_festival_girl_spring_picnic.json",
+  "bg": "media/models/bg_festival_girl_spring_picnic.png",
+  "model": "./chibi/festival_girl_spring_picnic.json",
+  "loop": "idle_side",
+  "wearers": [
+    "festival_girl_3"
+  ],
+  "special": false,
+  "needsName": true
+}

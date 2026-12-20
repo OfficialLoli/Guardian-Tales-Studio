@@ -1,0 +1,15 @@
+{
+  "title": "Нужна помощь цветов?",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_flowergirl"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

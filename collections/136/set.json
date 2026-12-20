@@ -1,0 +1,15 @@
+{
+  "title": "Разбросать, красные лепестки",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_slimerimuru"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

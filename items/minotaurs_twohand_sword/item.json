@@ -1,0 +1,37 @@
+{
+  "name": "Minotaurs twohand sword",
+  "category": "sword2",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 30,
+  "rarity": 4,
+  "scale": 57,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "twohand_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "angle": -108,
+        "x": 0.22,
+        "y": 0.78,
+        "scale": 0.661,
+        "offsetX": 0,
+        "offsetY": 0.068,
+        "followRotation": true,
+        "restAngle": 122
+      }
+    ]
+  }
+}

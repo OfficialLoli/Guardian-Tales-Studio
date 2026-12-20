@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №475",
+  "category": "hero_skin",
+  "priority": 474,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "fire_bishop_dark_flame_dragon",
+  "model": "./chibi/fire_bishop_dark_flame_dragon.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fire_bishop_3"
+  ],
+  "needsName": true
+}

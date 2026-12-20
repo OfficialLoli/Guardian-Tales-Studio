@@ -1,0 +1,5 @@
+{
+  "texture": "plitvice_dark_queen.png",
+  "skeleton": "plitvice_dark_queen_side.skel.bytes",
+  "atlas": "plitvice_dark_queen.atlas.txt"
+}

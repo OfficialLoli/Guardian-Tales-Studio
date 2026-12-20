@@ -1,0 +1,5 @@
+{
+  "texture": "dark_knight_female.png",
+  "skeleton": "dark_knight_female_side.skel.bytes",
+  "atlas": "dark_knight_female.atlas.txt"
+}

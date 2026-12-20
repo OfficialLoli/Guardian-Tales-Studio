@@ -1,0 +1,15 @@
+{
+  "title": "Красный свет — это не сигнал к остановке!",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_bridgedriver_myth"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      6,
+      6
+    ]
+  ]
+}

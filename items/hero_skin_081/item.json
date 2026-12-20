@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №81",
+  "category": "hero_skin",
+  "priority": 80,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 70,
+  "sprite": "lifeguard_yuze_maid",
+  "model": "./chibi/lifeguard_yuze_maid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "lifeguard_yuze_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №123",
+  "category": "hero_skin",
+  "priority": 122,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "golem_rider_golem",
+  "model": "./chibi/golem_rider_golem.json",
+  "loop": "idle_side",
+  "wearers": [
+    "golem_rider_3"
+  ],
+  "needsName": true
+}

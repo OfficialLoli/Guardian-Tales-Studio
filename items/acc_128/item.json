@@ -1,0 +1,15 @@
+{
+  "name": "Pearl necklace accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 2,
+  "owned": true,
+  "exclusive": false,
+  "priority": 127,
+  "rarity": 1,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

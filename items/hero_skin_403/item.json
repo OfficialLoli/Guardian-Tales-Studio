@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №403",
+  "category": "hero_skin",
+  "priority": 402,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 98,
+  "sprite": "librarian_wisp_owner",
+  "model": "./chibi/librarian_wisp_owner.json",
+  "loop": "idle_side",
+  "wearers": [
+    "librarian_3"
+  ],
+  "needsName": true
+}

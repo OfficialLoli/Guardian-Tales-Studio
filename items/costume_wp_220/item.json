@@ -1,0 +1,41 @@
+{
+  "name": "Костюм экипировки №220",
+  "category": "costume_wp",
+  "priority": 219,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "kind": "claw",
+  "scale": 36,
+  "attachment": {
+    "owner": "pet_4",
+    "loop": "idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.252,
+        "offsetX": 0,
+        "offsetY": 0.005,
+        "followRotation": true,
+        "restAngle": 0
+      },
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.252,
+        "offsetX": 0,
+        "offsetY": 0.005,
+        "followRotation": true,
+        "restAngle": 0
+      }
+    ]
+  },
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №276",
+  "category": "hero_skin",
+  "priority": 275,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "lady_thief_rabbit_herald",
+  "model": "./chibi/lady_thief_rabbit_herald.json",
+  "loop": "idle_side",
+  "wearers": [
+    "lady_thief_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №570",
+  "category": "hero_skin",
+  "priority": 569,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "angel_magician",
+  "model": "./chibi/angel_magician.json",
+  "loop": "idle_side",
+  "wearers": [
+    "angel_magician"
+  ],
+  "needsName": true
+}

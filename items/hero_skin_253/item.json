@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №253",
+  "category": "hero_skin",
+  "priority": 252,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "saintess_scarecrow",
+  "model": "./chibi/saintess_scarecrow.json",
+  "loop": "idle_side",
+  "wearers": [
+    "saintess_3"
+  ],
+  "needsName": true
+}

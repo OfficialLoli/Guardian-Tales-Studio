@@ -1,0 +1,35 @@
+{
+  "title": "Страшные школьные истории не испугают меня",
+  "stat": "ATK",
+  "bonus": 0.2,
+  "items": [
+    "eye_of_frost_staff",
+    "skeleton_shield",
+    "devilwing_bow",
+    "acc_068",
+    "amethyst_earring_accessory"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ]
+}

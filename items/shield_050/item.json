@@ -1,0 +1,39 @@
+{
+  "name": "Щит №50",
+  "category": "shield",
+  "priority": 49,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 3,
+  "rarity": 2,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 29,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "sword_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.232,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": -180
+      }
+    ]
+  },
+  "noSkill": true,
+  "needsName": true
+}

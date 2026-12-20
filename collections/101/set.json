@@ -1,0 +1,15 @@
+{
+  "title": "Ошибка нулевой ссылки",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "fury_gauntlet"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

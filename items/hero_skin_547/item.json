@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №547",
+  "category": "hero_skin",
+  "priority": 546,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "mech_archer",
+  "model": "./chibi/mech_archer.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mech_archer"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Fire dragon necklace accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 11,
+  "rarity": 5,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

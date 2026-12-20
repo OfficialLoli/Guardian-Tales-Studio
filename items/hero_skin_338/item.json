@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №338",
+  "category": "hero_skin",
+  "priority": 337,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 80,
+  "sprite": "invader_knight_dark_choco_maid",
+  "model": "./chibi/invader_knight_dark_choco_maid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "needsName": true
+}

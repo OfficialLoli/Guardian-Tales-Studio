@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №75",
+  "category": "hero_skin",
+  "priority": 74,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 73,
+  "sprite": "whiteday_girgas_bobusang",
+  "model": "./chibi/whiteday_girgas_bobusang.json",
+  "loop": "idle_side",
+  "wearers": [
+    "whiteday_girgas_3"
+  ],
+  "needsName": true
+}

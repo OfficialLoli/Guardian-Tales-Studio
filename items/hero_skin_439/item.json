@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №439",
+  "category": "hero_skin",
+  "priority": 438,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "villain_redhood_wild_maid",
+  "model": "./chibi/villain_redhood_wild_maid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "villain_redhood_3"
+  ],
+  "needsName": true
+}

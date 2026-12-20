@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №166",
+  "category": "hero_skin",
+  "priority": 165,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "surfer_sohee_band_girl",
+  "model": "./chibi/surfer_sohee_band_girl.json",
+  "loop": "idle_side",
+  "wearers": [
+    "surfer_sohee_3"
+  ],
+  "needsName": true
+}

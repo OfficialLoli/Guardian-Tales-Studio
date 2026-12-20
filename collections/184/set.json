@@ -1,0 +1,40 @@
+{
+  "title": "Практикуй боевые искусства",
+  "stat": "HP",
+  "bonus": 0.2,
+  "items": [
+    "acc_080",
+    "hematite_claw",
+    "acc_022",
+    "shield_032",
+    "wolf_howling_bow",
+    "demon_claw"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      3,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ]
+  ]
+}

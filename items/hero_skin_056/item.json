@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №56",
+  "category": "hero_skin",
+  "priority": 55,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 94,
+  "sprite": "battleball_pitcher_magic",
+  "model": "./chibi/battleball_pitcher_magic.json",
+  "loop": "idle_side",
+  "wearers": [
+    "battleball_pitcher_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №119",
+  "category": "hero_skin",
+  "priority": 118,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "alpaca_girl_poncho",
+  "model": "./chibi/alpaca_girl_poncho.json",
+  "loop": "idle_side",
+  "wearers": [
+    "alpaca_girl_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,48 @@
+{
+  "name": "S-Scription",
+  "category": "basket",
+  "icon": "icon.png",
+  "rank": 6,
+  "owned": true,
+  "exclusive": true,
+  "type": "Эпичная корзина",
+  "priority": 10,
+  "levels": [
+    {
+      "level": 1,
+      "dps": "698–767",
+      "attack": "Базовый ATK 166–183"
+    }
+  ],
+  "options": "Лечение  210\nШанс критич. удара  5%\nHP  +20%\nЗАЩ  +22%\nУрон навыка +18%\n[Прожорливая Виверна Астория только]\nПоследняя атака «В эфире!» при попадании снижает атаку цели на 10% на 2 секунды.\nПри попадании «В эфире!» по врагам со статусным эффектом, критический урон союзников без элемента увеличивается на 40% на 6 секунд.\nКогда на персонаже активен щит, наносимый урон увеличивается на 20%.\n[Прожорливая Виверна Астория только]\nНавык оружия Ур. +3\n[Требуется Лимит Брейк 5]\nATK +15%",
+  "sub": "Скорость восстановления навыка +16%",
+  "rarity": 6,
+  "scale": 36,
+  "book": true,
+  "collab": false,
+  "variants": [
+    "cwp_wyvernspurple",
+    "cwp_wyvernspurple_myth"
+  ],
+  "skill": "",
+  "effect": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "basket_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.3348,
+        "offsetX": -0.035,
+        "offsetY": -0.012,
+        "followRotation": true,
+        "restAngle": -180
+      }
+    ]
+  }
+}

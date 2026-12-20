@@ -1,0 +1,49 @@
+{
+  "name": "Корзина Удара",
+  "category": "basket",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 65,
+  "rarity": 3,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [
+    {
+      "level": 1,
+      "dps": "515–556",
+      "attack": "Тьма АТК 129–139"
+    }
+  ],
+  "options": "Лечить 202\nСкорость восстановления навыка +8,0%\n[Требуется Лимит Брейк 5]\nАТК +10,0%",
+  "skill": "Боевой рык",
+  "effect": "Громко рычит и наносит урон противникам перед заклинателем. Переводит врагов в состояние сбит.",
+  "sub": "Урон навыка +8,0%\nHP +14,0%\nЛечить +10,0%",
+  "preview": {
+    "level": 3,
+    "power": 147,
+    "cooldown": "7,5"
+  },
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "basket_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.3999,
+        "offsetX": -0.035,
+        "offsetY": -0.012,
+        "followRotation": true,
+        "restAngle": -180
+      }
+    ]
+  },
+  "subRange": "1–3",
+  "noSub": false
+}

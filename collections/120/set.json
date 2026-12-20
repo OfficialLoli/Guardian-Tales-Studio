@@ -1,0 +1,15 @@
+{
+  "title": "Технологии Мира Демонов мирового класса",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_demonengineer"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

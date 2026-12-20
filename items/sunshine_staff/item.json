@@ -1,0 +1,37 @@
+{
+  "category": "staff",
+  "priority": 40,
+  "rank": 4,
+  "rarity": 4,
+  "scale": 60,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "name": "Sunshine staff",
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "staff_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "angle": -35,
+        "x": 0.22,
+        "y": 0.78,
+        "scale": 0.558,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": 130
+      }
+    ]
+  }
+}

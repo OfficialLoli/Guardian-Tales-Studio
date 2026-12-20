@@ -1,0 +1,17 @@
+{
+  "name": "Костюм героя №332",
+  "category": "hero_skin",
+  "priority": 331,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "knight_female_grandpa",
+  "model": "./chibi/knight_female_grandpa.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №43",
+  "category": "hero_skin",
+  "priority": 42,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 80,
+  "sprite": "second_bishop_onsen",
+  "model": "./chibi/second_bishop_onsen.json",
+  "loop": "idle_side",
+  "wearers": [
+    "second_bishop_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №190",
+  "category": "hero_skin",
+  "priority": 189,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "pixy_girl_kiddevil",
+  "model": "./chibi/pixy_girl_kiddevil.json",
+  "loop": "idle_side",
+  "wearers": [
+    "pixy_girl_3"
+  ],
+  "needsName": true
+}

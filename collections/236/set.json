@@ -1,0 +1,14 @@
+{
+  "title": "Темный рыцарь",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_550",
+    "hero_skin_549",
+    "hero_skin_572",
+    "hero_skin_579",
+    "hero_skin_542",
+    "hero_skin_548"
+  ],
+  "level": ""
+}

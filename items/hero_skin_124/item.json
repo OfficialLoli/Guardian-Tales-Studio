@@ -1,0 +1,17 @@
+{
+  "name": "Костюм героя №124",
+  "category": "hero_skin",
+  "priority": 123,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "knight_pink_soldier",
+  "model": "./chibi/knight_pink_soldier.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "needsName": true
+}

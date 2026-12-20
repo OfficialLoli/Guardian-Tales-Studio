@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+ <defs>
+ <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#44d9b3"/><stop offset="1" stop-color="#25c9a1"/></linearGradient>
+ <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter>
+ <path id="seal" fill-rule="evenodd" d="M23 16H34Q39 16 43 20Q47 16 52 16H63V42H53Q47 42 43 46Q38 42 33 42H23Z M27 20V38H34L41 40V24L34 20Z M59 20H52L45 24V40L52 38H59Z M29 25H35L38 27V29L29 28Z M29 31H35L38 33V35L29 34Z M57 25H51L48 27V29L57 28Z M57 31H51L48 33V35L57 34Z"/>
+ </defs>
+ <path fill="#1d2b53" opacity=".54" d="M0 68H80V79L76 82V90L80 92V100L76 104H9L0 96Z"/>
+ <path fill="#434763" d="M3 76H76V99H8L2 94Z"/>
+ <path fill="#25c9a1" d="M0 72H80V76L76 80H10L6 84V92L10 96H75V91L80 87V96L76 100H9L0 92ZM11 86H77L73 90H11Z"/>
+ <path fill="#84ebcf" d="M0 8L8 0H76L80 4V72L76 76H9L0 85Z"/>
+ <rect x="11" y="4" width="65" height="68" rx="2.5" fill="url(#cloth)"/>
+ <path fill="#fff" opacity=".08" d="M11 67L76 6V69L73 72H11Z"/>
+ <rect x="29" y="60" width="28" height="7" rx="2" fill="#0faa88" opacity=".72"/>
+ <rect x="29" y="56" width="28" height="8" rx="2" fill="#fff" opacity=".55"/>
+ <path d="M30 57H52L43 64H30Z" fill="#fff" opacity=".17"/>
+ <use href="#seal" y="4" fill="#0faa88"/><use href="#seal" fill="white" filter="url(#halo)" opacity=".8"/><use href="#seal" fill="#fff"/>
+ </svg>

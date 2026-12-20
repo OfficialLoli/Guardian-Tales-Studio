@@ -1,0 +1,49 @@
+{
+  "name": "Bull gauntlet",
+  "category": "gauntlet",
+  "icon": "icon.png",
+  "rank": 1,
+  "owned": true,
+  "exclusive": false,
+  "priority": 105,
+  "rarity": 1,
+  "scale": 29,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "gauntlet_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "angle": 60,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.226,
+        "offsetX": 0.08,
+        "offsetY": 0.088,
+        "followRotation": true,
+        "restAngle": 0
+      },
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": -60,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.226,
+        "offsetX": -0.215,
+        "offsetY": 0.1,
+        "followRotation": true,
+        "restAngle": 180
+      }
+    ]
+  }
+}

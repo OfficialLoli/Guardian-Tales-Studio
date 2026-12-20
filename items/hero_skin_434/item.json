@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №434",
+  "category": "hero_skin",
+  "priority": 433,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "future_princess_xm_bunny",
+  "model": "./chibi/future_princess_xm_bunny.json",
+  "loop": "idle_side",
+  "wearers": [
+    "future_princess_3"
+  ],
+  "needsName": true
+}

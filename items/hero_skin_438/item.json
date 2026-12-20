@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №438",
+  "category": "hero_skin",
+  "priority": 437,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "eugene_batrider",
+  "model": "./chibi/eugene_batrider.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eugene_3"
+  ],
+  "needsName": true
+}

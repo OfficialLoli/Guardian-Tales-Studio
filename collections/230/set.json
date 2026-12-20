@@ -1,0 +1,15 @@
+{
+  "title": "Это лучшее место для ловли Wi-Fi.",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_bridgemessenger_myth"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      6,
+      6
+    ]
+  ]
+}

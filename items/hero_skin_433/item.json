@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №433",
+  "category": "hero_skin",
+  "priority": 432,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "witch_coco_xm_rudolph",
+  "model": "./chibi/witch_coco_xm_rudolph.json",
+  "loop": "idle_side",
+  "wearers": [
+    "witch_coco_3"
+  ],
+  "needsName": true
+}

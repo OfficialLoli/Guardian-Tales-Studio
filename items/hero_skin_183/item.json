@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №183",
+  "category": "hero_skin",
+  "priority": 182,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "admiral_jetski",
+  "model": "./chibi/admiral_jetski.json",
+  "loop": "idle_side",
+  "wearers": [
+    "admiral_3"
+  ],
+  "needsName": true
+}

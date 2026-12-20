@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №567",
+  "category": "hero_skin",
+  "priority": 566,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "chinese_swordman_a",
+  "model": "./chibi/chinese_swordman_a.json",
+  "loop": "idle_side",
+  "wearers": [
+    "chinese_swordman_a"
+  ],
+  "needsName": true
+}

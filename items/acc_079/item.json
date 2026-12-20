@@ -1,0 +1,15 @@
+{
+  "name": "Heat ring accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 78,
+  "rarity": 3,
+  "scale": 36,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

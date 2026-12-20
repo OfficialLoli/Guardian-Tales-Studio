@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №224",
+  "category": "hero_skin",
+  "priority": 223,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "hero_ai_plague_doctor",
+  "model": "./chibi/hero_ai_plague_doctor.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hero_ai_3"
+  ],
+  "needsName": true
+}

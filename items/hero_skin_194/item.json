@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №194",
+  "category": "hero_skin",
+  "priority": 193,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "ms_chrome_traveler",
+  "model": "./chibi/ms_chrome_traveler.json",
+  "loop": "idle_side",
+  "wearers": [
+    "ms_chrome_3"
+  ],
+  "needsName": true
+}

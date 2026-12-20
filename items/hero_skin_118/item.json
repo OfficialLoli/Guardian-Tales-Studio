@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №118",
+  "category": "hero_skin",
+  "priority": 117,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "wrestler_templer",
+  "model": "./chibi/wrestler_templer.json",
+  "loop": "idle_side",
+  "wearers": [
+    "wrestler_3"
+  ],
+  "needsName": true
+}

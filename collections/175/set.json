@@ -1,0 +1,30 @@
+{
+  "title": "Богатство и Честь",
+  "stat": "ЗАЩ",
+  "bonus": 0.2,
+  "items": [
+    "golden_sword",
+    "shield_039",
+    "elegance_staff_5",
+    "honor_ring_accessory"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Я впервые катаюсь на санях...",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_rudolph"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

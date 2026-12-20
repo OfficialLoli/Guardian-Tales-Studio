@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №33",
+  "category": "hero_skin",
+  "priority": 32,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 58,
+  "sprite": "legendary_hero_retire",
+  "model": "./chibi/legendary_hero_retire.json",
+  "loop": "idle_side",
+  "wearers": [
+    "legendary_hero_3"
+  ],
+  "needsName": true
+}

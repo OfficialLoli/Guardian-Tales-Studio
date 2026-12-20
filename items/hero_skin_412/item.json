@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №412",
+  "category": "hero_skin",
+  "priority": 411,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "idol_captain_vd_passion",
+  "model": "./chibi/idol_captain_vd_passion.json",
+  "loop": "idle_side",
+  "wearers": [
+    "idol_captain_3"
+  ],
+  "needsName": true
+}

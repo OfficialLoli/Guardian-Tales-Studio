@@ -1,0 +1,5 @@
+{
+  "texture": "demon_ceo_heart_queen.png",
+  "skeleton": "demon_ceo_heart_queen_side.skel.bytes",
+  "atlas": "demon_ceo_heart_queen.atlas.txt"
+}

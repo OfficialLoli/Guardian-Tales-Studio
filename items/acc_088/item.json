@@ -1,0 +1,15 @@
+{
+  "name": "Earth wedding ring accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 87,
+  "rarity": 3,
+  "scale": 36,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

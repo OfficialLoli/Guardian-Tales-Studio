@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №476",
+  "category": "hero_skin",
+  "priority": 475,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "steam_princess_judge",
+  "model": "./chibi/steam_princess_judge.json",
+  "loop": "idle_side",
+  "wearers": [
+    "steam_princess_3"
+  ],
+  "needsName": true
+}

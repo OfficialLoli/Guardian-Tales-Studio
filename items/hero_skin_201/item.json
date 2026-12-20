@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №201",
+  "category": "hero_skin",
+  "priority": 200,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "shuran_runner",
+  "model": "./chibi/shuran_runner.json",
+  "loop": "idle_side",
+  "wearers": [
+    "shuran_3"
+  ],
+  "needsName": true
+}

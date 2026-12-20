@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №331",
+  "category": "hero_skin",
+  "priority": 330,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "vampire_lord_rockstar",
+  "model": "./chibi/vampire_lord_rockstar.json",
+  "loop": "idle_side",
+  "wearers": [
+    "vampire_lord_3"
+  ],
+  "needsName": true
+}

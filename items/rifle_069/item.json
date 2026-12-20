@@ -1,0 +1,37 @@
+{
+  "name": "Gentleshot rifle",
+  "category": "rifle",
+  "icon": "icon.png",
+  "rank": 3,
+  "owned": true,
+  "exclusive": false,
+  "priority": 68,
+  "rarity": 3,
+  "scale": 50,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "rifle_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": -23,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.465,
+        "offsetX": 0.052,
+        "offsetY": 0.035,
+        "followRotation": true,
+        "restAngle": 30
+      }
+    ]
+  }
+}

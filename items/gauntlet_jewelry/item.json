@@ -1,0 +1,61 @@
+{
+  "name": "Кастет с драгоценностями",
+  "category": "gauntlet",
+  "icon": "icon.png",
+  "rank": 3,
+  "owned": true,
+  "exclusive": false,
+  "priority": 45,
+  "rarity": 3,
+  "scale": 29,
+  "book": true,
+  "collab": false,
+  "levels": [
+    {
+      "level": 1,
+      "dps": "361–372",
+      "attack": "Огонь АТК 83–85"
+    }
+  ],
+  "options": "Шанс критич. удара 9,0%\nЗАЩ 21–22\nСкорость восстановления навыка +8,0%",
+  "skill": "Ядовитый удар",
+  "effect": "Запускает последовательные атаки при движении вперед. Переводит врагов в состояние ранен.",
+  "sub": "",
+  "preview": {
+    "level": 1,
+    "power": 135,
+    "cooldown": "6"
+  },
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "gauntlet_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "angle": 60,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.226,
+        "offsetX": 0.08,
+        "offsetY": 0.088,
+        "followRotation": true,
+        "restAngle": 0
+      },
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": -60,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.226,
+        "offsetX": -0.215,
+        "offsetY": 0.1,
+        "followRotation": true,
+        "restAngle": 180
+      }
+    ]
+  },
+  "subRange": "",
+  "noSub": true
+}

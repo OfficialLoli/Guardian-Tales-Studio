@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №39",
+  "category": "hero_skin",
+  "priority": 38,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "fire_harpy_kamehameha",
+  "model": "./chibi/fire_harpy_kamehameha.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fire_harpy_3"
+  ],
+  "needsName": true
+}

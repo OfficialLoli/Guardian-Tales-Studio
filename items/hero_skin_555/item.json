@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №555",
+  "category": "hero_skin",
+  "priority": 554,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "neet_fairy",
+  "model": "./chibi/neet_fairy.json",
+  "loop": "idle_side",
+  "wearers": [
+    "neet_fairy"
+  ],
+  "needsName": true
+}

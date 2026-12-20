@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №563",
+  "category": "hero_skin",
+  "priority": 562,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "ghost_busters",
+  "model": "./chibi/ghost_busters.json",
+  "loop": "idle_side",
+  "wearers": [
+    "ghost_busters"
+  ],
+  "needsName": true
+}

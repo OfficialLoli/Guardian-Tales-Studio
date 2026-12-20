@@ -1,0 +1,49 @@
+{
+  "name": "Destruction claw",
+  "category": "claw",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 48,
+  "rarity": 3,
+  "scale": 36,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "pet_4",
+    "loop": "idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.252,
+        "offsetX": 0,
+        "offsetY": 0.005,
+        "followRotation": true,
+        "restAngle": 0
+      },
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.252,
+        "offsetX": 0,
+        "offsetY": 0.005,
+        "followRotation": true,
+        "restAngle": 0
+      }
+    ]
+  }
+}

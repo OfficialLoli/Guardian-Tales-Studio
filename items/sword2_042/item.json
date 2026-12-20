@@ -1,0 +1,38 @@
+{
+  "name": "Двуручный меч №42",
+  "category": "sword2",
+  "priority": 41,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 5,
+  "rarity": 4,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 50,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "twohand_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "angle": -108,
+        "x": 0.22,
+        "y": 0.78,
+        "scale": 0.58,
+        "offsetX": 0,
+        "offsetY": 0.068,
+        "followRotation": true,
+        "restAngle": 122
+      }
+    ]
+  },
+  "needsName": true
+}

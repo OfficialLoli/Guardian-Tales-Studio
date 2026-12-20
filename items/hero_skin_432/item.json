@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №432",
+  "category": "hero_skin",
+  "priority": 431,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "invader_knight_xm_shooter",
+  "model": "./chibi/invader_knight_xm_shooter.json",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "needsName": true
+}

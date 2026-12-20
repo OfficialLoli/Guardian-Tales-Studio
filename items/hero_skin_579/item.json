@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №579",
+  "category": "hero_skin",
+  "priority": 578,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "executioner_male",
+  "model": "./chibi/executioner_male.json",
+  "loop": "idle_side",
+  "wearers": [
+    "executioner_male"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Скелетный щит",
+  "category": "shield",
+  "priority": 68,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 1,
+  "rarity": 1,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 25,
+  "levels": [
+    {
+      "level": 1,
+      "dps": "20",
+      "attack": "ЗАЩ  20"
+    }
+  ],
+  "options": "Снижение урона  8",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "sword_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.2,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": -180
+      }
+    ]
+  },
+  "noSub": true,
+  "noSkill": true
+}

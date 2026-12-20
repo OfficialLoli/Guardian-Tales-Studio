@@ -1,0 +1,11 @@
+{
+  "name": "Карта №73",
+  "category": "card",
+  "priority": 72,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №16",
+  "category": "hero_skin",
+  "priority": 15,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "robot_tanker_night_voyager",
+  "model": "./chibi/robot_tanker_night_voyager.json",
+  "loop": "idle_side",
+  "wearers": [
+    "robot_tanker_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №10",
+  "category": "portrait_skin",
+  "priority": 9,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "demon_slayer_house_breaker",
+  "model": "./chibi/demon_slayer_house_breaker.json",
+  "art": "media/models/illust_demon_slayer_house_breaker/illust_demon_slayer_house_breaker.json",
+  "bg": "media/models/bg_demon_slayer_house_breaker.png",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_slayer_3"
+  ],
+  "special": true,
+  "needsName": true
+}

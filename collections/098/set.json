@@ -1,0 +1,15 @@
+{
+  "title": "Молчанье - золото",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_mschrome"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

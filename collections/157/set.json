@@ -1,0 +1,15 @@
+{
+  "title": "Без порядка нет свободы.",
+  "stat": "ЗАЩ",
+  "bonus": 1.0,
+  "items": [
+    "cwp_secondbishop"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

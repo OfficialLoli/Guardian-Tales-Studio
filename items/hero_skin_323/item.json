@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №323",
+  "category": "hero_skin",
+  "priority": 322,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "saintess_puppet",
+  "model": "./chibi/saintess_puppet.json",
+  "loop": "idle_side",
+  "wearers": [
+    "saintess_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №326",
+  "category": "hero_skin",
+  "priority": 325,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "mecha_android_strider",
+  "model": "./chibi/mecha_android_strider.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mecha_android_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №526",
+  "category": "hero_skin",
+  "priority": 525,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "strange_lady",
+  "model": "./chibi/strange_lady.json",
+  "loop": "idle_side",
+  "wearers": [
+    "strange_lady"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №534",
+  "category": "hero_skin",
+  "priority": 533,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "mechagirl_b",
+  "model": "./chibi/mechagirl_b.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mechagirl_b"
+  ],
+  "needsName": true
+}

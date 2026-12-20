@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №450",
+  "category": "hero_skin",
+  "priority": 449,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "festival_girl_couple",
+  "model": "./chibi/festival_girl_couple.json",
+  "loop": "idle_side",
+  "wearers": [
+    "festival_girl_3"
+  ],
+  "needsName": true
+}

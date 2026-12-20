@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №20",
+  "category": "portrait_skin",
+  "priority": 19,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "necromancer_high_templar",
+  "art": "media/models/illust_necromancer_high_templar/illust_necromancer_high_templar.json",
+  "bg": "media/models/bg_necromancer_high_templar.png",
+  "model": "./chibi/necromancer_high_templar.json",
+  "loop": "idle_side",
+  "wearers": [
+    "necromancer_3"
+  ],
+  "special": false,
+  "needsName": true
+}

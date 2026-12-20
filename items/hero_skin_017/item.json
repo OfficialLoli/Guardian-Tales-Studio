@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №17",
+  "category": "hero_skin",
+  "priority": 16,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 73,
+  "sprite": "future_princess_dress",
+  "model": "./chibi/future_princess_dress.json",
+  "loop": "idle_side",
+  "wearers": [
+    "future_princess_3"
+  ],
+  "needsName": true
+}

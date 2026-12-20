@@ -1,0 +1,15 @@
+{
+  "title": "Я же сказала что еще увидимся.",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_desertelfhunter"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

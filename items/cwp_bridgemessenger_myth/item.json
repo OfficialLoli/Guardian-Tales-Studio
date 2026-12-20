@@ -1,0 +1,41 @@
+{
+  "name": "Bridgemessenger",
+  "category": "staff",
+  "icon": "icon.png",
+  "rank": 6,
+  "owned": true,
+  "exclusive": true,
+  "priority": 12,
+  "rarity": 6,
+  "scale": 57,
+  "book": true,
+  "collab": false,
+  "variants": [
+    "cwp_bridgemessenger",
+    "cwp_bridgemessenger_myth"
+  ],
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "staff_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "angle": -35,
+        "x": 0.22,
+        "y": 0.78,
+        "scale": 0.5301,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": 130
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Год Рыцаря Змеи",
+  "category": "hero_skin",
+  "priority": 0,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "knight_lunar_new_year_snake",
+  "model": "./chibi/knight_lunar_new_year_snake.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ]
+}

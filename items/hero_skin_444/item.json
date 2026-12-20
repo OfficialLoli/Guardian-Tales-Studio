@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №444",
+  "category": "hero_skin",
+  "priority": 443,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "mad_nurse",
+  "model": "./chibi/mad_nurse.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mad_nurse"
+  ],
+  "needsName": true
+}

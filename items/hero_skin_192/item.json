@@ -1,0 +1,17 @@
+{
+  "name": "Костюм героя №192",
+  "category": "hero_skin",
+  "priority": 191,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "knight_male_diver",
+  "model": "./chibi/knight_male_diver.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "needsName": true
+}

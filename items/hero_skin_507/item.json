@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №507",
+  "category": "hero_skin",
+  "priority": 506,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "toygun_sniper",
+  "model": "./chibi/toygun_sniper.json",
+  "loop": "idle_side",
+  "wearers": [
+    "toygun_sniper"
+  ],
+  "needsName": true
+}

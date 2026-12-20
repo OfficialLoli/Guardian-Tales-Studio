@@ -1,0 +1,5 @@
+{
+  "texture": "robot_tanker_infinite.png",
+  "skeleton": "robot_tanker_infinite_side.skel.bytes",
+  "atlas": "robot_tanker_infinite.atlas.txt"
+}

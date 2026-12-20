@@ -1,0 +1,15 @@
+{
+  "title": "Тот, кто разъединил все невзгоды",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_cyborgmonk"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

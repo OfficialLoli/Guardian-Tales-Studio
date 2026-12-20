@@ -1,0 +1,11 @@
+{
+  "name": "Карта №69",
+  "category": "card",
+  "priority": 68,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №474",
+  "category": "hero_skin",
+  "priority": 473,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 56,
+  "sprite": "eight_tail_kindergartener",
+  "model": "./chibi/eight_tail_kindergartener.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eight_tail_3"
+  ],
+  "needsName": true
+}

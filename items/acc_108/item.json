@@ -1,0 +1,16 @@
+{
+  "name": "Аксессуары №108",
+  "category": "acc",
+  "priority": 107,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 2,
+  "rarity": 2,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 32,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

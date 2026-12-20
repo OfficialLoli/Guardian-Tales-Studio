@@ -1,0 +1,40 @@
+{
+  "title": "Открытие сундука с сокровищами... 3",
+  "stat": "HP",
+  "bonus": 0.2,
+  "items": [
+    "call_of_evils_pirit_staff",
+    "magic_fruit_necklace_accessory",
+    "rifle_065",
+    "rifle_068",
+    "acc_071",
+    "claw_040"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      3,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      3
+    ]
+  ]
+}

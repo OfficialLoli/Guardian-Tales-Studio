@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №210",
+  "category": "hero_skin",
+  "priority": 209,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 58,
+  "sprite": "slime_rimuru_shiz",
+  "model": "./chibi/slime_rimuru_shiz.json",
+  "loop": "idle_side",
+  "wearers": [
+    "slime_rimuru"
+  ],
+  "needsName": true
+}

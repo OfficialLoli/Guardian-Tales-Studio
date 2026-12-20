@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №283",
+  "category": "hero_skin",
+  "priority": 282,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 72,
+  "sprite": "dai_beginner",
+  "model": "./chibi/dai_beginner.json",
+  "loop": "idle_side",
+  "wearers": [
+    "dai"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №54",
+  "category": "hero_skin",
+  "priority": 53,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 77,
+  "sprite": "wrestler_white_fox",
+  "model": "./chibi/wrestler_white_fox.json",
+  "loop": "idle_side",
+  "wearers": [
+    "wrestler_3"
+  ],
+  "needsName": true
+}

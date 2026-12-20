@@ -1,0 +1,15 @@
+{
+  "title": "Ты не тронешь и рога на этом теле.",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_succubusnoble_myth"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      6,
+      6
+    ]
+  ]
+}

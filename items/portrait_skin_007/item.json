@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №7",
+  "category": "portrait_skin",
+  "priority": 6,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "demon_powergirl_pymon_pajamas",
+  "model": "./chibi/demon_powergirl_pymon_pajamas.json",
+  "art": "media/models/illust_demon_powergirl_pymon_pajamas/illust_demon_powergirl_pymon_pajamas.json",
+  "bg": "media/models/bg_demon_powergirl_pymon_pajamas.png",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_powergirl_3"
+  ],
+  "special": true,
+  "needsName": true
+}

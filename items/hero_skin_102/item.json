@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №102",
+  "category": "hero_skin",
+  "priority": 101,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 70,
+  "sprite": "squirrel_girl_chrisgirl",
+  "model": "./chibi/squirrel_girl_chrisgirl.json",
+  "loop": "idle_side",
+  "wearers": [
+    "squirrel_girl_3"
+  ],
+  "needsName": true
+}

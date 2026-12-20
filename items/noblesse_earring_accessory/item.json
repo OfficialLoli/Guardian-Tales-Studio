@@ -1,0 +1,15 @@
+{
+  "name": "Noblesse earring accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 6,
+  "rarity": 5,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

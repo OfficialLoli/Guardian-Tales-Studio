@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №482",
+  "category": "hero_skin",
+  "priority": 481,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "royal_knight_knight_male",
+  "model": "./chibi/royal_knight_knight_male.json",
+  "loop": "idle_side",
+  "wearers": [
+    "royal_knight_knight_male"
+  ],
+  "needsName": true
+}

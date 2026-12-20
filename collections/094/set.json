@@ -1,0 +1,15 @@
+{
+  "title": "Успокаивающий шум волн",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_summerloraine"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

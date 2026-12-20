@@ -1,0 +1,5 @@
+{
+  "skeleton": "illust_kamael.skel.bytes",
+  "texture": "illust_kamael.rgba4444.png",
+  "atlas": "illust_kamael.atlas.txt"
+}

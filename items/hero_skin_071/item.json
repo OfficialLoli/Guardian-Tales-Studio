@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №71",
+  "category": "hero_skin",
+  "priority": 70,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "panda_girl_skeletonpanda",
+  "model": "./chibi/panda_girl_skeletonpanda.json",
+  "loop": "idle_side",
+  "wearers": [
+    "panda_girl_3"
+  ],
+  "needsName": true
+}

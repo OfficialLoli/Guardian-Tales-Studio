@@ -1,0 +1,16 @@
+{
+  "name": "Праздничная карта в честь 2000 дней Ноэль",
+  "category": "card",
+  "priority": 0,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "АТК +5,0%"
+      ]
+    }
+  ]
+}

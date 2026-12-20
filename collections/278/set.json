@@ -1,0 +1,12 @@
+{
+  "title": "Фермерские люди",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_314",
+    "hero_skin_313",
+    "hero_skin_291",
+    "hero_skin_253"
+  ],
+  "level": ""
+}

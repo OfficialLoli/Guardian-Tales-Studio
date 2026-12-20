@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №370",
+  "category": "hero_skin",
+  "priority": 369,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "fire_harpy_blackwing",
+  "model": "./chibi/fire_harpy_blackwing.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fire_harpy_3"
+  ],
+  "needsName": true
+}

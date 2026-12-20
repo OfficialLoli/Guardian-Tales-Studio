@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №12",
+  "category": "hero_skin",
+  "priority": 11,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "idol_captain_rabbit_doll",
+  "model": "./chibi/idol_captain_rabbit_doll.json",
+  "loop": "idle_side",
+  "wearers": [
+    "idol_captain_3"
+  ],
+  "needsName": true
+}

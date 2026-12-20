@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №382",
+  "category": "hero_skin",
+  "priority": 381,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "librarian_ballet",
+  "model": "./chibi/librarian_ballet.json",
+  "loop": "idle_side",
+  "wearers": [
+    "librarian_3"
+  ],
+  "needsName": true
+}

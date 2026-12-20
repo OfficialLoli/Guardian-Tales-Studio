@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №182",
+  "category": "hero_skin",
+  "priority": 181,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "sunyeo_bunnygirl",
+  "model": "./chibi/sunyeo_bunnygirl.json",
+  "loop": "idle_side",
+  "wearers": [
+    "sunyeo_3"
+  ],
+  "needsName": true
+}

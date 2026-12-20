@@ -1,0 +1,12 @@
+{
+  "title": "Выглядит знакомо...?",
+  "stat": "HP",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_255",
+    "hero_skin_449",
+    "hero_skin_269",
+    "hero_skin_370"
+  ],
+  "level": ""
+}

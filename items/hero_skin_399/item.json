@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №399",
+  "category": "hero_skin",
+  "priority": 398,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 92,
+  "sprite": "rudolph_wave",
+  "model": "./chibi/rudolph_wave.json",
+  "loop": "idle_side",
+  "wearers": [
+    "rudolph_3"
+  ],
+  "needsName": true
+}

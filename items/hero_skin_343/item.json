@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №343",
+  "category": "hero_skin",
+  "priority": 342,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "saintess_armored_clara",
+  "model": "./chibi/saintess_armored_clara.json",
+  "loop": "idle_side",
+  "wearers": [
+    "saintess_3"
+  ],
+  "needsName": true
+}

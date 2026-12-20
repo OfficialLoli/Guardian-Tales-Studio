@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №578",
+  "category": "hero_skin",
+  "priority": 577,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 97,
+  "sprite": "shura",
+  "model": "./chibi/shura.json",
+  "loop": "idle_side",
+  "wearers": [
+    "shura"
+  ],
+  "needsName": true
+}

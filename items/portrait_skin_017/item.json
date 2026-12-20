@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №17",
+  "category": "portrait_skin",
+  "priority": 16,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "witch_coco_pharaoh",
+  "art": "media/models/illust_witch_coco_pharaoh/illust_witch_coco_pharaoh.json",
+  "bg": "media/models/bg_witch_coco_pharaoh.png",
+  "model": "./chibi/witch_coco_pharaoh.json",
+  "loop": "idle_side",
+  "wearers": [
+    "witch_coco_3"
+  ],
+  "special": false,
+  "needsName": true
+}

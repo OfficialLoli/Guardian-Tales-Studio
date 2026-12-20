@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №324",
+  "category": "hero_skin",
+  "priority": 323,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 77,
+  "sprite": "white_druid_pink_raincoat",
+  "model": "./chibi/white_druid_pink_raincoat.json",
+  "loop": "idle_side",
+  "wearers": [
+    "white_druid_3"
+  ],
+  "needsName": true
+}

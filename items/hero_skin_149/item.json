@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №149",
+  "category": "hero_skin",
+  "priority": 148,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "future_knight_dark_chef",
+  "model": "./chibi/future_knight_dark_chef.json",
+  "loop": "idle_side",
+  "wearers": [
+    "future_knight_3"
+  ],
+  "needsName": true
+}

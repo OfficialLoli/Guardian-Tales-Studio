@@ -1,0 +1,13 @@
+{
+  "name": "Кольцо древнего бога",
+  "category": "acc",
+  "priority": 998,
+  "icon": "icon.png",
+  "rank": 4,
+  "rarity": 2,
+  "book": true,
+  "owned": true,
+  "scale": 34,
+  "levels": [],
+  "sections": []
+}

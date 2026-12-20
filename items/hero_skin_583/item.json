@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №583",
+  "category": "hero_skin",
+  "priority": 582,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "blue_knight_female",
+  "model": "./chibi/blue_knight_female.json",
+  "loop": "idle_side",
+  "wearers": [
+    "blue_knight_female"
+  ],
+  "needsName": true
+}

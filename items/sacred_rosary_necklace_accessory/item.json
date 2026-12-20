@@ -1,0 +1,15 @@
+{
+  "name": "Sacred rosary necklace accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 74,
+  "rarity": 3,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

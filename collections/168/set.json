@@ -1,0 +1,30 @@
+{
+  "title": "Сожги все до тла",
+  "stat": "ATK",
+  "bonus": 0.2,
+  "items": [
+    "fireshape_staff_5",
+    "flame_wing_staff_5",
+    "bow_055",
+    "bow_023"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ]
+}

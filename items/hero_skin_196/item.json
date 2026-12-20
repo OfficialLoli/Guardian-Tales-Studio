@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №196",
+  "category": "hero_skin",
+  "priority": 195,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "sheep_girl_druid",
+  "model": "./chibi/sheep_girl_druid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "sheep_girl_3"
+  ],
+  "needsName": true
+}

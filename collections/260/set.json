@@ -1,0 +1,12 @@
+{
+  "title": "Специальные силы Меха",
+  "stat": "HP",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_417",
+    "hero_skin_416",
+    "hero_skin_415",
+    "hero_skin_414"
+  ],
+  "level": ""
+}

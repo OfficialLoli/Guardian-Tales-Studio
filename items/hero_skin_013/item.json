@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №13",
+  "category": "hero_skin",
+  "priority": 12,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "future_princess_pv_costume",
+  "model": "./chibi/future_princess_pv_costume.json",
+  "loop": "idle_side",
+  "wearers": [
+    "future_princess_3"
+  ],
+  "needsName": true
+}

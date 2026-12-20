@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №127",
+  "category": "hero_skin",
+  "priority": 126,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "white_druid_winter_cape",
+  "model": "./chibi/white_druid_winter_cape.json",
+  "loop": "idle_side",
+  "wearers": [
+    "white_druid_3"
+  ],
+  "needsName": true
+}

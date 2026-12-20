@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №179",
+  "category": "hero_skin",
+  "priority": 178,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "demon_engineer_astrologist",
+  "model": "./chibi/demon_engineer_astrologist.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_engineer_3"
+  ],
+  "needsName": true
+}

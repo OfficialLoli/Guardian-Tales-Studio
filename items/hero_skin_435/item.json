@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №435",
+  "category": "hero_skin",
+  "priority": 434,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "highschool_akayuki",
+  "model": "./chibi/highschool_akayuki.json",
+  "loop": "idle_side",
+  "wearers": [
+    "highschool_akayuki"
+  ],
+  "needsName": true
+}

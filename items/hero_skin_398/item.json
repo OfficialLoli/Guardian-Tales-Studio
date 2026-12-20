@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №398",
+  "category": "hero_skin",
+  "priority": 397,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "store_angel_fitness",
+  "model": "./chibi/store_angel_fitness.json",
+  "loop": "idle_side",
+  "wearers": [
+    "store_angel_3"
+  ],
+  "needsName": true
+}

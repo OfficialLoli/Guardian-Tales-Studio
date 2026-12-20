@@ -1,0 +1,12 @@
+{
+  "title": "Странники",
+  "stat": "HP",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_311",
+    "hero_skin_234",
+    "hero_skin_217",
+    "hero_skin_153"
+  ],
+  "level": ""
+}

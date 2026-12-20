@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №384",
+  "category": "hero_skin",
+  "priority": 383,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "pirate_knightage",
+  "model": "./chibi/pirate_knightage.json",
+  "loop": "idle_side",
+  "wearers": [
+    "pirate_3"
+  ],
+  "needsName": true
+}

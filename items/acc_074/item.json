@@ -1,0 +1,15 @@
+{
+  "name": "Frost flower ring accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 3,
+  "owned": true,
+  "exclusive": false,
+  "priority": 73,
+  "rarity": 3,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

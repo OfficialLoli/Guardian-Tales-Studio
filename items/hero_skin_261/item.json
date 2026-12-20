@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №261",
+  "category": "hero_skin",
+  "priority": 260,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 53,
+  "sprite": "sheep_girl_kindergartener",
+  "model": "./chibi/sheep_girl_kindergartener.json",
+  "loop": "idle_side",
+  "wearers": [
+    "sheep_girl_3"
+  ],
+  "needsName": true
+}

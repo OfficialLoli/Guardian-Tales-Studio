@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №321",
+  "category": "hero_skin",
+  "priority": 320,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 80,
+  "sprite": "eugene_space_sheriff",
+  "model": "./chibi/eugene_space_sheriff.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eugene_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №162",
+  "category": "hero_skin",
+  "priority": 161,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 56,
+  "sprite": "pixy_girl_ladybug_pajama",
+  "model": "./chibi/pixy_girl_ladybug_pajama.json",
+  "loop": "idle_side",
+  "wearers": [
+    "pixy_girl_3"
+  ],
+  "needsName": true
+}

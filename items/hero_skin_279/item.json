@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №279",
+  "category": "hero_skin",
+  "priority": 278,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "popp_mage",
+  "model": "./chibi/popp_mage.json",
+  "loop": "idle_side",
+  "wearers": [
+    "popp"
+  ],
+  "needsName": true
+}

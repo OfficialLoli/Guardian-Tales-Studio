@@ -1,0 +1,15 @@
+{
+  "name": "Pearl earring accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 54,
+  "rarity": 3,
+  "scale": 36,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

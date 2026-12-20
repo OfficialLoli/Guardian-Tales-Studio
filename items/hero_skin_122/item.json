@@ -1,0 +1,17 @@
+{
+  "name": "Костюм героя №122",
+  "category": "hero_skin",
+  "priority": 121,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "knight_bolt",
+  "model": "./chibi/knight_bolt.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "needsName": true
+}

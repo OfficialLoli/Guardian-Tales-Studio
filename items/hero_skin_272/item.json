@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №272",
+  "category": "hero_skin",
+  "priority": 271,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 58,
+  "sprite": "desertelf_hunter_bath",
+  "model": "./chibi/desertelf_hunter_bath.json",
+  "loop": "idle_side",
+  "wearers": [
+    "desertelf_hunter_3"
+  ],
+  "needsName": true
+}

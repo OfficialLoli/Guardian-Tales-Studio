@@ -1,0 +1,15 @@
+{
+  "title": "Чтобы быть сильнее чем вчера!",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_fireharpy"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

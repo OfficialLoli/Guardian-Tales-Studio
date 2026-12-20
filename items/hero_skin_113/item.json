@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №113",
+  "category": "hero_skin",
+  "priority": 112,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "sea_witch_bluesnake",
+  "model": "./chibi/sea_witch_bluesnake.json",
+  "loop": "idle_side",
+  "wearers": [
+    "sea_witch_3"
+  ],
+  "needsName": true
+}

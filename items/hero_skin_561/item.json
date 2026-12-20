@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №561",
+  "category": "hero_skin",
+  "priority": 560,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "ice_hockey_fan",
+  "model": "./chibi/ice_hockey_fan.json",
+  "loop": "idle_side",
+  "wearers": [
+    "ice_hockey_fan"
+  ],
+  "needsName": true
+}

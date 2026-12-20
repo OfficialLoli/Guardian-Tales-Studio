@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №342",
+  "category": "hero_skin",
+  "priority": 341,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 72,
+  "sprite": "parvati_raptor_doll",
+  "model": "./chibi/parvati_raptor_doll.json",
+  "loop": "idle_side",
+  "wearers": [
+    "parvati_3"
+  ],
+  "needsName": true
+}

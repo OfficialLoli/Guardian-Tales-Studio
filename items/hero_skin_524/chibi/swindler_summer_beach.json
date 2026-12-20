@@ -1,0 +1,5 @@
+{
+  "texture": "swindler_summer_beach.png",
+  "skeleton": "swindler_summer_beach_side.skel.bytes",
+  "atlas": "swindler_summer_beach.atlas.txt"
+}

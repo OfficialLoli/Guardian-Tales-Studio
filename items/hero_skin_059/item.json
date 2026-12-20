@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №59",
+  "category": "hero_skin",
+  "priority": 58,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "idol_captain_tin_miliband",
+  "model": "./chibi/idol_captain_tin_miliband.json",
+  "loop": "idle_side",
+  "wearers": [
+    "idol_captain_3"
+  ],
+  "needsName": true
+}

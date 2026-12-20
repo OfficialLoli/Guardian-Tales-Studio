@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №27",
+  "category": "hero_skin",
+  "priority": 26,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "carp_girl_jiangshi",
+  "model": "./chibi/carp_girl_jiangshi.json",
+  "loop": "idle_side",
+  "wearers": [
+    "carp_girl_3"
+  ],
+  "needsName": true
+}

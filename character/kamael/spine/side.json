@@ -1,0 +1,5 @@
+{
+  "skeleton": "kamael_side.skel.bytes",
+  "texture": "kamael.png",
+  "atlas": "kamael.atlas.txt"
+}

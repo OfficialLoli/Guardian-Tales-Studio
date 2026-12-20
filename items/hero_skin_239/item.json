@@ -1,0 +1,17 @@
+{
+  "name": "Костюм героя №239",
+  "category": "hero_skin",
+  "priority": 238,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "knight_female_demon",
+  "model": "./chibi/knight_female_demon.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "needsName": true
+}

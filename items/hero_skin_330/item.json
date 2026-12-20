@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №330",
+  "category": "hero_skin",
+  "priority": 329,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 56,
+  "sprite": "half_vampire_paper_bag",
+  "model": "./chibi/half_vampire_paper_bag.json",
+  "loop": "idle_side",
+  "wearers": [
+    "half_vampire_3"
+  ],
+  "needsName": true
+}

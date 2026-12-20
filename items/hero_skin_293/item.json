@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №293",
+  "category": "hero_skin",
+  "priority": 292,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "eleanor_caster",
+  "model": "./chibi/eleanor_caster.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eleanor_3"
+  ],
+  "needsName": true
+}

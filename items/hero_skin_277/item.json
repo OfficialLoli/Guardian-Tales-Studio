@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №277",
+  "category": "hero_skin",
+  "priority": 276,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "witch_coco_rabbit_pajama",
+  "model": "./chibi/witch_coco_rabbit_pajama.json",
+  "loop": "idle_side",
+  "wearers": [
+    "witch_coco_3"
+  ],
+  "needsName": true
+}

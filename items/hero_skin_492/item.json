@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №492",
+  "category": "hero_skin",
+  "priority": 491,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "ocean_uptown_lancer_girl",
+  "model": "./chibi/ocean_uptown_lancer_girl.json",
+  "loop": "idle_side",
+  "wearers": [
+    "ocean_uptown_lancer_girl"
+  ],
+  "needsName": true
+}

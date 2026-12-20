@@ -1,0 +1,20 @@
+{
+  "name": "Иллюстрированный костюм №32",
+  "category": "portrait_skin",
+  "priority": 31,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "knight_autumn_wind",
+  "art": "media/models/illust_knight_autumn_wind/illust_knight_autumn_wind.json",
+  "bg": "media/models/bg_knight_autumn_wind.png",
+  "model": "./chibi/knight_autumn_wind.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "special": false,
+  "needsName": true
+}

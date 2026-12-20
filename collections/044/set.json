@@ -1,0 +1,15 @@
+{
+  "title": "За ее улыбками",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_eighttail"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

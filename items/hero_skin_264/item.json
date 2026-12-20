@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №264",
+  "category": "hero_skin",
+  "priority": 263,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "fallen_queen_guardian",
+  "model": "./chibi/fallen_queen_guardian.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fallen_queen_3"
+  ],
+  "needsName": true
+}

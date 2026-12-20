@@ -1,0 +1,40 @@
+{
+  "title": "Спасти королевство",
+  "stat": "ЗАЩ",
+  "bonus": 0.2,
+  "items": [
+    "devil_snake_staff",
+    "magic_fruit_necklace_accessory",
+    "bow_037",
+    "chill_crystal_staff",
+    "claw_079",
+    "rifle_051"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      3
+    ]
+  ]
+}

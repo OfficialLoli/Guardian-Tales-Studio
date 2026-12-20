@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №97",
+  "category": "hero_skin",
+  "priority": 96,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 72,
+  "sprite": "summer_shapira_swordwomen2",
+  "model": "./chibi/summer_shapira_swordwomen2.json",
+  "loop": "idle_side",
+  "wearers": [
+    "summer_shapira_3"
+  ],
+  "needsName": true
+}

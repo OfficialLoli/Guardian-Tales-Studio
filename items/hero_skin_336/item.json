@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №336",
+  "category": "hero_skin",
+  "priority": 335,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "succubus_noble_frost_witch",
+  "model": "./chibi/succubus_noble_frost_witch.json",
+  "loop": "idle_side",
+  "wearers": [
+    "succubus_noble_3"
+  ],
+  "needsName": true
+}

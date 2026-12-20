@@ -1,0 +1,172 @@
+[
+  {
+    "id": "sword1",
+    "name": "Одноручный меч",
+    "icon": "media/ui/ic_wp_sword1_00.png",
+    "bonus": "АТК, когда одноручный меч снаряжен +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "sword2",
+    "name": "Двуручный меч",
+    "icon": "media/ui/ic_wp_sword2_00.png",
+    "bonus": "АТК, когда двуручный меч снаряжен +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "rifle",
+    "name": "Винтовка",
+    "icon": "media/ui/ic_wp_rifle_00.png",
+    "bonus": "АТК, когда винтовка экипирована +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "bow",
+    "name": "Лук",
+    "icon": "media/ui/ic_wp_bow_00.png",
+    "bonus": "АТК, когда лук снаряжен +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "basket",
+    "name": "Корзина",
+    "icon": "media/ui/ic_wp_basket_00.png",
+    "bonus": "АТК, когда корзина экипирована +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "staff",
+    "name": "Посох",
+    "icon": "media/ui/ic_wp_staff_00.png",
+    "bonus": "АТК, когда посох снаряжен +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "gauntlet",
+    "name": "Кастет",
+    "icon": "media/ui/ic_wp_gauntlet_00.png",
+    "bonus": "АТК, когда кастет снаряжен +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "claw",
+    "name": "Коготь",
+    "icon": "media/ui/ic_wp_claw_00.png",
+    "bonus": "АТК, когда коготь снаряжен +10,0%",
+    "view": "weapon",
+    "level": 100,
+    "percent": 100,
+    "grade": "Космос"
+  },
+  {
+    "id": "shield",
+    "name": "Щит",
+    "icon": "media/ui/ic_wp_shield_00.png",
+    "level": 82,
+    "grade": "Космос",
+    "percent": 0,
+    "bonus": "HP при наличии щита +8,2%",
+    "view": "weapon"
+  },
+  {
+    "id": "acc",
+    "name": "Аксессуары",
+    "icon": "media/ui/ic_wp_acc_00.png",
+    "level": 86,
+    "grade": "Космос",
+    "percent": 67,
+    "bonus": "ЗАЩ, когда аксессуар оснащен +8,6%",
+    "view": "detail"
+  },
+  {
+    "id": "hero_skin",
+    "name": "Костюм героя",
+    "icon": "media/ui/ic_wp_costume_00.png",
+    "level": 100,
+    "grade": "Космос",
+    "percent": 100,
+    "bonus": "HP +10,0%",
+    "view": "detail"
+  },
+  {
+    "id": "costume_wp",
+    "name": "Костюм экипировки",
+    "icon": "media/ui/ic_wp_costume_wp_00.png",
+    "level": 100,
+    "grade": "Космос",
+    "percent": 100,
+    "bonus": "АТК +10,0%",
+    "view": "detail"
+  },
+  {
+    "id": "portrait_skin",
+    "name": "Иллюстрированный костюм",
+    "icon": "media/ui/ic_wp_costume_s_00.png",
+    "level": 22,
+    "grade": "Эксперт",
+    "percent": 0,
+    "bonus": "АТК +2,2%",
+    "view": "detail"
+  },
+  {
+    "id": "card",
+    "name": "Карта",
+    "icon": "media/ui/ic_wp_card_00.png",
+    "level": 100,
+    "grade": "Космос",
+    "percent": 100,
+    "bonus": "АТК, когда карта снаряжена +10,0%",
+    "view": "detail"
+  },
+  {
+    "id": "merch",
+    "name": "Товар",
+    "icon": "media/ui/ic_wp_merch_00.png",
+    "level": 40,
+    "grade": "Супер Мастер",
+    "percent": 50,
+    "bonus": "АТК при экипированном товаре +4,0%",
+    "view": "detail"
+  },
+  {
+    "id": "relic",
+    "name": "Реликвия",
+    "icon": "media/ui/ic_wp_bracelet_00.png",
+    "level": 20,
+    "grade": "Эксперт",
+    "percent": 0,
+    "bonus": "АТК при экипированной реликвии +2,0%",
+    "view": "detail"
+  },
+  {
+    "id": "jewel",
+    "name": "Драгоценность",
+    "icon": "media/ui/ic_wp_jewel_00.png",
+    "level": 20,
+    "grade": "Эксперт",
+    "percent": 0,
+    "bonus": "АТК +2,0%",
+    "view": "detail"
+  }
+]

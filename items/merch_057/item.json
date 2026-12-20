@@ -1,0 +1,15 @@
+{
+  "name": "Merch laura diary",
+  "category": "merch",
+  "icon": "icon.png",
+  "rank": 1,
+  "owned": true,
+  "exclusive": false,
+  "priority": 56,
+  "rarity": 1,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

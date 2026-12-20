@@ -1,0 +1,15 @@
+{
+  "title": "Кто наиболее свободен, тот наиболее силен.",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_firstbishop_myth"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      6,
+      6
+    ]
+  ]
+}

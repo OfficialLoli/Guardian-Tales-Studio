@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №491",
+  "category": "hero_skin",
+  "priority": 490,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 92,
+  "sprite": "rockstar_idol_captain",
+  "model": "./chibi/rockstar_idol_captain.json",
+  "loop": "idle_side",
+  "wearers": [
+    "rockstar_idol_captain"
+  ],
+  "needsName": true
+}

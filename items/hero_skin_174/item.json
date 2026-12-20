@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №174",
+  "category": "hero_skin",
+  "priority": 173,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "legendary_hero_oriental_sword",
+  "model": "./chibi/legendary_hero_oriental_sword.json",
+  "loop": "idle_side",
+  "wearers": [
+    "legendary_hero_3"
+  ],
+  "needsName": true
+}

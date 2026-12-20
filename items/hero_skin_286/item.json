@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №286",
+  "category": "hero_skin",
+  "priority": 285,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "redhood_bath",
+  "model": "./chibi/redhood_bath.json",
+  "loop": "idle_side",
+  "wearers": [
+    "redhood_3"
+  ],
+  "needsName": true
+}

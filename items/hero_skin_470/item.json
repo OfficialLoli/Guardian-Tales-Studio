@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №470",
+  "category": "hero_skin",
+  "priority": 469,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "fox_mouse_nari",
+  "model": "./chibi/fox_mouse_nari.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fox_mouse_nari"
+  ],
+  "needsName": true
+}

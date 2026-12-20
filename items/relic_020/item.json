@@ -1,0 +1,15 @@
+{
+  "name": "Писание",
+  "category": "relic",
+  "priority": 19,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 1,
+  "rarity": 1,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 68,
+  "levels": [],
+  "sections": []
+}

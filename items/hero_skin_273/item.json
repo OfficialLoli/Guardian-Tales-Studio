@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №273",
+  "category": "hero_skin",
+  "priority": 272,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "parvati_nun",
+  "model": "./chibi/parvati_nun.json",
+  "loop": "idle_side",
+  "wearers": [
+    "parvati_3"
+  ],
+  "needsName": true
+}

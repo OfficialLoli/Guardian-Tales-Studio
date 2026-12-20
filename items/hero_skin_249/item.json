@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №249",
+  "category": "hero_skin",
+  "priority": 248,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 58,
+  "sprite": "summer_amy_cheerleader",
+  "model": "./chibi/summer_amy_cheerleader.json",
+  "loop": "idle_side",
+  "wearers": [
+    "summer_amy_3"
+  ],
+  "needsName": true
+}

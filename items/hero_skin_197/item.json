@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №197",
+  "category": "hero_skin",
+  "priority": 196,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "goat_girl_firefighters_animal",
+  "model": "./chibi/goat_girl_firefighters_animal.json",
+  "loop": "idle_side",
+  "wearers": [
+    "goat_girl_3"
+  ],
+  "needsName": true
+}

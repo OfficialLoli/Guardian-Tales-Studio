@@ -1,0 +1,15 @@
+{
+  "name": "Dark magic ring accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 21,
+  "rarity": 4,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №99",
+  "category": "hero_skin",
+  "priority": 98,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "succubus_noble_resort2",
+  "model": "./chibi/succubus_noble_resort2.json",
+  "loop": "idle_side",
+  "wearers": [
+    "succubus_noble_3"
+  ],
+  "needsName": true
+}

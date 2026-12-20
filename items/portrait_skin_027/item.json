@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №27",
+  "category": "portrait_skin",
+  "priority": 26,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "eight_tail_hammock",
+  "art": "media/models/illust_eight_tail_hammock/illust_eight_tail_hammock.json",
+  "bg": "media/models/bg_eight_tail_hammock.png",
+  "model": "./chibi/eight_tail_hammock.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eight_tail_3"
+  ],
+  "special": false,
+  "needsName": true
+}

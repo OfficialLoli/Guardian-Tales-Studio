@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №305",
+  "category": "hero_skin",
+  "priority": 304,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "mercenary_summer",
+  "model": "./chibi/mercenary_summer.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mercenary_3"
+  ],
+  "needsName": true
+}

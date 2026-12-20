@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №536",
+  "category": "hero_skin",
+  "priority": 535,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 73,
+  "sprite": "cuty_berserker",
+  "model": "./chibi/cuty_berserker.json",
+  "loop": "idle_side",
+  "wearers": [
+    "cuty_berserker"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №421",
+  "category": "hero_skin",
+  "priority": 420,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "store_angel_airline",
+  "model": "./chibi/store_angel_airline.json",
+  "loop": "idle_side",
+  "wearers": [
+    "store_angel_3"
+  ],
+  "needsName": true
+}

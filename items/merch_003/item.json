@@ -1,0 +1,15 @@
+{
+  "name": "Merch mad panda trophy",
+  "category": "merch",
+  "icon": "icon.png",
+  "rank": 3,
+  "owned": true,
+  "exclusive": false,
+  "priority": 2,
+  "rarity": 3,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

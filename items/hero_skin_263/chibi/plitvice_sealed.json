@@ -1,0 +1,5 @@
+{
+  "texture": "plitvice_sealed.png",
+  "skeleton": "plitvice_sealed_side.skel.bytes",
+  "atlas": "plitvice_sealed.atlas.txt"
+}

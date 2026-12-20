@@ -1,0 +1,16 @@
+{
+  "name": "Аксессуары №32",
+  "category": "acc",
+  "priority": 31,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 4,
+  "rarity": 4,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 46,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

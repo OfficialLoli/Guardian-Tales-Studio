@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №107",
+  "category": "hero_skin",
+  "priority": 106,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "lady_thief_band2",
+  "model": "./chibi/lady_thief_band2.json",
+  "loop": "idle_side",
+  "wearers": [
+    "lady_thief_3"
+  ],
+  "needsName": true
+}

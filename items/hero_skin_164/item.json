@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №164",
+  "category": "hero_skin",
+  "priority": 163,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "flower_girl_kittsaten",
+  "model": "./chibi/flower_girl_kittsaten.json",
+  "loop": "idle_side",
+  "wearers": [
+    "flower_girl_3"
+  ],
+  "needsName": true
+}

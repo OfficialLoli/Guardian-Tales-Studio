@@ -1,0 +1,41 @@
+{
+  "name": "Sunyeo",
+  "category": "rifle",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": true,
+  "priority": 7,
+  "rarity": 5,
+  "scale": 78,
+  "book": true,
+  "collab": false,
+  "variants": [
+    "cwp_sunyeo",
+    "cwp_sunyeo_myth"
+  ],
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "rifle_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": -23,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.7254,
+        "offsetX": 0.052,
+        "offsetY": 0.035,
+        "followRotation": true,
+        "restAngle": 30
+      }
+    ]
+  }
+}

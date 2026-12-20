@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №22",
+  "category": "portrait_skin",
+  "priority": 21,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "dancing_archer_star_night",
+  "art": "media/models/illust_dancing_archer_star_night/illust_dancing_archer_star_night.json",
+  "bg": "media/models/bg_dancing_archer_star_night.png",
+  "model": "./chibi/dancing_archer_star_night.json",
+  "loop": "idle_side",
+  "wearers": [
+    "dancing_archer_3"
+  ],
+  "special": false,
+  "needsName": true
+}

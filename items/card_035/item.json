@@ -1,0 +1,11 @@
+{
+  "name": "Карта №35",
+  "category": "card",
+  "priority": 34,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 68,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

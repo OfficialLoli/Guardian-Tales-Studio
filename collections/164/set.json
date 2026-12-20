@@ -1,0 +1,25 @@
+{
+  "title": "Золотая лихорадка",
+  "stat": "ЗАЩ",
+  "bonus": 0.2,
+  "items": [
+    "pearl_earring_accessory",
+    "amethyst_earring_accessory",
+    "ruby_ring_accessory"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      5
+    ]
+  ]
+}

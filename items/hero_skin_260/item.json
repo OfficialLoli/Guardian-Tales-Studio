@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №260",
+  "category": "hero_skin",
+  "priority": 259,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "cyborg_monk_darkness",
+  "model": "./chibi/cyborg_monk_darkness.json",
+  "loop": "idle_side",
+  "wearers": [
+    "cyborg_monk_3"
+  ],
+  "needsName": true
+}

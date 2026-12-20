@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №165",
+  "category": "hero_skin",
+  "priority": 164,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "mermaid_festival",
+  "model": "./chibi/mermaid_festival.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mermaid_3"
+  ],
+  "needsName": true
+}

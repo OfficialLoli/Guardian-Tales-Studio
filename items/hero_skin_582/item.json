@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №582",
+  "category": "hero_skin",
+  "priority": 581,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "student_female",
+  "model": "./chibi/student_female.json",
+  "loop": "idle_side",
+  "wearers": [
+    "student_female"
+  ],
+  "needsName": true
+}

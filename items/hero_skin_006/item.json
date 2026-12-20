@@ -1,0 +1,17 @@
+{
+  "name": "Костюм героя №6",
+  "category": "hero_skin",
+  "priority": 5,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 72,
+  "sprite": "knight_lunar_new_year",
+  "model": "./chibi/knight_lunar_new_year.json",
+  "loop": "idle_side",
+  "wearers": [
+    "knight_female_1",
+    "knight_male_1"
+  ],
+  "needsName": true
+}

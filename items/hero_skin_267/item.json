@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №267",
+  "category": "hero_skin",
+  "priority": 266,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 94,
+  "sprite": "sea_witch_serving",
+  "model": "./chibi/sea_witch_serving.json",
+  "loop": "idle_side",
+  "wearers": [
+    "sea_witch_3"
+  ],
+  "needsName": true
+}

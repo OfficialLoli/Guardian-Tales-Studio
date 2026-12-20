@@ -1,0 +1,15 @@
+{
+  "title": "Природа защитит тебя.",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_forestelf"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

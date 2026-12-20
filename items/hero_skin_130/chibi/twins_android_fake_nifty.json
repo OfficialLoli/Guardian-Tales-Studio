@@ -1,0 +1,5 @@
+{
+  "texture": "twins_android_fake_nifty.png",
+  "skeleton": "twins_android_fake_nifty_side.skel.bytes",
+  "atlas": "twins_android_fake_nifty.atlas.txt"
+}

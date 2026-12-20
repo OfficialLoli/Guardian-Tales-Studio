@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №462",
+  "category": "hero_skin",
+  "priority": 461,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "succubus_noble_cafe_suit",
+  "model": "./chibi/succubus_noble_cafe_suit.json",
+  "loop": "idle_side",
+  "wearers": [
+    "succubus_noble_3"
+  ],
+  "needsName": true
+}

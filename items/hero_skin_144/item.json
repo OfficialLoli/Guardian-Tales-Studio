@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №144",
+  "category": "hero_skin",
+  "priority": 143,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "forest_elf_tree_elf",
+  "model": "./chibi/forest_elf_tree_elf.json",
+  "loop": "idle_side",
+  "wearers": [
+    "forest_elf_3"
+  ],
+  "needsName": true
+}

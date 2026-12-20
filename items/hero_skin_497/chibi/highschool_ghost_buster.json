@@ -1,0 +1,5 @@
+{
+  "texture": "highschool_ghost_buster.png",
+  "skeleton": "highschool_ghost_buster_side.skel.bytes",
+  "atlas": "highschool_ghost_buster.atlas.txt"
+}

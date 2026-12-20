@@ -1,0 +1,37 @@
+{
+  "name": "Ice crystal basket",
+  "category": "basket",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 62,
+  "rarity": 3,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "basket_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.3999,
+        "offsetX": -0.035,
+        "offsetY": -0.012,
+        "followRotation": true,
+        "restAngle": -180
+      }
+    ]
+  }
+}

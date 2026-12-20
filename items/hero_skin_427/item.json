@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №427",
+  "category": "hero_skin",
+  "priority": 426,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "eugene_archangel",
+  "model": "./chibi/eugene_archangel.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eugene_3"
+  ],
+  "needsName": true
+}

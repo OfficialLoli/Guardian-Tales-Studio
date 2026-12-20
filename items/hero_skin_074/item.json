@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №74",
+  "category": "hero_skin",
+  "priority": 73,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "wrestler_halloween_scarecrow",
+  "model": "./chibi/wrestler_halloween_scarecrow.json",
+  "loop": "idle_side",
+  "wearers": [
+    "wrestler_3"
+  ],
+  "needsName": true
+}

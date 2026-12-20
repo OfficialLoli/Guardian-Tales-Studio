@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №416",
+  "category": "hero_skin",
+  "priority": 415,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "plitvice_mecha",
+  "model": "./chibi/plitvice_mecha.json",
+  "loop": "idle_side",
+  "wearers": [
+    "plitvice_3"
+  ],
+  "needsName": true
+}

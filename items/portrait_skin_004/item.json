@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №4",
+  "category": "portrait_skin",
+  "priority": 3,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "invader_knight_dead_cell",
+  "model": "./chibi/invader_knight_dead_cell.json",
+  "art": "media/models/illust_invader_knight_dead_cell/illust_invader_knight_dead_cell.json",
+  "bg": "media/models/bg_invader_knight_dead_cell.png",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "special": true,
+  "needsName": true
+}

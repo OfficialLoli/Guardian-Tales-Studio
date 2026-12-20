@@ -1,0 +1,15 @@
+{
+  "name": "Tsunami necklace accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 34,
+  "rarity": 4,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №26",
+  "category": "portrait_skin",
+  "priority": 25,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "legendary_hero_old",
+  "art": "media/models/illust_legendary_hero_old/illust_legendary_hero_old.json",
+  "bg": "media/models/bg_legendary_hero_old.png",
+  "model": "./chibi/legendary_hero_old.json",
+  "loop": "idle_side",
+  "wearers": [
+    "legendary_hero_3"
+  ],
+  "special": false,
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №530",
+  "category": "hero_skin",
+  "priority": 529,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "primitive",
+  "model": "./chibi/primitive.json",
+  "loop": "idle_side",
+  "wearers": [
+    "primitive"
+  ],
+  "needsName": true
+}

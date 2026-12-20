@@ -1,0 +1,12 @@
+{
+  "name": "Аметист",
+  "category": "jewel",
+  "priority": 12,
+  "owned": true,
+  "icon": "icon.png",
+  "grade": 8,
+  "book": true,
+  "scale": 48,
+  "resistance": null,
+  "source": ""
+}

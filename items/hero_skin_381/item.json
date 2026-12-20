@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №381",
+  "category": "hero_skin",
+  "priority": 380,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "fire_harpy_detective",
+  "model": "./chibi/fire_harpy_detective.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fire_harpy_3"
+  ],
+  "needsName": true
+}

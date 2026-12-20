@@ -1,0 +1,15 @@
+{
+  "name": "Blessing necklace accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 48,
+  "rarity": 3,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

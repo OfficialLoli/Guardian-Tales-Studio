@@ -1,0 +1,15 @@
+{
+  "title": "Главный лидер Мира Демонов",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_demonceo"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Лук вулкан",
+  "category": "bow",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 44,
+  "rarity": 3,
+  "scale": 43,
+  "book": true,
+  "collab": false,
+  "levels": [
+    {
+      "level": 1,
+      "dps": "437–459",
+      "attack": "Огонь АТК 206–216"
+    }
+  ],
+  "options": "Лечить 152\nШанс критич. удара 6,0%",
+  "skill": "Огненный лазер",
+  "effect": "Запускает лазер огненного типа. Переводит врагов в состояние ранен.",
+  "sub": "ЗАЩ +18,0%\nHP +14,0%\nСкорость восстановления навыка +4,0%",
+  "preview": {
+    "level": 1,
+    "power": 150,
+    "cooldown": "7"
+  },
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "bow_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": -12,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.3999,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": -82
+      }
+    ]
+  },
+  "subRange": "1–2",
+  "noSub": false
+}

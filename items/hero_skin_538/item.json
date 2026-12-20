@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №538",
+  "category": "hero_skin",
+  "priority": 537,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "genius_magician",
+  "model": "./chibi/genius_magician.json",
+  "loop": "idle_side",
+  "wearers": [
+    "genius_magician"
+  ],
+  "needsName": true
+}

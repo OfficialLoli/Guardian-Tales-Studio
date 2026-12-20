@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №187",
+  "category": "hero_skin",
+  "priority": 186,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "demon_slayer_summer_beach",
+  "model": "./chibi/demon_slayer_summer_beach.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_slayer_3"
+  ],
+  "needsName": true
+}

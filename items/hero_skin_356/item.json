@@ -1,0 +1,15 @@
+{
+  "name": "Камаэль-мафиози",
+  "category": "hero_skin",
+  "priority": 355,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 70,
+  "sprite": "kamael_mafia",
+  "model": "./chibi/kamael_mafia.json",
+  "loop": "idle_side",
+  "wearers": [
+    "kamael_3"
+  ]
+}

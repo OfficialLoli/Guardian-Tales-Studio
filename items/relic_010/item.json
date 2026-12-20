@@ -1,0 +1,15 @@
+{
+  "name": "Канделябр",
+  "category": "relic",
+  "priority": 9,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 1,
+  "rarity": 1,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 68,
+  "levels": [],
+  "sections": []
+}

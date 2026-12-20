@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №3",
+  "category": "hero_skin",
+  "priority": 2,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "summer_android_idle_moment",
+  "model": "./chibi/summer_android_idle_moment.json",
+  "loop": "idle_side",
+  "wearers": [
+    "summer_android_3"
+  ],
+  "needsName": true
+}

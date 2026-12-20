@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №552",
+  "category": "hero_skin",
+  "priority": 551,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "bard_girl",
+  "model": "./chibi/bard_girl.json",
+  "loop": "idle_side",
+  "wearers": [
+    "bard_girl"
+  ],
+  "needsName": true
+}

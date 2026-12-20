@@ -1,0 +1,5 @@
+{
+  "texture": "white_druid_black_tiger.png",
+  "skeleton": "white_druid_black_tiger_side.skel.bytes",
+  "atlas": "white_druid_black_tiger.atlas.txt"
+}

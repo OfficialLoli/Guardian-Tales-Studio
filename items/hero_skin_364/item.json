@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №364",
+  "category": "hero_skin",
+  "priority": 363,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 72,
+  "sprite": "demon_ceo_disguised",
+  "model": "./chibi/demon_ceo_disguised.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_ceo_3"
+  ],
+  "needsName": true
+}

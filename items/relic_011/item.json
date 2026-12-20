@@ -1,0 +1,15 @@
+{
+  "name": "Святой Грааль",
+  "category": "relic",
+  "priority": 10,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 5,
+  "rarity": 5,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 68,
+  "levels": [],
+  "sections": []
+}

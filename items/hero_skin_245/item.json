@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №245",
+  "category": "hero_skin",
+  "priority": 244,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "dokkaebi_mouse",
+  "model": "./chibi/dokkaebi_mouse.json",
+  "loop": "idle_side",
+  "wearers": [
+    "dokkaebi_3"
+  ],
+  "needsName": true
+}

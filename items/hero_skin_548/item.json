@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №548",
+  "category": "hero_skin",
+  "priority": 547,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "dark_knight_female",
+  "model": "./chibi/dark_knight_female.json",
+  "loop": "idle_side",
+  "wearers": [
+    "dark_knight_female"
+  ],
+  "needsName": true
+}

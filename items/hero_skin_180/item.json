@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №180",
+  "category": "hero_skin",
+  "priority": 179,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "boatracing_girl_bluerose_assassin",
+  "model": "./chibi/boatracing_girl_bluerose_assassin.json",
+  "loop": "idle_side",
+  "wearers": [
+    "boatracing_girl_3"
+  ],
+  "needsName": true
+}

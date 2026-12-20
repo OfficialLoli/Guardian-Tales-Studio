@@ -1,0 +1,25 @@
+{
+  "title": "Вся темная мода",
+  "stat": "ЗАЩ",
+  "bonus": 0.2,
+  "items": [
+    "gauntlet_041",
+    "claw_034",
+    "black_crown_ring_accessory"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ]
+}

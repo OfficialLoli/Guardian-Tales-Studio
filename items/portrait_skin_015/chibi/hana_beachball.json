@@ -1,0 +1,5 @@
+{
+  "texture": "hana_beachball.png",
+  "skeleton": "hana_beachball_side.skel.bytes",
+  "atlas": "hana_beachball.atlas.txt"
+}

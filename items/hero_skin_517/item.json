@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №517",
+  "category": "hero_skin",
+  "priority": 516,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "aojai",
+  "model": "./chibi/aojai.json",
+  "loop": "idle_side",
+  "wearers": [
+    "aojai"
+  ],
+  "needsName": true
+}

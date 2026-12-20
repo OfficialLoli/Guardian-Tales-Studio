@@ -1,0 +1,15 @@
+{
+  "title": "Девушка с тревожной силой",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_necromancer"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

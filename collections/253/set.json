@@ -1,0 +1,10 @@
+{
+  "title": "Ты герой!",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_482",
+    "hero_skin_481"
+  ],
+  "level": ""
+}

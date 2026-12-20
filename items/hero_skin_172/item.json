@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №172",
+  "category": "hero_skin",
+  "priority": 171,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "vampire_noble_space_cat",
+  "model": "./chibi/vampire_noble_space_cat.json",
+  "loop": "idle_side",
+  "wearers": [
+    "vampire_noble_3"
+  ],
+  "needsName": true
+}

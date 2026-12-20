@@ -1,0 +1,12 @@
+{
+  "title": "Восходящая звезда арены",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_516",
+    "hero_skin_515",
+    "hero_skin_556",
+    "hero_skin_544"
+  ],
+  "level": ""
+}

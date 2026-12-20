@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №409",
+  "category": "hero_skin",
+  "priority": 408,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "priestess_succubuzz",
+  "model": "./chibi/priestess_succubuzz.json",
+  "loop": "idle_side",
+  "wearers": [
+    "priestess_3"
+  ],
+  "needsName": true
+}

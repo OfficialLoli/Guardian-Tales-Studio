@@ -1,0 +1,15 @@
+{
+  "title": "Я же не для тебя это принесла!",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_whitedaygirgas"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

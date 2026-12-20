@@ -1,0 +1,15 @@
+{
+  "title": "Еще... еще... еще...!",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "cwp_madscientist"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      4,
+      5
+    ]
+  ]
+}

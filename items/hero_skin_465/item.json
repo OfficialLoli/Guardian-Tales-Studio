@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №465",
+  "category": "hero_skin",
+  "priority": 464,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "witch_coco_super_star",
+  "model": "./chibi/witch_coco_super_star.json",
+  "loop": "idle_side",
+  "wearers": [
+    "witch_coco_3"
+  ],
+  "needsName": true
+}

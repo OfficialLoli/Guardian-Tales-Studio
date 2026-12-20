@@ -1,0 +1,15 @@
+{
+  "title": "Принесите... Принесите мне чаю!",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_chinachef"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

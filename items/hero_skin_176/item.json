@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №176",
+  "category": "hero_skin",
+  "priority": 175,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "summer_android_party_mermaid",
+  "model": "./chibi/summer_android_party_mermaid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "summer_android_3"
+  ],
+  "needsName": true
+}

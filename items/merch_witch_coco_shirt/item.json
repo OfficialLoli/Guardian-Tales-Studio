@@ -1,0 +1,15 @@
+{
+  "name": "Merch witch coco shirt",
+  "category": "merch",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 18,
+  "rarity": 3,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

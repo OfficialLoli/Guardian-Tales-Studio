@@ -1,0 +1,15 @@
+{
+  "name": "Merch mayreel cushion",
+  "category": "merch",
+  "icon": "icon.png",
+  "rank": 3,
+  "owned": true,
+  "exclusive": false,
+  "priority": 40,
+  "rarity": 2,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

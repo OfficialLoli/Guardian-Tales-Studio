@@ -1,0 +1,23 @@
+{
+  "name": "Проклятый Камаэль",
+  "category": "portrait_skin",
+  "priority": 15,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "kamael_cursed",
+  "model": "./chibi/kamael_cursed.json",
+  "art": "media/models/illust_kamael_cursed/illust_kamael_cursed.json",
+  "bg": "media/models/bg_kamael_cursed.png",
+  "loop": "idle_side",
+  "type": "Супер костюм",
+  "wearers": [
+    "kamael_3"
+  ],
+  "special": false,
+  "artId": "super",
+  "tracks": [
+    "[sub]idle_side"
+  ]
+}

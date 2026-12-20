@@ -1,0 +1,20 @@
+{
+  "title": "Вампиры и суккубы",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_vampirenoble",
+    "sword2_028"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ]
+}

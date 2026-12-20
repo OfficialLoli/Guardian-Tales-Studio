@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №136",
+  "category": "hero_skin",
+  "priority": 135,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 77,
+  "sprite": "valentine_ameris_winter_student",
+  "model": "./chibi/valentine_ameris_winter_student.json",
+  "loop": "idle_side",
+  "wearers": [
+    "valentine_ameris_3"
+  ],
+  "needsName": true
+}

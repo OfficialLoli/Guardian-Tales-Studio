@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №337",
+  "category": "hero_skin",
+  "priority": 336,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "store_angel_manager",
+  "model": "./chibi/store_angel_manager.json",
+  "loop": "idle_side",
+  "wearers": [
+    "store_angel_3"
+  ],
+  "needsName": true
+}

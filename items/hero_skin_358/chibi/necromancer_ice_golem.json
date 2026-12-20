@@ -1,0 +1,5 @@
+{
+  "texture": "necromancer_ice_golem.png",
+  "skeleton": "necromancer_ice_golem_side.skel.bytes",
+  "atlas": "necromancer_ice_golem.atlas.txt"
+}

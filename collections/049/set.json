@@ -1,0 +1,15 @@
+{
+  "title": "Готов к битве?",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "cwp_akayuki"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      4,
+      5
+    ]
+  ]
+}

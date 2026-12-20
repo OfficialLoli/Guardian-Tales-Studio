@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №62",
+  "category": "hero_skin",
+  "priority": 61,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "klen_magic_uniform",
+  "model": "./chibi/klen_magic_uniform.json",
+  "loop": "idle_side",
+  "wearers": [
+    "klen"
+  ],
+  "needsName": true
+}

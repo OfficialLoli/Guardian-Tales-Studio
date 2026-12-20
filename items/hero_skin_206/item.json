@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №206",
+  "category": "hero_skin",
+  "priority": 205,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "demon_governor_steerman",
+  "model": "./chibi/demon_governor_steerman.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_governor_3"
+  ],
+  "needsName": true
+}

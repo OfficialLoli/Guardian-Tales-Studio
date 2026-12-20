@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №121",
+  "category": "hero_skin",
+  "priority": 120,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "forest_elf_tree_make",
+  "model": "./chibi/forest_elf_tree_make.json",
+  "loop": "idle_side",
+  "wearers": [
+    "forest_elf_3"
+  ],
+  "needsName": true
+}

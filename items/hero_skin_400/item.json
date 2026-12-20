@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №400",
+  "category": "hero_skin",
+  "priority": 399,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 94,
+  "sprite": "mecha_android_space",
+  "model": "./chibi/mecha_android_space.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mecha_android_3"
+  ],
+  "needsName": true
+}

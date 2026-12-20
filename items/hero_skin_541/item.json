@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №541",
+  "category": "hero_skin",
+  "priority": 540,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "fknight_volleyball",
+  "model": "./chibi/fknight_volleyball.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fknight_volleyball"
+  ],
+  "needsName": true
+}

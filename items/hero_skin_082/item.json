@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №82",
+  "category": "hero_skin",
+  "priority": 81,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 77,
+  "sprite": "magical_girl_witch",
+  "model": "./chibi/magical_girl_witch.json",
+  "loop": "idle_side",
+  "wearers": [
+    "magical_girl_3"
+  ],
+  "needsName": true
+}

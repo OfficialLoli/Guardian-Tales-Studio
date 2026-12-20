@@ -1,0 +1,30 @@
+{
+  "title": "Хаотичный разрушитель",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "magic_lightning_rifle",
+    "yellowdragon_bow",
+    "nest_of_whitedragon_basket",
+    "authority_of_light_staff"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ]
+  ]
+}

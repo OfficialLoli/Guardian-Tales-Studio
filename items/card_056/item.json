@@ -1,0 +1,11 @@
+{
+  "name": "Карта №56",
+  "category": "card",
+  "priority": 55,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 68,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

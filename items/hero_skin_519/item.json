@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №519",
+  "category": "hero_skin",
+  "priority": 518,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 80,
+  "sprite": "youth_dragon",
+  "model": "./chibi/youth_dragon.json",
+  "loop": "idle_side",
+  "wearers": [
+    "youth_dragon"
+  ],
+  "needsName": true
+}

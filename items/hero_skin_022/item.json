@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №22",
+  "category": "hero_skin",
+  "priority": 21,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "pizza_delivery",
+  "model": "./chibi/pizza_delivery.json",
+  "loop": "idle_side",
+  "wearers": [
+    "pizza_delivery"
+  ],
+  "needsName": true
+}

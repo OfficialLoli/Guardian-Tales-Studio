@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №297",
+  "category": "hero_skin",
+  "priority": 296,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "demon_ceo_princess",
+  "model": "./chibi/demon_ceo_princess.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_ceo_3"
+  ],
+  "needsName": true
+}

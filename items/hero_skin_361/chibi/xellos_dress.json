@@ -1,0 +1,5 @@
+{
+  "texture": "xellos_dress.png",
+  "skeleton": "xellos_dress_side.skel.bytes",
+  "atlas": "xellos_dress.atlas.txt"
+}

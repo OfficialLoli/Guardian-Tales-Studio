@@ -1,0 +1,5 @@
+{
+  "texture": "alpaca_girl_pino_doll.png",
+  "skeleton": "alpaca_girl_pino_doll_side.skel.bytes",
+  "atlas": "alpaca_girl_pino_doll.atlas.txt"
+}

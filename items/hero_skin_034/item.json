@@ -1,0 +1,15 @@
+{
+  "name": "Камаэль на отдыхе",
+  "category": "hero_skin",
+  "priority": 33,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "kamael_retire",
+  "model": "./chibi/kamael_retire.json",
+  "loop": "idle_side",
+  "wearers": [
+    "kamael_3"
+  ]
+}

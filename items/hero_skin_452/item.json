@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №452",
+  "category": "hero_skin",
+  "priority": 451,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "librarian_hw_kangshi",
+  "model": "./chibi/librarian_hw_kangshi.json",
+  "loop": "idle_side",
+  "wearers": [
+    "librarian_3"
+  ],
+  "needsName": true
+}

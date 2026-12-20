@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guardian Tales Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/catalog.css" />
+    <link rel="stylesheet" href="css/loading.css" />
+  </head>
+  <body>
+    <main id="app" aria-label="Guardian Tales Studio"></main>
+    <script src="js/interface.js"></script>
+    <script src="js/media.js"></script>
+    <div id="loading" role="status">
+      <div class="sky"></div>
+      <div class="atlas">
+        <div class="sigil" aria-hidden="true">
+          <div class="compass"></div>
+          <div class="volumes">
+            <img src="assets/ui/ic_collection_book_00.png" alt="">
+            <img src="assets/ui/book_news.svg" alt="">
+            <img src="assets/ui/book_lore.svg" alt="">
+            <img src="assets/ui/ic_collection_book_01.png" alt="">
+          </div>
+        </div>
+        <div class="caption">Guardian Tales Studio</div>
+        <div class="meter" role="progressbar" aria-label="Загрузка данных" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+        <div class="count"><span>Открываем каталог…</span><b>0%</b></div>
+      </div>
+    </div>
+    <script src="vendor/runtime.js"></script>
+    <script src="js/spine.js"></script>
+    <script src="js/files.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

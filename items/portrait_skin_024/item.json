@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №24",
+  "category": "portrait_skin",
+  "priority": 23,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "priestess_raincoat",
+  "art": "media/models/illust_priestess_raincoat/illust_priestess_raincoat.json",
+  "bg": "media/models/bg_priestess_raincoat.png",
+  "model": "./chibi/priestess_raincoat.json",
+  "loop": "idle_side",
+  "wearers": [
+    "priestess_3"
+  ],
+  "special": false,
+  "needsName": true
+}

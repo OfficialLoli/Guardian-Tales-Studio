@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №571",
+  "category": "hero_skin",
+  "priority": 570,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "akayuki_china",
+  "model": "./chibi/akayuki_china.json",
+  "loop": "idle_side",
+  "wearers": [
+    "akayuki_3"
+  ],
+  "needsName": true
+}

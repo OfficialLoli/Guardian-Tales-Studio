@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №565",
+  "category": "hero_skin",
+  "priority": 564,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "east_iron_monarch",
+  "model": "./chibi/east_iron_monarch.json",
+  "loop": "idle_side",
+  "wearers": [
+    "east_iron_monarch"
+  ],
+  "needsName": true
+}

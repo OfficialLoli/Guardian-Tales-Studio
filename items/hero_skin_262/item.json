@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №262",
+  "category": "hero_skin",
+  "priority": 261,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 56,
+  "sprite": "hero_ai_vrplayer",
+  "model": "./chibi/hero_ai_vrplayer.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hero_ai_3"
+  ],
+  "needsName": true
+}

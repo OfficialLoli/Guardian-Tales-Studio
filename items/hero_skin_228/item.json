@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №228",
+  "category": "hero_skin",
+  "priority": 227,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 55,
+  "sprite": "hero_ai_firefighter",
+  "model": "./chibi/hero_ai_firefighter.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hero_ai_3"
+  ],
+  "needsName": true
+}

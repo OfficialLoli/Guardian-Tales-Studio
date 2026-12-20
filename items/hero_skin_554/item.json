@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №554",
+  "category": "hero_skin",
+  "priority": 553,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 56,
+  "sprite": "sapa_henchman",
+  "model": "./chibi/sapa_henchman.json",
+  "loop": "idle_side",
+  "wearers": [
+    "sapa_henchman"
+  ],
+  "needsName": true
+}

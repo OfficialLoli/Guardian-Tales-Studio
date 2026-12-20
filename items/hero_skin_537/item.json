@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №537",
+  "category": "hero_skin",
+  "priority": 536,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "gangho_m_female",
+  "model": "./chibi/gangho_m_female.json",
+  "loop": "idle_side",
+  "wearers": [
+    "gangho_m_female"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №209",
+  "category": "hero_skin",
+  "priority": 208,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 58,
+  "sprite": "slime_shuna_yukata",
+  "model": "./chibi/slime_shuna_yukata.json",
+  "loop": "idle_side",
+  "wearers": [
+    "slime_shuna"
+  ],
+  "needsName": true
+}

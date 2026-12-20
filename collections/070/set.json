@@ -1,0 +1,15 @@
+{
+  "title": "Растяжка - это обязательно! Остерегайся Сохи!",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_lifeguardyuze"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

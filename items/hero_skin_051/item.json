@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №51",
+  "category": "hero_skin",
+  "priority": 50,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "demon_ceo_rulestudent",
+  "model": "./chibi/demon_ceo_rulestudent.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_ceo_3"
+  ],
+  "needsName": true
+}

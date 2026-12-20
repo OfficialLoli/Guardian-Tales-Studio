@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №96",
+  "category": "hero_skin",
+  "priority": 95,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "hero_ai_journey",
+  "model": "./chibi/hero_ai_journey.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hero_ai_3"
+  ],
+  "needsName": true
+}

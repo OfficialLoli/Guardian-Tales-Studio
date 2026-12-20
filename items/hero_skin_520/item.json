@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №520",
+  "category": "hero_skin",
+  "priority": 519,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "shy_druid",
+  "model": "./chibi/shy_druid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "shy_druid"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Лук №68",
+  "category": "bow",
+  "priority": 67,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 4,
+  "rarity": 2,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 39,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "bow_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": -12,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.3627,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": -82
+      }
+    ]
+  },
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №66",
+  "category": "hero_skin",
+  "priority": 65,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "alicia_yuusha_hiden",
+  "model": "./chibi/alicia_yuusha_hiden.json",
+  "loop": "idle_side",
+  "wearers": [
+    "alicia_yuusha"
+  ],
+  "needsName": true
+}

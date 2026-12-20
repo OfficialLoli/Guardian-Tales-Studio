@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №284",
+  "category": "hero_skin",
+  "priority": 283,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "invader_knight_mafia",
+  "model": "./chibi/invader_knight_mafia.json",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "needsName": true
+}

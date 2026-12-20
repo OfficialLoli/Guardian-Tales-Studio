@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №35",
+  "category": "hero_skin",
+  "priority": 34,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "bridge_messenger_police",
+  "model": "./chibi/bridge_messenger_police.json",
+  "loop": "idle_side",
+  "wearers": [
+    "bridge_messenger_3"
+  ],
+  "needsName": true
+}

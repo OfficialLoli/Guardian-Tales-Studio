@@ -1,0 +1,16 @@
+{
+  "name": "Товар №8",
+  "category": "merch",
+  "priority": 7,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 4,
+  "rarity": 3,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 64,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

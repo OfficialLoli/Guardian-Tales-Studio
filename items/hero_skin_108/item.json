@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №108",
+  "category": "hero_skin",
+  "priority": 107,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 58,
+  "sprite": "demon_inspector_narrator",
+  "model": "./chibi/demon_inspector_narrator.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_inspector_3"
+  ],
+  "needsName": true
+}

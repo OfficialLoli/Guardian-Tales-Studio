@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №28",
+  "category": "portrait_skin",
+  "priority": 27,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "store_angel_teacher",
+  "art": "media/models/illust_store_angel_teacher/illust_store_angel_teacher.json",
+  "bg": "media/models/bg_store_angel_teacher.png",
+  "model": "./chibi/store_angel_teacher.json",
+  "loop": "idle_side",
+  "wearers": [
+    "store_angel_3"
+  ],
+  "special": false,
+  "needsName": true
+}

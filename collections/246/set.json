@@ -1,0 +1,12 @@
+{
+  "title": "Академия магии бастарда",
+  "stat": "HP",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_477",
+    "hero_skin_538",
+    "hero_skin_510",
+    "hero_skin_483"
+  ],
+  "level": ""
+}

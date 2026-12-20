@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №327",
+  "category": "hero_skin",
+  "priority": 326,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "robot_tanker_raiden",
+  "model": "./chibi/robot_tanker_raiden.json",
+  "loop": "idle_side",
+  "wearers": [
+    "robot_tanker_3"
+  ],
+  "needsName": true
+}

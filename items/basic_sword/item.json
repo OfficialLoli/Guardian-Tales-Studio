@@ -1,0 +1,35 @@
+{
+  "name": "Обычный меч",
+  "category": "sword1",
+  "priority": 999,
+  "icon": "icon.png",
+  "rank": 1,
+  "rarity": 1,
+  "book": true,
+  "owned": true,
+  "scale": 30,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "sword_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "angle": 0,
+        "x": 0.22,
+        "y": 0.78,
+        "scale": 0.279,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": 0
+      }
+    ]
+  }
+}

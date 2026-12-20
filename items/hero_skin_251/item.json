@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №251",
+  "category": "hero_skin",
+  "priority": 250,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 72,
+  "sprite": "mermaid_summer_beach",
+  "model": "./chibi/mermaid_summer_beach.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mermaid_3"
+  ],
+  "needsName": true
+}

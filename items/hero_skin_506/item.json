@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №506",
+  "category": "hero_skin",
+  "priority": 505,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "mecha_sniper",
+  "model": "./chibi/mecha_sniper.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mecha_sniper"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №540",
+  "category": "hero_skin",
+  "priority": 539,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "flower_president",
+  "model": "./chibi/flower_president.json",
+  "loop": "idle_side",
+  "wearers": [
+    "flower_president"
+  ],
+  "needsName": true
+}

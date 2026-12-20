@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №21",
+  "category": "portrait_skin",
+  "priority": 20,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "white_druid_black_tiger",
+  "art": "media/models/illust_white_druid_black_tiger/illust_white_druid_black_tiger.json",
+  "bg": "media/models/bg_white_druid_black_tiger.png",
+  "model": "./chibi/white_druid_black_tiger.json",
+  "loop": "idle_side",
+  "wearers": [
+    "white_druid_3"
+  ],
+  "special": false,
+  "needsName": true
+}

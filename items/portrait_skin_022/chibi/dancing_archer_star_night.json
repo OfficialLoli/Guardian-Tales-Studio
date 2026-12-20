@@ -1,0 +1,5 @@
+{
+  "texture": "dancing_archer_star_night.png",
+  "skeleton": "dancing_archer_star_night_side.skel.bytes",
+  "atlas": "dancing_archer_star_night.atlas.txt"
+}

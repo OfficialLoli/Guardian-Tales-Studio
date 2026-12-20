@@ -1,0 +1,12 @@
+{
+  "title": "Спортсмены",
+  "stat": "HP",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_328",
+    "hero_skin_236",
+    "hero_skin_219",
+    "hero_skin_201"
+  ],
+  "level": ""
+}

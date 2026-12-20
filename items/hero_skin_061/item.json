@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №61",
+  "category": "hero_skin",
+  "priority": 60,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "nelluru_student_magic",
+  "model": "./chibi/nelluru_student_magic.json",
+  "loop": "idle_side",
+  "wearers": [
+    "nelluru"
+  ],
+  "needsName": true
+}

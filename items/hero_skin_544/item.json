@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №544",
+  "category": "hero_skin",
+  "priority": 543,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 80,
+  "sprite": "nun_hitman",
+  "model": "./chibi/nun_hitman.json",
+  "loop": "idle_side",
+  "wearers": [
+    "nun_hitman"
+  ],
+  "needsName": true
+}

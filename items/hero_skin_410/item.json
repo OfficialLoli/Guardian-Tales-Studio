@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №410",
+  "category": "hero_skin",
+  "priority": 409,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "store_angel_vd_cupid",
+  "model": "./chibi/store_angel_vd_cupid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "store_angel_3"
+  ],
+  "needsName": true
+}

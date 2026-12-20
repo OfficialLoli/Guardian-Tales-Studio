@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №6",
+  "category": "portrait_skin",
+  "priority": 5,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 80,
+  "sprite": "demon_engineer_bunny_android",
+  "model": "./chibi/demon_engineer_bunny_android.json",
+  "art": "media/models/illust_demon_engineer_bunny_android/illust_demon_engineer_bunny_android.json",
+  "bg": "media/models/bg_demon_engineer_bunny_android.png",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_engineer_3"
+  ],
+  "special": true,
+  "needsName": true
+}

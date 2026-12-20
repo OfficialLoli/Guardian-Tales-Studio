@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №72",
+  "category": "hero_skin",
+  "priority": 71,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "adela_noble_skeleton",
+  "model": "./chibi/adela_noble_skeleton.json",
+  "loop": "idle_side",
+  "wearers": [
+    "adela_noble_3"
+  ],
+  "needsName": true
+}

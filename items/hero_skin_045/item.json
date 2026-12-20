@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №45",
+  "category": "hero_skin",
+  "priority": 44,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "gnome_doctor_west_patrol",
+  "model": "./chibi/gnome_doctor_west_patrol.json",
+  "loop": "idle_side",
+  "wearers": [
+    "gnome_doctor_3"
+  ],
+  "needsName": true
+}

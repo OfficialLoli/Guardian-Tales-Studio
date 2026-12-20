@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №466",
+  "category": "hero_skin",
+  "priority": 465,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "robot_tanker_three_times",
+  "model": "./chibi/robot_tanker_three_times.json",
+  "loop": "idle_side",
+  "wearers": [
+    "robot_tanker_3"
+  ],
+  "needsName": true
+}

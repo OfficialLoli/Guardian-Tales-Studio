@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №8",
+  "category": "hero_skin",
+  "priority": 7,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 81,
+  "sprite": "hana_magic_girl",
+  "model": "./chibi/hana_magic_girl.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hana_3"
+  ],
+  "needsName": true
+}

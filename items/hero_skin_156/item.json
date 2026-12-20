@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №156",
+  "category": "hero_skin",
+  "priority": 155,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "stark_winter",
+  "model": "./chibi/stark_winter.json",
+  "loop": "idle_side",
+  "wearers": [
+    "stark"
+  ],
+  "needsName": true
+}

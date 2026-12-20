@@ -1,0 +1,15 @@
+{
+  "title": "Премия за лучшие трюки",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_eugene"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

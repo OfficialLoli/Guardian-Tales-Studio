@@ -1,0 +1,30 @@
+{
+  "title": "Подземелья, древние демоны и герои",
+  "stat": "ATK",
+  "bonus": 0.2,
+  "items": [
+    "unicon_bow",
+    "sword1_037",
+    "mystic_wand",
+    "castle_gauntlet"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ]
+  ]
+}

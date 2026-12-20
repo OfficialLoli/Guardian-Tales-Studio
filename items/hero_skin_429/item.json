@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №429",
+  "category": "hero_skin",
+  "priority": 428,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 89,
+  "sprite": "leaf_fairy_tree_doll",
+  "model": "./chibi/leaf_fairy_tree_doll.json",
+  "loop": "idle_side",
+  "wearers": [
+    "leaf_fairy_3"
+  ],
+  "needsName": true
+}

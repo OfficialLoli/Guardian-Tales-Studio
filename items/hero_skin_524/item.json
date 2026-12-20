@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №524",
+  "category": "hero_skin",
+  "priority": 523,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "swindler",
+  "model": "./chibi/swindler_summer_beach.json",
+  "loop": "idle_side",
+  "wearers": [
+    "swindler_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,15 @@
+{
+  "name": "April fool 2025 accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 101,
+  "rarity": 4,
+  "scale": 57,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

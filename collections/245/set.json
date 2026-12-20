@@ -1,0 +1,12 @@
+{
+  "title": "Маньяк",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_475",
+    "hero_skin_491",
+    "hero_skin_555",
+    "hero_skin_504"
+  ],
+  "level": ""
+}

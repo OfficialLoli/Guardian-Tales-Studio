@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №442",
+  "category": "hero_skin",
+  "priority": 441,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "eight_tail_adult",
+  "model": "./chibi/eight_tail_adult.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eight_tail_3"
+  ],
+  "needsName": true
+}

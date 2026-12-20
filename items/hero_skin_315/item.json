@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №315",
+  "category": "hero_skin",
+  "priority": 314,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "summer_loraine_doctor",
+  "model": "./chibi/summer_loraine_doctor.json",
+  "loop": "idle_side",
+  "wearers": [
+    "summer_loraine_3"
+  ],
+  "needsName": true
+}

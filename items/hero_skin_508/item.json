@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №508",
+  "category": "hero_skin",
+  "priority": 507,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 92,
+  "sprite": "kart_hero",
+  "model": "./chibi/kart_hero.json",
+  "loop": "idle_side",
+  "wearers": [
+    "kart_hero"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №95",
+  "category": "hero_skin",
+  "priority": 94,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "succubus_noble_summer_beach_mask",
+  "model": "./chibi/succubus_noble_summer_beach_mask.json",
+  "loop": "idle_side",
+  "wearers": [
+    "succubus_noble_3"
+  ],
+  "needsName": true
+}

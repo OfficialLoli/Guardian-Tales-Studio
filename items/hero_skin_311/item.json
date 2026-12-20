@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №311",
+  "category": "hero_skin",
+  "priority": 310,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "future_knight_male",
+  "model": "./chibi/future_knight_male.json",
+  "loop": "idle_side",
+  "wearers": [
+    "future_knight_3"
+  ],
+  "needsName": true
+}

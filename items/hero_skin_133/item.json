@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №133",
+  "category": "hero_skin",
+  "priority": 132,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "demon_operator_strawberry",
+  "model": "./chibi/demon_operator_strawberry.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_operator_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №494",
+  "category": "hero_skin",
+  "priority": 493,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "highschool_knight_male",
+  "model": "./chibi/highschool_knight_male.json",
+  "loop": "idle_side",
+  "wearers": [
+    "highschool_knight_male"
+  ],
+  "needsName": true
+}

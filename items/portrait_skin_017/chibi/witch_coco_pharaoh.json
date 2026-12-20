@@ -1,0 +1,5 @@
+{
+  "texture": "witch_coco_pharaoh.png",
+  "skeleton": "witch_coco_pharaoh_side.skel.bytes",
+  "atlas": "witch_coco_pharaoh.atlas.txt"
+}

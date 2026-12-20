@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №473",
+  "category": "hero_skin",
+  "priority": 472,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 69,
+  "sprite": "uptown_lancer_girl_redpandapajama",
+  "model": "./chibi/uptown_lancer_girl_redpandapajama.json",
+  "loop": "idle_side",
+  "wearers": [
+    "uptown_lancer_girl_3"
+  ],
+  "needsName": true
+}

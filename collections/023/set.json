@@ -1,0 +1,15 @@
+{
+  "title": "Бессмертное пламя",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_plitvice"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

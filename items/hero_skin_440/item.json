@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №440",
+  "category": "hero_skin",
+  "priority": 439,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "invader_knight_boss",
+  "model": "./chibi/invader_knight_boss.json",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "needsName": true
+}

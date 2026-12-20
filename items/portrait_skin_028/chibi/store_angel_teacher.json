@@ -1,0 +1,5 @@
+{
+  "texture": "store_angel_teacher.png",
+  "skeleton": "store_angel_teacher_side.skel.bytes",
+  "atlas": "store_angel_teacher.atlas.txt"
+}

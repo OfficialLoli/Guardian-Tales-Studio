@@ -1,0 +1,16 @@
+{
+  "name": "Карточка рыцаря, владеющего кнутом",
+  "category": "card",
+  "priority": 9,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 68,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "HP +6,0%"
+      ]
+    }
+  ]
+}

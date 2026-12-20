@@ -1,0 +1,11 @@
+{
+  "name": "Карта №17",
+  "category": "card",
+  "priority": 16,
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 68,
+  "levels": [],
+  "sections": [],
+  "needsName": true
+}

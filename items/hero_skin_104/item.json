@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №104",
+  "category": "hero_skin",
+  "priority": 103,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "eugene_motored_rider",
+  "model": "./chibi/eugene_motored_rider.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eugene_3"
+  ],
+  "needsName": true
+}

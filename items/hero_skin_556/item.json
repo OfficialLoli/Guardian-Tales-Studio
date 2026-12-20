@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №556",
+  "category": "hero_skin",
+  "priority": 555,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 73,
+  "sprite": "modern_assassin",
+  "model": "./chibi/modern_assassin.json",
+  "loop": "idle_side",
+  "wearers": [
+    "modern_assassin"
+  ],
+  "needsName": true
+}

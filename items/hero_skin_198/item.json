@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №198",
+  "category": "hero_skin",
+  "priority": 197,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "desertelf_hunter_firefighter",
+  "model": "./chibi/desertelf_hunter_firefighter.json",
+  "loop": "idle_side",
+  "wearers": [
+    "desertelf_hunter_3"
+  ],
+  "needsName": true
+}

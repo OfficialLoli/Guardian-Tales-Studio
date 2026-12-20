@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №479",
+  "category": "hero_skin",
+  "priority": 478,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "summer_beach_librarian",
+  "model": "./chibi/summer_beach_librarian.json",
+  "loop": "idle_side",
+  "wearers": [
+    "summer_beach_librarian"
+  ],
+  "needsName": true
+}

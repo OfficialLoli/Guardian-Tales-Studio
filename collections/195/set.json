@@ -1,0 +1,15 @@
+{
+  "title": "Нашла тебя, теперь ты водишь!",
+  "stat": "HP",
+  "bonus": 1.0,
+  "items": [
+    "cwp_dokkaebi_myth"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      6,
+      6
+    ]
+  ]
+}

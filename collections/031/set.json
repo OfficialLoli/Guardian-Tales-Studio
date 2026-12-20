@@ -1,0 +1,15 @@
+{
+  "title": "Я выживу несмотря ни что",
+  "stat": "HP",
+  "bonus": 0.5,
+  "items": [
+    "cwp_survivor"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      4,
+      5
+    ]
+  ]
+}

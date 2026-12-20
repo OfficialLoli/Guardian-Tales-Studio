@@ -1,0 +1,15 @@
+{
+  "title": "Высшая сила мира демонов",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_legendaryhero"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

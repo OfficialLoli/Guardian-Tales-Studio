@@ -1,0 +1,391 @@
+// Каталог локальных данных. Никаких запросов к серверу при просмотре.
+window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
+  const { items, categories, sets, news } = window.content;
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const state = {
+    category: categories[0].id,
+    collection: false,
+    hide: false,
+    stat: "",
+    post: null,
+
+  };
+  const dialog = document.querySelector("#equipment"),
+    light = document.querySelector("#light");
+  const pct = (v) =>
+    "+" +
+    (v / 100).toLocaleString("ru-RU", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 2,
+    }) +
+    "%";
+  const source = (it) => it.path + it.icon;
+  function tile(it, level = it.grade || "", split=false) {
+    
+    const rank = Number(it.rank) || 0;
+    const r = it.rarity ?? rank;
+    const stars = ["grey","grey","blue","brown","yellow","green","green"][r];
+    return `<span class="tile r${r} ${split?"engraved":""} ${it.category} ${it.special?"special10":""}"><img class="sprite" style="--size:${Number(it.scale)||65}%" loading="lazy" src="${esc(source(it))}" alt="">${level ? "<small>" + level + "</small>" : ""}${flags(it,split)}<i>${(`<img src="media/ui/${r>=5?"ic_rank_star_green_00":"gacha_rank_star_"+stars}.png" alt="">`).repeat(rank)}</i></span>`;
+  }
+  function flags(it={book:true,exclusive:true},split=false) {
+    const marks=[];
+    if(it.book) marks.push("book_mark_00");
+    if(split)marks.push("only_mark_engrave_01");
+    else if(it.exclusive) marks.push(it.collab?"only_mark_collab_00":"only_mark_00");
+    return '<span class="flags">'+marks.map(m=>`<img src="media/ui/ic_slot_${m}.png" alt="">`).join("")+'</span>';
+  }
+  function card(it, level) {
+    return button(
+      tile(it, level),
+      "inspect:" + it.id,
+      "item-btn",
+      `title="${esc(it.name)}" aria-label="${esc(it.name)}"`,
+    );
+  }
+  function completed(s) {
+    return s.items.every(part => {
+      if(typeof part==="string") return byId.get(part)?.owned !== false;
+      return part.owned !== false && (!part.ref || byId.get(part.ref)?.owned !== false);
+    });
+  }
+  function partCard(s,part,index) {
+    if(typeof part==="string") {
+      const row=byId.get(part);
+      const [rarity,rank]=s.grades?.[index]||[row.rarity,row.rank];
+      return card({...row,book:true,rarity,rank},s.level);
+    }
+    const it=byId.get(part.ref);
+    const pic=`<span class="tile framed"><img loading="lazy" src="${esc(s.path+part.icon)}" alt=""></span>`;
+    return it ? button(pic,"inspect:"+it.id,"item-btn",`aria-label="${esc(it.name)}"`) : button(pic,"part:"+s.id+":"+s.items.indexOf(part),"item-btn",'aria-label="Увеличить изображение"');
+  }
+  const filters={"":"Все коллекции",gear:"Коллекция экипировки",skins:"Коллекция костюмов",ATK:"АТК бонус коллекции",ЗАЩ:"ЗАЩ бонус коллекции",HP:"HP бонус коллекции"};
+  const skinType=c=>["hero_skin","portrait_skin","costume_wp"].includes(c);
+  function matches(s){
+    const skin=s.items.some(id=>skinType(byId.get(id)?.category));
+    return !state.stat || s.stat===state.stat || state.stat===(skin?"skins":"gear");
+  }
+  const close10='<form method="dialog"><button aria-label="Закрыть">×</button></form>';
+  function show10(body,cls,title){
+    dialog.className="panel10 "+cls;
+    dialog.setAttribute("aria-label",title);
+    dialog.innerHTML=close10+body;
+    if(!dialog.open)dialog.showModal();
+  }
+  function guide10(mode){
+    const c=categories.find(c=>c.id===state.category);
+    let title="Помощь";
+    let body;
+    if(mode==="intro")body=`<h3>Знания</h3>Здесь можно проверить записи всех героев и предметов в игре. Награды можно получать каждый раз, когда вы собираете новых героев и предметы.
+      <h3>Знания о героях</h3>Здесь можно посмотреть основной профиль и способности героев, иллюстрации и голоса, историю и место в игре. Улучшая героев, вы получаете награды и бонусы, которые применяются ко всем героям.
+      <h3>Знания об объектах</h3>Вы получаете вознаграждение за приобретение знаний, когда приобретаете новый предмет.
+      <h3>Список коллекций</h3>Когда вы приобретаете все предметы в коллекции, вы получаете способность коллекции. Бонусы складываются и применяются ко всем героям.`;
+    else if(mode==="item-help")body=`<h3>Знание предмета</h3>При приобретении нового предмета вы будете получать награды за получение знаний.
+      ${[1,2,3,4,5,6].map(n=>`<div>${"☆".repeat(n)}　Оценка　<b>💎 ${n*10}</b></div>`).join("")}
+      <h3>Список Коллекции</h3>Можно заработать бонусы коллекций, если собрать все предметы из коллекции.<br>Полученные бонусы накапливаются и применяются ко всем героям.<br>Уровни предметов, которые не достигли необходимого уровня, будут отмечены красным.<br>Вы можете проверить свой прогресс, нажав кнопку «Получить».`;
+    else {
+      title="Уровень Знаний "+c.name;
+      body=`<h3>Повысить рейтинг знаний.</h3>Когда вы получаете или повышаете уровень предмета, вы можете зарабатывать Очки Знаний.<br>По мере увеличения уровня знаний бонус стата улучшается.
+      <p>${esc(c.name)}　Ур. ${c.level??100}　${esc(c.grade||"Космос")}<br>${esc(c.bonus)}</p>
+      ${["Новичок","Ученик","Эксперт","Мастер","Супер Мастер","Легенда","Миф","Космос"].map((t,i)=>`<section><span class="rank-medal"><img src="media/ui/ic_collection_rank_0${i}.png" alt=""><img src="${esc(c.icon)}" alt="${esc(c.name)}"></span> Ур. ${i*10}–${i===7?"":i*10+9}　<strong>${t}</strong></section>`).join("")}`;
+    }
+    show10(`<article><header>${esc(title)}</header><div class="libscroll">${body}</div></article>`,"reference10",title);
+  }
+  function dress10(box,it,kind){
+    const a=it.attachment;
+    const owner=content.wearers[a?.owner];
+    const src=owner?.model||it.model;
+    const settings=a?{helmet:owner?.helmet,mask:owner?.mask,baseline:box.classList.contains("doll10")?.8:.71,...a}:
+      {loop:it.loop,skin:it.skin,span:it.span||85,normalize:!it.span&&it.category==="hero_skin",baseline:.8,mounts:[]};
+    if(!src)return;
+    if(kind){
+      let img=box.querySelector(".held");
+      if(!img){img=document.createElement("img");img.className="held";box.append(img)}
+      img.src=source(it);
+    }
+    GTStage.dress(box,src,settings).catch(error=>{
+      console.warn("Модель",src,error);
+      box.innerHTML='<img class="static10" src="'+esc(source(it))+'" alt="">';
+    });
+  }
+  async function costumeView(box,item){
+    const fallback=()=>{box.innerHTML='<img class="static10" src="'+esc(source(item))+'" alt="">';};
+    try{
+      const data=item;
+      if(!box.isConnected||!dialog.open)return;
+      if(!data.model){fallback();return}
+      const src=data.model.startsWith("./")?item.path+data.model.slice(2):data.model;
+      await GTStage.dress(box,src,{loop:data.loop||"idle_side",tracks:data.tracks,skin:data.skin,
+        span:data.span||85,normalize:!data.span&&item.category==="hero_skin",baseline:.8,mounts:[]});
+    }catch(err){
+      console.warn("Не удалось открыть чиби",item.path,err);
+      fallback();
+    }
+  }
+  function special10(it,idx=0,art=false){
+    const c=it.category,name=esc(it.name);
+    const category=id=>esc(categories.find(x=>x.id===id)?.name||"");
+    const pic=f=>`<img src="${esc(it.path+f)}" alt="">`;
+    if(skinType(c)){
+      const wp=c==="costume_wp";
+      const model='<div class="doll10"></div>';
+      const users=wp?[{name:category(it.kind)}]:(it.wearers||[]).map(id=>{
+        const card=GTKnowledge.find(h=>h.id===id)||GTKnowledge.find(h=>h.id===id.replace(/_[1-6]$/,""));
+        if(!card)return {...content.wearers[id],id:null};
+        const stars=card.stars||3;
+        return {id:card.id,stars,name:card.name,face:card["character-icon"],
+          role:card.rarityLabel||(["","Обычный герой","Редкий герой","Уникальный герой"][stars]||"Герой")};
+      });
+      function wearer(u){
+        if(!u.id)return `<section>${u.face?`<img class="face10" src="${esc(u.face)}" alt="">`:""}${esc(u.name)}<br><small>${esc(u.role||"")}</small></section>`;
+        return `<button class="wearer12" data-person="${esc(u.id)}">
+          <span class="face10 mini"><img src="${esc(u.face)}" alt=""><canvas data-person="${esc(u.id)}" data-skin="${u.stars}"></canvas><b>${"★".repeat(u.stars)}</b></span>
+          <span>${esc(u.name)}<br><small>${esc(u.role)}</small></span></button>`;
+      }
+      show10(`<article><header>Инфо о костюме</header><div class="costbody"><div class="stage10 ${art?"art10":""}">${art?`<div class="live-art live-gallery" style="background-image:url('${esc(it.bg)}')"></div>`:model}
+        ${it.art?'<button data-switch aria-label="Сменить вид">⇆</button>':""}<p>${name}<br><small>${(it.type?esc(it.type):"")||(c==="portrait_skin"?"Специальный костюм":category(c))}</small></p></div>
+        <aside><header>${wp?"Надетая экипировка":"Используемые герои"}</header>${users.map(wearer).join("")}</aside></div></article>`,"cost10","Инфо о костюме");
+      for(const link of dialog.querySelectorAll("button[data-person]")){
+        link.onclick=()=>{fromHero=true;dialog.close();openHero(link.dataset.person)};
+      }
+      GTStage.mount(dialog,{chibi:{}},art?{src:it.art,loop:it.artLoop||"idle",galleryCamera:it.galleryCamera||{height:2310,x:.5,y:.18}}:null,loadHero);
+      if(!art){
+        const box=dialog.querySelector(".doll10");
+        if(box){if(wp)dress10(box,it,it.kind);else costumeView(box,it)}
+      }
+      const toggle=dialog.querySelector("[data-switch]");
+      if(toggle)toggle.onclick=()=>special10(it,0,!art);
+      return;
+    }
+    const gem=c==="jewel",merch=c==="merch",acc=c==="acc";
+    const title=gem?"Информация о драгоценности":merch?"Информация о товаре":"Инфо о экипировке";
+    const tabs=(it.levels||[]).map(l=>l.level);
+    const currentLevel=it.levels?.[idx];
+    const defense=currentLevel?.defense;
+    const sections=currentLevel?.sections||it.sections||[];
+    const line=t=>esc(t).replace(/\+\d+(?:,\d+)?%/g,"<em>$&</em>");
+    const body=gem&&it.resistance!=null?"Мистическое сопротивление "+esc(String(it.resistance)):
+      sections.length?sections.map(s=>(s.title?`<h4>${esc(s.title)}</h4>`:"")+s.lines.map(line).join("<br>")).join(""):
+      line(it.options||it.description||"").replaceAll("\n","<br>");
+    show10(`${gem?"":`<article><header>Пред. просмотр</header><div class="display10">${pic(it.icon)}<img src="media/ui/base.webp" alt=""></div></article>`}
+    <article><header>${title}</header><section class="summary10">${tile(it,tabs[idx]||it.grade)}<div>${name}<br><small>${gem?"Класс "+it.grade:category(c)}</small>${defense?`<h2>${defense} <small>ЗАЩ</small></h2>`:""}</div></section>
+    ${tabs.length?`<nav>${tabs.map((n,i)=>`<button data-index="${i}" class="${i===idx?"on":""}">Ур. ${n}</button>`).join("")}</nav>`:""}
+    <div class="libscroll">${body}</div>${acc||c==="relic"?"<footer>Опции показаны как их достижимое макс. значение.</footer>":""}</article>`,gem?"gem10":"pair10",title);
+    dialog.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>special10(it,+b.dataset.index));
+  }
+  function collection() {
+    const totals = { ATK: 0, ЗАЩ: 0, HP: 0 },
+      done = sets.filter(completed);
+    for (const s of done) totals[s.stat] += Math.round(100 * s.bonus);
+    const visible = sets.filter(
+      (s) =>
+        (!state.hide || !completed(s)) &&
+        matches(s),
+    );
+    return [
+      `<div class="libscroll set-list">${visible.map((s) => `<article><h4>${esc(s.title)}<b>Увл. ${s.stat}　${pct(Math.round(s.bonus * 100))}</b></h4><section>${s.items.map((part,index) => partCard(s,part,index)).join("")}<strong>${completed(s) ? "Завершено" : "В процессе"}</strong></section></article>`).join("") || "<p>Нет коллекций по этому фильтру</p>"}</div>
+   <footer><label><input type="checkbox" data-action="hide-sets" ${state.hide ? "checked" : ""}> Скрыть завершенные коллекции</label><details class="filter10"><summary class="filter"><span>☰</span>${filters[state.stat]}<img src="assets/ui/ic_filter_00.png" alt=""></summary><div>${Object.keys(filters).map(k=>button(filters[k],"filter10:"+(k||"all"),state.stat===k?"on":"")).join("")}</div></details></footer>`,
+      `<aside class="totals"><h2>Бонус коллекции</h2>${done.length}/${sets.length}<div>${Object.entries(
+        totals,
+      )
+        .map(([k, v]) => `<p>◆ Увл. ${k}<b>${pct(v)}</b></p>`)
+        .join(
+          "",
+        )}</div><p>Бонус коллекции применен ко всем Героям.</p></aside>`,
+    ];
+  }
+  function grid() {
+    return (
+      items
+        .filter(i => i.category === state.category)
+        .sort(
+          (a, b) =>
+            Math.min(5,b.baseRarity??b.rarity??0)-Math.min(5,a.baseRarity??a.rarity??0) ||
+            (a.priority ?? 10) - (b.priority ?? 10) ||
+            (b.rank || 0) - (a.rank || 0),
+        )
+        .map((i) => card(i))
+        .join("") || "<p>Нет предметов</p>"
+    );
+  }
+  function library() {
+    const cat = categories.find((c) => c.id === state.category),
+      list = items.filter((i) => i.category === cat.id),
+      n = list.filter((i) => i.owned !== false).length;
+    const [body, side] = state.collection
+      ? collection()
+      : [
+          `<div class="summary8">${button("?","rank-help","help rank10")}<span class="medal"><img src="${cat.icon}" alt=""></span><div><h2>${esc(cat.name)} <small>${n}/${list.length}</small></h2><span>${esc(cat.bonus || "")}</span><div class="progress9">Ур. ${cat.level ?? 100}　${cat.grade || "Космос"}<b>${cat.percent ?? 100}%</b><progress value="${cat.percent ?? 100}" max="100"></progress></div></div></div><div class="libscroll item-grid">${grid()}</div>`,
+          `<aside class="libscroll category8">${categories.map((c) => button(`<img src="${esc(c.icon)}" alt="">${esc(c.name)}`, "category:" + c.id, cat === c ? "on" : "")).join("")}</aside>`,
+        ];
+    return (
+      header("Знание предмета") +
+      `<div class="library8"><section><nav>${button("Предмет", "items", !state.collection ? "on" : "")}${button("Коллекция", "sets", state.collection ? "on" : "")}</nav>${body}</section>${side}</div>`
+    );
+  }
+  function feed() {
+    const n = news.find((n) => n.id === state.post);
+    const start = header("Новости Loli Group");
+    if (!n)
+      return (
+        start +
+        `<section class="feed8 libscroll">${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${esc(p.title)}</b><small>${esc(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
+      );
+    return (
+      start +
+      `<section class="feed8 libscroll reading8"><h2>${esc(n.title)}</h2>${n.blocks.map((block, j) => `<article><small>Loli Group GT</small><p>${esc(block.text || "")}</p><div>${(block.images || []).map((f, k) => button(`<img src="${esc(n.path + f)}" alt="Иллюстрация ${k + 1}">`, "zoom:" + j + ":" + k)).join("")}</div></article>`).join("")}</section>`
+    );
+  }
+  let current,
+    position,
+    fromHero,
+    revision = 0;
+  function drawItem() {
+    const it = current,
+      level = it.levels?.[position],
+      cat = categories.find((c) => c.id === it.category);
+    const variants = it.variants || [],
+      myth = it.rank === 6;
+    dialog.querySelector(".item-data").innerHTML =
+      `<div class="item-head">${tile(it, level?.level,!!level?.split)}<div><h2>${esc(it.name)}</h2><span>${esc(it.type || cat.name)}</span><h2>${level?.dps ? esc(level.dps) + " <small>"+(it.category==="shield"?"ЗАЩ":"DPS")+"</small>" : ""}</h2></div>${variants.length > 1 ? `<button id="evolve8" class="${myth ? "on" : ""}" aria-pressed="${myth}">Эволюция 6 ранга</button>` : ""}</div>
+    ${level ? `<nav>${it.levels.map((l, i) => `<button data-pos="${i}" class="${position === i ? "on" : ""}">${l.split ? "Разделение" : "Ур. " + l.level}</button>`).join("")}</nav>` : ""}
+    <div class="options8 libscroll">${level||it.options||it.description?"<h4>Опции</h4>":""}<p><b>${esc(level?.attack || "")}</b>\n${esc(level?.options||it.options||it.description||"")}${level?.split ? "\n" + esc(it.extra || "") : ""}</p>${(level?.sub||it.sub) ? `<h4>Подопции <small>${esc(it.subRange||"")}</small></h4><p>${esc(level?.sub||it.sub)}</p>` : it.noSub?"<h4>Подопции</h4><p>Нет подопций</p>":""}</div><footer>${level ? "Опции показаны как их достижимое макс. значение." : ""} <b>${it.owned === false ? "Не получено" : "Получено"}</b></footer>`;
+    dialog.querySelector(".held").src = source(it);
+    const holder=dialog.querySelector(".model8");
+    holder.classList.toggle("framed",!!it.preframed);
+    
+    const desc = dialog.querySelector(".weapon-skill");
+    const effect = level?.preview || (fromHero && it.abilityPreview) || it.preview;
+    if(it.noSkill){desc.hidden=false;desc.textContent="Нет навыка";return}
+    desc.hidden = !it.skill || !effect;
+    desc.innerHTML =
+      it.skill && effect
+        ? `<span class="air8"></span><b>${esc(it.skill)} Ур.${effect.level}</b><p>ATK: DPS <strong>${effect.power}%</strong><br>Время восстановления: ${esc(effect.cooldown)} сек</p><p>${esc(it.effect)}</p>`
+        : "";
+  }
+  let activeProfile,activeSkin;
+  async function inspect(id, profile = null, skin = 5) {
+    const token = ++revision;
+    let it=byId.get(id);
+    if(!it)return;
+    try{const fresh=await projectFiles.item(id);
+      if(token!==revision)return;
+      items[items.indexOf(it)]=fresh;
+      byId.set(id,fresh);
+      it=fresh;
+    }catch(error){
+      if(token!==revision)return;
+      console.warn(error);
+      show10("<article><header>Ошибка чтения</header><p>"+esc(error.message)+"</p></article>","reference10","Ошибка чтения");
+      return;
+    }
+    activeProfile=profile;activeSkin=skin;
+    current = it;
+    dialog.dataset.file=it.path+"item.json";
+    position = 0;
+    fromHero = !!profile;
+    if(categories.find(x=>x.id===it.category)?.view!=="weapon")return special10(it);
+    dialog.className="large8";
+    dialog.setAttribute("aria-label",it.name);
+    dialog.innerHTML =
+      '<form method="dialog"><button aria-label="Закрыть">×</button></form><div class="preview-weapon"><div class="model8"><img class="held" alt=""></div><section class="weapon-skill"></section></div><section class="item-data"></section>';
+    drawItem();
+    dialog.querySelector(".model8").classList.toggle("equipped", !!it.pose);
+    dialog.showModal();
+    const box=dialog.querySelector(".model8");
+    if(it.pose){
+      if(!profile&&it.hero)profile=(await loadHero(it.hero))?.profile;
+      if(!profile||token!==revision||!dialog.open)return;
+      await GTStage.preview(box,profile,skin,it.pose);
+    }else if(it.attachment){
+      box.querySelector(".held").hidden=true;
+      dress10(box,it,it.category);
+    }
+  }
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="F2"||!dialog.open||!dialog.dataset.file)return;
+    e.preventDefault();
+    window.open(dialog.dataset.file,"_blank","noopener");
+  });
+  dialog.onclose = () => {
+    delete dialog.dataset.file;
+    revision++;
+    if (!fromHero) GTStage.mount(app, null, null);
+  };
+  dialog.onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "evolve8") {
+      current = byId.get(current.variants.find((id) => id !== current.id));
+      position = Math.min(
+        position,
+        Math.max(0, (current.levels?.length || 1) - 1),
+      );
+      inspect(current.id, activeProfile, activeSkin);
+    }
+    if (b.dataset.pos !== undefined) {
+      position = Number(b.dataset.pos);
+      drawItem();
+    }
+  };
+  app.addEventListener("change", (e) => {
+    if (e.target.id === "statfilter") {
+      state.stat = e.target.value;
+      app.innerHTML = library();
+    }
+  });
+  function route(action, value, el) {
+    switch (action) {
+      case "intro": case "item-help": case "rank-help":guide10(action);return true;
+      case "filter10":state.stat=value==="all"?"":value;return "items";
+      case "news":
+        state.post = null;
+        return "news";
+      case "post":
+        state.post = value;
+        return "news";
+      case "part": {
+        const [id,index]=value.split(":"),s=sets.find(s=>s.id===id);
+        light.querySelector("img").src=s.path+s.items[index].icon;
+        light.showModal();
+        return true;
+      }
+      case "zoom": {
+        const [j, k] = value.split(":"),
+          n = news.find((n) => n.id === state.post);
+        light.querySelector("img").src = n.path + n.blocks[j].images[k];
+        light.showModal();
+        return true;
+      }
+      case "items":
+        state.collection = false;
+        return "items";
+      case "sets":
+        state.collection = true;
+        return "items";
+      case "hide-sets":
+        state.hide = el.checked;
+        return "items";
+      case "category":
+        state.category = value;
+
+        return "items";
+      case "inspect":
+        inspect(value);
+        return true;
+    }
+  }
+  return {
+    flags,
+    route,
+    inspect,
+    feed,
+    library,
+    back() {
+      if (state.post) {
+        state.post = null;
+        return "news";
+      }
+      return "home";
+    },
+  };
+};

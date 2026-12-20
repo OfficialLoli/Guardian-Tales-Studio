@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №181",
+  "category": "hero_skin",
+  "priority": 180,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "white_beast_doryoung",
+  "model": "./chibi/white_beast_doryoung.json",
+  "loop": "idle_side",
+  "wearers": [
+    "white_beast_3"
+  ],
+  "needsName": true
+}

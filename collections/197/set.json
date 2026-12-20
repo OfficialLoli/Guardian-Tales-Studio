@@ -1,0 +1,15 @@
+{
+  "title": "Никогда не сдавайся",
+  "stat": "ЗАЩ",
+  "bonus": 1.0,
+  "items": [
+    "cwp_wrestler_myth"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      6,
+      6
+    ]
+  ]
+}

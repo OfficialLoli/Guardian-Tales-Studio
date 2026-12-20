@@ -1,0 +1,30 @@
+{
+  "title": "Дорога берсерков",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "glacier_twohand_sword",
+    "sword2_041",
+    "sword2_035",
+    "sword2_037"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ]
+}

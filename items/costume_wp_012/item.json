@@ -1,0 +1,29 @@
+{
+  "name": "Костюм экипировки №12",
+  "category": "costume_wp",
+  "priority": 11,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "kind": "rifle",
+  "scale": 57,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "rifle_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": -23,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.5301,
+        "offsetX": 0.052,
+        "offsetY": 0.035,
+        "followRotation": true,
+        "restAngle": 30
+      }
+    ]
+  },
+  "needsName": true
+}

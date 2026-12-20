@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №89",
+  "category": "hero_skin",
+  "priority": 88,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "uptown_lancer_girl_hotspring",
+  "model": "./chibi/uptown_lancer_girl_hotspring.json",
+  "loop": "idle_side",
+  "wearers": [
+    "uptown_lancer_girl_3"
+  ],
+  "needsName": true
+}

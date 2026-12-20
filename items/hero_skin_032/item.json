@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №32",
+  "category": "hero_skin",
+  "priority": 31,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "bridge_driver_kindergartener",
+  "model": "./chibi/bridge_driver_kindergartener.json",
+  "loop": "idle_side",
+  "wearers": [
+    "bridge_driver_3"
+  ],
+  "needsName": true
+}

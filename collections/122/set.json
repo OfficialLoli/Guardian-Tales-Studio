@@ -1,0 +1,15 @@
+{
+  "title": "Ничего не приходит от ненависти",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_bakeneko"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      5,
+      5
+    ]
+  ]
+}

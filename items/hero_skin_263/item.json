@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №263",
+  "category": "hero_skin",
+  "priority": 262,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "plitvice_sealed_1",
+  "model": "./chibi/plitvice_sealed.json",
+  "loop": "idle_side",
+  "wearers": [
+    "plitvice_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Merch maiden cushion",
+  "category": "merch",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": false,
+  "priority": 25,
+  "rarity": 3,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

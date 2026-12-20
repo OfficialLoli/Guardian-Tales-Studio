@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №65",
+  "category": "hero_skin",
+  "priority": 64,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "nelluru_slave",
+  "model": "./chibi/nelluru_slave.json",
+  "loop": "idle_side",
+  "wearers": [
+    "nelluru"
+  ],
+  "needsName": true
+}

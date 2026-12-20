@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №131",
+  "category": "hero_skin",
+  "priority": 130,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 56,
+  "sprite": "pet_pajama_guild",
+  "model": "./chibi/pet_pajama_guild.json",
+  "loop": "idle_side",
+  "wearers": [
+    "pet_3"
+  ],
+  "needsName": true
+}

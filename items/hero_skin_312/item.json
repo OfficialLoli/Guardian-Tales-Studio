@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №312",
+  "category": "hero_skin",
+  "priority": 311,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "fire_harpy_chilla_pajama",
+  "model": "./chibi/fire_harpy_chilla_pajama.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fire_harpy_3"
+  ],
+  "needsName": true
+}

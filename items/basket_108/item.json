@@ -1,0 +1,38 @@
+{
+  "name": "Корзина №108",
+  "category": "basket",
+  "priority": 107,
+  "owned": true,
+  "icon": "icon.png",
+  "rank": 4,
+  "rarity": 2,
+  "book": true,
+  "exclusive": false,
+  "collab": false,
+  "scale": 25,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "basket_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.2325,
+        "offsetX": -0.035,
+        "offsetY": -0.012,
+        "followRotation": true,
+        "restAngle": -180
+      }
+    ]
+  },
+  "needsName": true
+}

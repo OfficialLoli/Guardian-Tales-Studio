@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №539",
+  "category": "hero_skin",
+  "priority": 538,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 62,
+  "sprite": "geomancy_ming",
+  "model": "./chibi/geomancy_ming.json",
+  "loop": "idle_side",
+  "wearers": [
+    "geomancy_ming"
+  ],
+  "needsName": true
+}

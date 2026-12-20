@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №391",
+  "category": "hero_skin",
+  "priority": 390,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "eight_tail_sakura",
+  "model": "./chibi/eight_tail_sakura.json",
+  "loop": "idle_side",
+  "wearers": [
+    "eight_tail_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №47",
+  "category": "hero_skin",
+  "priority": 46,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "adela_noble_west_guard",
+  "model": "./chibi/adela_noble_west_guard.json",
+  "loop": "idle_side",
+  "wearers": [
+    "adela_noble_3"
+  ],
+  "needsName": true
+}

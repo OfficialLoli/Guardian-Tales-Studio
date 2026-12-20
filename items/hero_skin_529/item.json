@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №529",
+  "category": "hero_skin",
+  "priority": 528,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 70,
+  "sprite": "queen_knight_female",
+  "model": "./chibi/queen_knight_female.json",
+  "loop": "idle_side",
+  "wearers": [
+    "queen_knight_female"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Холодно, так холодно",
+  "stat": "ЗАЩ",
+  "bonus": 0.2,
+  "items": [
+    "claw_062",
+    "santa_gift_basket",
+    "rail_bow"
+  ],
+  "level": 1,
+  "grades": [
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ]
+}

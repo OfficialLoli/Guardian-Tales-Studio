@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №303",
+  "category": "hero_skin",
+  "priority": 302,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "vampire_captain_student",
+  "model": "./chibi/vampire_captain_student.json",
+  "loop": "idle_side",
+  "wearers": [
+    "vampire_captain_3"
+  ],
+  "needsName": true
+}

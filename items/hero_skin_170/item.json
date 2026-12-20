@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №170",
+  "category": "hero_skin",
+  "priority": 169,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "invader_knight_space_guardian",
+  "model": "./chibi/invader_knight_space_guardian.json",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "needsName": true
+}

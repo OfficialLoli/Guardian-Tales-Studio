@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №25",
+  "category": "portrait_skin",
+  "priority": 24,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 84,
+  "sprite": "future_princess_seal_pajamas",
+  "art": "media/models/illust_future_princess_seal_pajamas/illust_future_princess_seal_pajamas.json",
+  "bg": "media/models/bg_future_princess_seal_pajamas.png",
+  "model": "./chibi/future_princess_seal_pajamas.json",
+  "loop": "idle_side",
+  "wearers": [
+    "future_princess_3"
+  ],
+  "special": false,
+  "needsName": true
+}

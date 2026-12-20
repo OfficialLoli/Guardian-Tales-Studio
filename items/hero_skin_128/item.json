@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №128",
+  "category": "hero_skin",
+  "priority": 127,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 77,
+  "sprite": "whiteday_girgas_winterguy",
+  "model": "./chibi/whiteday_girgas_winterguy.json",
+  "loop": "idle_side",
+  "wearers": [
+    "whiteday_girgas_3"
+  ],
+  "needsName": true
+}

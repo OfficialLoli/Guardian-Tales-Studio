@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №173",
+  "category": "hero_skin",
+  "priority": 172,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 92,
+  "sprite": "witch_coco_space_commander",
+  "model": "./chibi/witch_coco_space_commander.json",
+  "loop": "idle_side",
+  "wearers": [
+    "witch_coco_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №211",
+  "category": "hero_skin",
+  "priority": 210,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "hero_ai_chocolate",
+  "model": "./chibi/hero_ai_chocolate.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hero_ai_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №135",
+  "category": "hero_skin",
+  "priority": 134,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "jade_shaman_white_choco_maid",
+  "model": "./chibi/jade_shaman_white_choco_maid.json",
+  "loop": "idle_side",
+  "wearers": [
+    "jade_shaman_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №320",
+  "category": "hero_skin",
+  "priority": 319,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 97,
+  "sprite": "surfer_sohee_courier",
+  "model": "./chibi/surfer_sohee_courier.json",
+  "loop": "idle_side",
+  "wearers": [
+    "surfer_sohee_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №5",
+  "category": "portrait_skin",
+  "priority": 4,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "succubus_noble_safeguard",
+  "model": "./chibi/succubus_noble_safeguard.json",
+  "art": "media/models/illust_succubus_noble_safeguard/illust_succubus_noble_safeguard.json",
+  "bg": "media/models/bg_succubus_noble_safeguard.png",
+  "loop": "idle_side",
+  "wearers": [
+    "succubus_noble_3"
+  ],
+  "special": true,
+  "needsName": true
+}

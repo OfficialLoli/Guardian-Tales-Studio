@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №502",
+  "category": "hero_skin",
+  "priority": 501,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 92,
+  "sprite": "hand_princess",
+  "model": "./chibi/hand_princess.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hand_princess"
+  ],
+  "needsName": true
+}

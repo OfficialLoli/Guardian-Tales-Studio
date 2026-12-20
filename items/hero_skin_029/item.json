@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №29",
+  "category": "hero_skin",
+  "priority": 28,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 75,
+  "sprite": "wyverns_purple_doll",
+  "model": "./chibi/wyverns_purple_doll.json",
+  "loop": "idle_side",
+  "wearers": [
+    "wyverns_purple_3"
+  ],
+  "needsName": true
+}

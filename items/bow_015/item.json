@@ -1,0 +1,37 @@
+{
+  "name": "Survivor",
+  "category": "bow",
+  "icon": "icon.png",
+  "rank": 4,
+  "owned": true,
+  "exclusive": true,
+  "priority": 14,
+  "rarity": 4,
+  "scale": 78,
+  "book": false,
+  "collab": false,
+  "levels": [],
+  "options": "",
+  "skill": "",
+  "effect": "",
+  "sub": "",
+  "preview": null,
+  "attachment": {
+    "owner": "knight_female_unknown",
+    "loop": "bow_idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": -12,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.7254,
+        "offsetX": 0,
+        "offsetY": 0,
+        "followRotation": true,
+        "restAngle": -82
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Авто коготь",
+  "category": "claw",
+  "icon": "icon.png",
+  "rank": 1,
+  "owned": true,
+  "exclusive": false,
+  "priority": 88,
+  "rarity": 1,
+  "scale": 29,
+  "book": true,
+  "collab": false,
+  "levels": [
+    {
+      "level": 1,
+      "dps": "291",
+      "attack": "Базовый АТК  75"
+    }
+  ],
+  "options": "Шанс критич. удара  11,0%\nЗАЩ  14",
+  "skill": "Грозный коготь",
+  "effect": "Непрерывно атакует врагов острыми когтями. Переводит врагов в состояние ранен.",
+  "preview": {
+    "level": 1,
+    "power": 100,
+    "cooldown": "5"
+  },
+  "sub": "",
+  "attachment": {
+    "owner": "pet_4",
+    "loop": "idle_side",
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.203,
+        "offsetX": 0,
+        "offsetY": 0.005,
+        "followRotation": true,
+        "restAngle": 0
+      },
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "angle": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.203,
+        "offsetX": 0,
+        "offsetY": 0.005,
+        "followRotation": true,
+        "restAngle": 0
+      }
+    ]
+  },
+  "noSub": true
+}

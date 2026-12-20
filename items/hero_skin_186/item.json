@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №186",
+  "category": "hero_skin",
+  "priority": 185,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 78,
+  "sprite": "demon_powergirl_summer_beach",
+  "model": "./chibi/demon_powergirl_summer_beach.json",
+  "loop": "idle_side",
+  "wearers": [
+    "demon_powergirl_3"
+  ],
+  "needsName": true
+}

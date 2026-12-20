@@ -1,0 +1,30 @@
+{
+  "title": "Чувство стиля",
+  "stat": "HP",
+  "bonus": 0.5,
+  "items": [
+    "acc_016",
+    "curse_necklace_accessory",
+    "chastelove_brooch_accessory",
+    "acc_022"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Лучший оперативник",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "holy_sword",
+    "arondight_twohand_sword",
+    "ms_08_magic_gauntlet",
+    "devil_claw"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ]
+  ]
+}

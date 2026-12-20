@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №243",
+  "category": "hero_skin",
+  "priority": 242,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 64,
+  "sprite": "vampire_captain_summer_beach",
+  "model": "./chibi/vampire_captain_summer_beach.json",
+  "loop": "idle_side",
+  "wearers": [
+    "vampire_captain_3"
+  ],
+  "needsName": true
+}

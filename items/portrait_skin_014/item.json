@@ -1,0 +1,19 @@
+{
+  "name": "Иллюстрированный костюм №14",
+  "category": "portrait_skin",
+  "priority": 13,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "half_vampire_halloween",
+  "art": "media/models/illust_half_vampire_halloween/illust_half_vampire_halloween.json",
+  "bg": "media/models/bg_half_vampire_halloween.png",
+  "model": "./chibi/half_vampire_halloween.json",
+  "loop": "idle_side",
+  "wearers": [
+    "half_vampire_3"
+  ],
+  "special": false,
+  "needsName": true
+}

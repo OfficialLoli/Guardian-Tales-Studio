@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №87",
+  "category": "hero_skin",
+  "priority": 86,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 77,
+  "sprite": "steam_knight_dragon_doll",
+  "model": "./chibi/steam_knight_dragon_doll.json",
+  "loop": "idle_side",
+  "wearers": [
+    "steam_knight_3"
+  ],
+  "needsName": true
+}

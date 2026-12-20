@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №378",
+  "category": "hero_skin",
+  "priority": 377,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "invader_knight_janitor",
+  "model": "./chibi/invader_knight_janitor.json",
+  "loop": "idle_side",
+  "wearers": [
+    "invader_knight_3"
+  ],
+  "needsName": true
+}

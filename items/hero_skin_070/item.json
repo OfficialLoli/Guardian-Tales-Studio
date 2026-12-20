@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №70",
+  "category": "hero_skin",
+  "priority": 69,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "squirrel_girl_circus",
+  "model": "./chibi/squirrel_girl_circus.json",
+  "loop": "idle_side",
+  "wearers": [
+    "squirrel_girl_3"
+  ],
+  "needsName": true
+}

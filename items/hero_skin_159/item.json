@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №159",
+  "category": "hero_skin",
+  "priority": 158,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "frieren_party",
+  "model": "./chibi/frieren_party.json",
+  "loop": "idle_side",
+  "wearers": [
+    "frieren"
+  ],
+  "needsName": true
+}

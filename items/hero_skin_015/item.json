@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №15",
+  "category": "hero_skin",
+  "priority": 14,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 88,
+  "sprite": "hana_nurse",
+  "model": "./chibi/hana_nurse.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hana_3"
+  ],
+  "needsName": true
+}

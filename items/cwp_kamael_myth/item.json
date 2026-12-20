@@ -1,0 +1,72 @@
+{
+  "name": "Равноденствие",
+  "category": "staff",
+  "icon": "icon.png",
+  "rank": 6,
+  "owned": true,
+  "exclusive": true,
+  "hero": "kamael",
+  "type": "Эпичный Посох",
+  "priority": 4,
+  "skill": "Ударная волна Земли",
+  "effect": "Стреляет концентрированной энергией из земли, нанося урон противникам на своем пути, и переводит их в состояние в воздухе.",
+  "options": "Шанс критич. удара  1,0%\nЗАЩ  +22,0%\nHP  +22,0%\nУрон навыка  +20,0%\n[Бог урожая Камаэль только]\nАтакует максимум 3 противников рядом с Кругом жизни.\nПри ударе Круга жизни, наносит 25% урона DPS с 50% шансом, и немедленно снижает эффект ЗАЩ дальнего боя.\n[Бог урожая Камаэль только]\nНавык оружия Ур. +4\n[Требуется Лимит Брейк 5]\nATK +15,0%",
+  "extra": "[Эксклюзивное разделение опции]\nATK +15,0%\nHP +15,0%\nATK +15,0%",
+  "sub": "Скорость восстановления навыка +16,0%",
+  "levels": [
+    {
+      "level": 1,
+      "dps": "729–801",
+      "attack": "Земля ATK  241–264",
+      "split": false
+    },
+    {
+      "level": 100,
+      "dps": "5723–6284",
+      "attack": "Земля ATK  1889–2074",
+      "split": false
+    },
+    {
+      "level": 135,
+      "dps": "7056–7748",
+      "attack": "Земля ATK  2329–2557",
+      "split": false
+    },
+    {
+      "level": 150,
+      "dps": "7719–8475",
+      "attack": "Земля ATK  2547–2797",
+      "split": true
+    }
+  ],
+  "abilityPreview": {
+    "level": 7,
+    "power": 250,
+    "cooldown": "7,2"
+  },
+  "preview": {
+    "level": 3,
+    "power": 170,
+    "cooldown": "8,2"
+  },
+  "pose": {
+    "loop": "staff_idle_side",
+    "bone": "[base]weapon1_side",
+    "scale": 1.18,
+    "angle": -117,
+    "offsetX": 0.041,
+    "offsetY": -0.075,
+    "span": 110,
+    "baseline": 0.68,
+    "layer": "front"
+  },
+  "rarity": 6,
+  "scale": 75,
+  "book": true,
+  "collab": false,
+  "variants": [
+    "cwp_kamael",
+    "cwp_kamael_myth"
+  ],
+  "subRange": "0–1"
+}

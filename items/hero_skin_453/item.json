@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №453",
+  "category": "hero_skin",
+  "priority": 452,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 95,
+  "sprite": "plitvice_hw_vampire",
+  "model": "./chibi/plitvice_hw_vampire.json",
+  "loop": "idle_side",
+  "wearers": [
+    "plitvice_3"
+  ],
+  "needsName": true
+}

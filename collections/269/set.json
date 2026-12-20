@@ -1,0 +1,12 @@
+{
+  "title": "Ветеран Арены",
+  "stat": "ATK",
+  "bonus": 0.5,
+  "items": [
+    "hero_skin_438",
+    "hero_skin_437",
+    "hero_skin_356",
+    "hero_skin_364"
+  ],
+  "level": ""
+}

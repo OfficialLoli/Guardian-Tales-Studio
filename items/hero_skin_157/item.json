@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №157",
+  "category": "hero_skin",
+  "priority": 156,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 58,
+  "sprite": "fern_party",
+  "model": "./chibi/fern_party.json",
+  "loop": "idle_side",
+  "wearers": [
+    "fern"
+  ],
+  "needsName": true
+}

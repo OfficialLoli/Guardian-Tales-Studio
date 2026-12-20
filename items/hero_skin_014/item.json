@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №14",
+  "category": "hero_skin",
+  "priority": 13,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 66,
+  "sprite": "akayuki_pv_costume",
+  "model": "./chibi/akayuki_pv_costume.json",
+  "loop": "idle_side",
+  "wearers": [
+    "akayuki_3"
+  ],
+  "needsName": true
+}

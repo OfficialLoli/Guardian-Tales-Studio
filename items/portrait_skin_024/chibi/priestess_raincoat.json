@@ -1,0 +1,5 @@
+{
+  "texture": "priestess_raincoat.png",
+  "skeleton": "priestess_raincoat_side.skel.bytes",
+  "atlas": "priestess_raincoat.atlas.txt"
+}

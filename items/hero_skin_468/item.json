@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №468",
+  "category": "hero_skin",
+  "priority": 467,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 91,
+  "sprite": "succubus_noble_batpajama",
+  "model": "./chibi/succubus_noble_batpajama.json",
+  "loop": "idle_side",
+  "wearers": [
+    "succubus_noble_3"
+  ],
+  "needsName": true
+}

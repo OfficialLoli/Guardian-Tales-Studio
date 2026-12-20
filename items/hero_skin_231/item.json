@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №231",
+  "category": "hero_skin",
+  "priority": 230,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 67,
+  "sprite": "shuran_patissier",
+  "model": "./chibi/shuran_patissier.json",
+  "loop": "idle_side",
+  "wearers": [
+    "shuran_3"
+  ],
+  "needsName": true
+}

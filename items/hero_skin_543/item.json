@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №543",
+  "category": "hero_skin",
+  "priority": 542,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 59,
+  "sprite": "conan",
+  "model": "./chibi/conan.json",
+  "loop": "idle_side",
+  "wearers": [
+    "conan"
+  ],
+  "needsName": true
+}

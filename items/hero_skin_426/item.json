@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №426",
+  "category": "hero_skin",
+  "priority": 425,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 86,
+  "sprite": "mad_scientist_fallenangel",
+  "model": "./chibi/mad_scientist_fallenangel.json",
+  "loop": "idle_side",
+  "wearers": [
+    "mad_scientist_3"
+  ],
+  "needsName": true
+}

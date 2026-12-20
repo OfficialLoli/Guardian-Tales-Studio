@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №259",
+  "category": "hero_skin",
+  "priority": 258,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 55,
+  "sprite": "hero_ai_worker",
+  "model": "./chibi/hero_ai_worker.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hero_ai_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №188",
+  "category": "hero_skin",
+  "priority": 187,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 83,
+  "sprite": "desertelf_hunter_triceratops",
+  "model": "./chibi/desertelf_hunter_triceratops.json",
+  "loop": "idle_side",
+  "wearers": [
+    "desertelf_hunter_3"
+  ],
+  "needsName": true
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Поздравляешь с выступлением на куполе!",
+  "stat": "ATK",
+  "bonus": 1.0,
+  "items": [
+    "cwp_idolcaptain_myth"
+  ],
+  "level": 60,
+  "grades": [
+    [
+      6,
+      6
+    ]
+  ]
+}

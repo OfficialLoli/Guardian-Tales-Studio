@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №486",
+  "category": "hero_skin",
+  "priority": 485,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 100,
+  "sprite": "hanfu_witch_coco",
+  "model": "./chibi/hanfu_witch_coco.json",
+  "loop": "idle_side",
+  "wearers": [
+    "hanfu_witch_coco"
+  ],
+  "needsName": true
+}

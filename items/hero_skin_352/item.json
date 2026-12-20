@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №352",
+  "category": "hero_skin",
+  "priority": 351,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 97,
+  "sprite": "priestess_fireworks",
+  "model": "./chibi/priestess_fireworks.json",
+  "loop": "idle_side",
+  "wearers": [
+    "priestess_3"
+  ],
+  "needsName": true
+}

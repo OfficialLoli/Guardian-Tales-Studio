@@ -1,0 +1,15 @@
+{
+  "name": "Ice queen ring accessory",
+  "category": "acc",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": false,
+  "priority": 10,
+  "rarity": 5,
+  "scale": 36,
+  "book": true,
+  "collab": false,
+  "levels": [],
+  "sections": []
+}

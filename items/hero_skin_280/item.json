@@ -1,0 +1,16 @@
+{
+  "name": "Костюм героя №280",
+  "category": "hero_skin",
+  "priority": 279,
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "scale": 61,
+  "sprite": "maam_monk",
+  "model": "./chibi/maam_monk.json",
+  "loop": "idle_side",
+  "wearers": [
+    "maam"
+  ],
+  "needsName": true
+}
