@@ -1,0 +1,107 @@
+{
+  "name": "Подушечка Бога Улыбки",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 24,
+  "rarity": 3,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "ranks": [
+    {
+      "rank": 5,
+      "id": "merch_maiden_cushion_5",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,4%",
+                "Щит увелич +15,0% в начале битвы"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+12,0%",
+                "Щит увелич +15,0% в начале битвы"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 4,
+      "id": "merch_maiden_cushion_4",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,4%",
+                "Щит увелич +10,0% в начале битвы"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+12,0%",
+                "Щит увелич +10,0% в начале битвы"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 3,
+      "id": "merch_maiden_cushion_3",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,4%",
+                "Щит увелич +5,0% в начале битвы"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+12,0%",
+                "Щит увелич +5,0% в начале битвы"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

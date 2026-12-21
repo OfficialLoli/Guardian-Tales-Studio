@@ -1,0 +1,113 @@
+{
+  "name": "Брелок Марины в виде Акулы",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 33,
+  "rarity": 2,
+  "scale": 50,
+  "book": true,
+  "collab": false,
+  "ranks": [
+    {
+      "rank": 4,
+      "id": "merch_anchor_keyring_4",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,3%",
+                "ЗАЩ　+0,1%",
+                "Водный тип Атк +20,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+9,0%",
+                "ЗАЩ　+3,0%",
+                "Водный тип Атк +20,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 3,
+      "id": "merch_anchor_keyring_3",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,3%",
+                "ЗАЩ　+0,1%",
+                "Водный тип Атк +14,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+9,0%",
+                "ЗАЩ　+3,0%",
+                "Водный тип Атк +14,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 2,
+      "id": "merch_anchor_keyring_2",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,3%",
+                "ЗАЩ　+0,1%",
+                "Водный тип Атк +8,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+9,0%",
+                "ЗАЩ　+3,0%",
+                "Водный тип Атк +8,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

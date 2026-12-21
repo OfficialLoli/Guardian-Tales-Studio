@@ -1,0 +1,113 @@
+{
+  "name": "Музыкальная шкатулка Сесил",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 51,
+  "rarity": 2,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "ranks": [
+    {
+      "rank": 4,
+      "id": "merch_cecil_musicbox_4",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+0,4%",
+                "НР　+0,1%",
+                "НР Восст +4,0% при убийстве врага"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+12,0%",
+                "НР　+3,0%",
+                "НР Восст +4,0% при убийстве врага"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 3,
+      "id": "merch_cecil_musicbox_3",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+0,4%",
+                "НР　+0,1%",
+                "НР Восст +3,0% при убийстве врага"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+12,0%",
+                "НР　+3,0%",
+                "НР Восст +3,0% при убийстве врага"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 2,
+      "id": "merch_cecil_musicbox_2",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+0,4%",
+                "НР　+0,1%",
+                "НР Восст +2,0% при убийстве врага"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+12,0%",
+                "НР　+3,0%",
+                "НР Восст +2,0% при убийстве врага"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

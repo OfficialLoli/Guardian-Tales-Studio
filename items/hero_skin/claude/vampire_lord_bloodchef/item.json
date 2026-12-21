@@ -1,0 +1,14 @@
+{
+  "name": "Кровавый шеф Клод",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "vampire_lord_bloodchef",
+  "model": "./chibi/vampire_lord_bloodchef.json",
+  "loop": "idle_side",
+  "wearers": [
+    "claude"
+  ],
+  "needsName": true
+}

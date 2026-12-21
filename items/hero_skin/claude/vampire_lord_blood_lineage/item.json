@@ -1,0 +1,14 @@
+{
+  "name": "Багровый Лорд Клод",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "vampire_lord_blood_lineage",
+  "model": "./chibi/vampire_lord_blood_lineage.json",
+  "loop": "idle_side",
+  "wearers": [
+    "claude"
+  ],
+  "needsName": true
+}

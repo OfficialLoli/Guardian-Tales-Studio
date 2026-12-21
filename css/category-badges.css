@@ -1,0 +1,278 @@
+/* Область 123 × 110. Центр значка фиксирован, сдвигается только рамка. */
+.library8 .summary8 .badge37,
+#equipment.knowledge-help .badge37 {
+  display:block;
+  position:relative;
+  flex:none;
+  width:102px;
+  aspect-ratio:123/110;
+  margin:0;
+  align-self:center;
+  pointer-events:none;
+}
+.library8 .summary8 .badge37 img,
+#equipment.knowledge-help .badge37 img {
+  display:block;
+  position:absolute;
+  margin:0;
+  top:calc(50% + var(--frame-y));
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:var(--frame-size);
+  height:100%;
+  object-fit:contain;
+}
+.library8 .summary8 .badge37 img+img,
+#equipment.knowledge-help .badge37 img+img {
+  top:50%;
+  width:29.5%;
+  height:33%;
+}
+.library8 .category-list37 button img {
+  display:block;
+  object-fit:contain;
+  width:26px;
+  height:26px;
+  flex:none;
+  margin:0;
+  opacity:.78;
+}
+.library8 .category-list37 button.on img {opacity:1}
+.library8 .category-list37 button span {min-width:0;overflow-wrap:anywhere}
+@media (min-aspect-ratio: 6/5) and (orientation:landscape) {
+  #app.landscape .library8:has(.category-list37) {
+    inset:57px 130px 25px 127px;
+    grid-template-columns:minmax(0,1fr) 258px;
+    gap:8px;
+  }
+  #app.landscape .library8:has(.category-list37) nav {height:49px;flex:none}
+  #app.landscape .library8 .summary8 {
+    padding:9px 34px 9px 8px;
+    gap:13px;
+    min-height:130px;
+    flex:none;
+  }
+  #app.landscape .summary8 .badge37 {top:1px}
+  #app.landscape .summary8 .progress9 {width:343px;max-width:100%}
+  #app.landscape .category-list37 {
+    padding:18px 5px 8px;
+    scrollbar-width:none;
+  }
+  #app.landscape .category-list37::-webkit-scrollbar {display:none}
+  #app.landscape .category-list37 button {
+    display:grid;
+    grid-template-columns:26px minmax(0,1fr);
+    gap:20px;
+    min-height:48px;
+    padding:4px 7px 4px 10px;
+    margin:0 0 4.5px;
+    font-size:13.5px;
+    line-height:1.17;
+    border-radius:3px;
+  }
+  #app.landscape .category-list37 button[data-action="category:portrait_skin"] {font-size:11.5px}
+}
+@media(max-aspect-ratio:6/5){
+  .library8 .summary8 .badge37 {width:clamp(52px,16vw,78px)}
+  .library8 .summary8>div {min-width:0;flex:1}
+  .library8 .summary8 {flex-wrap:nowrap;padding-right:32px}
+  .library8 .summary8 .progress9 {width:100%}
+  .library8 .category-list37 button img {width:22px;height:22px}
+}
+#equipment.reference10.knowledge-help {
+  width:min(94vw,96vh);
+  height:86vh;
+  font-size:clamp(11px,min(2.25vh,2.55vw),28px);
+}
+#equipment.knowledge-help .libscroll {
+  container-type:inline-size;
+  margin:.75em .5em .75em .88em;
+  padding:0 .9em 0 0;
+  line-height:1.6;
+}
+#equipment.knowledge-help h3 {margin:0 0 .15em;color:#79e3f7;font-size:1.1em}
+#equipment.knowledge-help .knowledge-current,
+#equipment.knowledge-help .knowledge-row {
+  display:grid;
+  grid-template-columns:12.65cqw minmax(0,1fr);
+  gap:2.2cqw;
+  align-items:center;
+  min-height:13.6cqw;
+  margin:1.2cqw;
+  padding:.45em 1.2cqw;
+  line-height:1.45;
+  background:#2d343f;
+}
+#equipment.knowledge-help .knowledge-current {
+  grid-template-columns:12.65cqw minmax(0,1fr) auto;
+  background:#232a30;
+  margin-top:2cqw;
+  min-height:15cqw;
+}
+#equipment.knowledge-help .badge37 {width:12.65cqw}
+#equipment.knowledge-help .knowledge-grade {padding:.25em .55em;background:#343c48;border-radius:4px}
+#equipment.knowledge-help .knowledge-current b {color:#fff}
+@container (max-width:520px){
+  #equipment.knowledge-help .knowledge-current {grid-template-columns:12.65cqw minmax(0,1fr)}
+  #equipment.knowledge-help .knowledge-grade {grid-column:2;justify-self:start}
+}
+
+#equipment.knowledge-help .knowledge-row > div {
+  display:flex;
+  flex-wrap:wrap;
+  column-gap:.5em;
+  font-variant-numeric:tabular-nums;
+}
+#equipment.knowledge-help .badge37 img+img {
+  width:31%;
+  height:34.66%;
+}
+
+/* Костюмы героя. Размер и горизонтальное смещение приходят от исходной иконки. */
+.tile:is(.hero_skin,.portrait_skin) > img.sprite,
+#equipment.cost10 .doll10.hero-stage40:not(.gear-stage41) > img.static10 {
+  position:absolute;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  transform:translateY(-100%);
+  visibility:hidden;
+  image-rendering:pixelated;
+}
+#equipment.cost10 .stage10:has(.hero-stage40) {container-type:size}
+#equipment.cost10 .stage10 .costume-stage.hero-stage40 {
+  width:min(76cqw,70cqh);
+  height:min(76cqw,70cqh);
+  max-height:none;
+  left:50%;
+  top:48.8%;
+  bottom:auto;
+  transform:translate(-50%,-81%);
+}
+#equipment.cost10 .stage10:not(.art10):has(.hero-stage40) > p {
+  top:63%;
+  bottom:auto;
+  margin:0;
+  width:98%;
+  line-height:1.35;
+}
+
+#equipment.large8 .model8:has(canvas) {container-type:size}
+#equipment.large8 .model8:has(canvas) canvas {
+  width:auto;
+  height:min(87cqh,71cqw);
+  top:auto;
+  bottom:2%;
+  left:50%;
+  transform:translateX(-50%);
+}
+.mini canvas[data-skin]{pointer-events:none}
+
+/* MainUiS3 stores the left half of each ornament. */
+.identity .ability-card .crest {
+  position:relative;
+  isolation:isolate;
+  background:none;
+  border:0;
+  padding:7px;
+}
+.identity .ability-card .crest::before,
+.identity .ability-card .crest::after,
+.costume-pattern42::before,.costume-pattern42::after {
+  content:"";
+  display:block;
+  position:absolute;
+  right:50%;
+  width:50%;
+  height:100%;
+  top:0;
+  background:url(../media/ui/empty_deco_03.png) center/100% 100% no-repeat;
+  pointer-events:none;
+}
+.identity .ability-card .crest::before,
+.identity .ability-card .crest::after {
+  /* Нижний край выступает на 4px при зазоре 12px до первого ряда. */
+  width:auto;
+  height:calc(100% + 12px);
+  aspect-ratio:94/189;
+  top:-8px;
+  z-index:-1;
+  background-image:url(../media/ui/empty_deco_01.png);
+}
+.identity .ability-card .crest::after,.costume-pattern42::after {
+  left:50%;
+  right:auto;
+  transform:scaleX(-1);
+}
+#equipment.cost10 .hero-stage40::before {content:none}
+.costume-pattern42 {
+  position:absolute;
+  width:53%;
+  aspect-ratio:1;
+  top:64%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  opacity:.095;
+  z-index:-1;
+}
+.identity .ability-card:has(.crest) {background:#20272b}
+.identity .gear .weapon .staff[src*="/gauntlet/cwp_claude/"] {
+  width:36%;height:36%;left:32%;top:32%;
+}
+
+/* Один орнамент под всеми предметами на подставке. */
+#equipment.pair10 .display10::before {content:none}
+#equipment.pair10 .display10 > .costume-pattern42 {
+  width:46%;
+  top:48.3%;
+}
+#equipment.cost10 .costume-users .face10.mini canvas {
+  max-width:none;
+  max-height:none;
+  pointer-events:none;
+}
+#equipment.cost10 .gear-users44 {
+  padding:0;
+  container-type:inline-size;
+}
+#equipment.cost10 .gear-users44 header {
+  background:#2b374f;
+  padding:.58em .35em;
+  font-size:clamp(12px,4.45cqw,30px);
+  line-height:1.25;
+}
+#equipment.cost10 .gear-users44 .kind44 {
+  display:flex;
+  align-items:center;
+  gap:3cqw;
+  margin:2cqw;
+  padding:4cqw;
+  font-size:clamp(12px,5cqw,32px);
+}
+#equipment.cost10 .gear-users44 .kind44 img {
+  display:block;
+  width:14cqw;
+  height:14cqw;
+  padding:3cqw;
+  box-sizing:border-box;
+  background:#455470;
+  object-fit:contain;
+  border-radius:4px;
+}
+
+/* Phone weapon inspection. Spine scales both rig and attachments from canvas height. */
+@media (max-aspect-ratio: 6/5) and (max-width: 750px) {
+  #equipment.large8 .preview-weapon > .model8:has(> canvas) {
+    width:min(100%, 320px);
+    height:clamp(198px, 27svh, 246px);
+  }
+}
+@media (max-aspect-ratio: 6/5) and (max-width: 750px),
+       (min-aspect-ratio: 6/5) and (max-height: 500px) and (pointer: coarse) {
+  #equipment.large8 .preview-weapon > .model8:has(> canvas) > canvas {
+    height:min(118cqh, 96cqw);
+    pointer-events:none;
+    bottom:1%;
+  }
+}

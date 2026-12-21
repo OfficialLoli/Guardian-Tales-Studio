@@ -1,5 +1,5 @@
 {
   "skeleton": "front.skel.bytes",
-  "texture": "texture.png",
-  "atlas": "texture.atlas.txt"
+  "texture": "kamael_cursed.png",
+  "atlas": "kamael_cursed.atlas.txt"
 }

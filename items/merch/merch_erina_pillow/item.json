@@ -1,0 +1,107 @@
+{
+  "name": "Подушка для тела Ерина",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 63,
+  "rarity": 1,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "ranks": [
+    {
+      "rank": 3,
+      "id": "merch_erina_pillow_3",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,1%",
+                "Лечить +5,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+3,0%",
+                "Лечить +5,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 2,
+      "id": "merch_erina_pillow_2",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,1%",
+                "Лечить +3,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+3,0%",
+                "Лечить +3,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 1,
+      "id": "merch_erina_pillow_1",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,1%",
+                "Лечить +1,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+3,0%",
+                "Лечить +1,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

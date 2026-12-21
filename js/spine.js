@@ -104,16 +104,33 @@ window.GTStage = (() => {
   }
   const observer = new ResizeObserver(fit);
 
-  function drawMini({ canvas, rig }, dt) {
-    const box = canvas.getBoundingClientRect();
-    const size = Math.max(1, Math.round(box.height * devicePixelRatio));
-    if (canvas.width !== size) canvas.width = canvas.height = size;
-    if (spriteRenderer.width !== size) spriteRenderer.resize(size, size);
-    rig.scale.set(size / 64, -size / 64);
-    rig.position.set(
-      Math.round(size * (canvas.dataset.skin === "6" ? 0.585 : 0.525)),
-      Math.round(size * 0.82),
-    );
+  function drawMini({ canvas, rig, offsetX=0 }, dt) {
+    // Запас вокруг модели сохраняет эффекты, не меняя масштаб и положение ног.
+    const cell=window.GTModelFrame.cell;
+    const buffer=100, originY=72;
+    const box=canvas.parentElement.getBoundingClientRect();
+    const wearer=!!canvas.closest?.(".costume-users");
+    const ability=!!canvas.closest?.(".crest");
+    // На карточке 118 px силуэт Клода занимает примерно 84 px.
+    const side=Math.min(box.width,box.height)*(wearer?1.44:1);
+    if(!side)return;
+    const span=side*buffer/cell.span;
+    const size=Math.max(1,Math.round(span*devicePixelRatio));
+    const style=canvas.style;
+    const width=100*span/box.width+"%";
+    const height=100*span/box.height+"%";
+    const left=50-50*span/box.width+"%";
+    const top=100*(cell.y-side*originY/cell.span/box.height)+"%";
+    if(canvas._frameWidth!==box.width || canvas._frameHeight!==box.height){
+      canvas._frameWidth=box.width; canvas._frameHeight=box.height;
+      style.width=width; style.height=height;
+      style.left=left; style.top=top; style.right=style.bottom="auto";
+    }
+    if(canvas.width!==size)canvas.width=canvas.height=size;
+    if(spriteRenderer.width!==size)spriteRenderer.resize(size,size);
+    rig.scale.set(size/buffer,-size/buffer);
+    // Поправка силуэта только в способностях. Координаты костей и оружия сохранены.
+    rig.position.set(size*(.5+(ability?offsetX:0)/buffer),size*originY/buffer);
     rig.update(dt);
     spriteRenderer.render(rig);
     const ctx = canvas.getContext("2d");
@@ -184,7 +201,9 @@ window.GTStage = (() => {
           );
           if (token !== revision) return;
           spriteRenderer ??= renderer();
-          minis.push({ canvas, rig });
+          const modelSrc=(chibi.variants?.[canvas.dataset.skin] || chibi.base).src;
+          const mythKamael=/kamael\/spine\/side6\.json(?:[?#]|$)/i.test(modelSrc);
+          minis.push({ canvas, rig, offsetX:mythKamael?5.5:0 });
         })(),
       );
     }
@@ -255,16 +274,18 @@ window.GTStage = (() => {
                 left:-w*m.grip[0],top:-h*m.grip[1],w,h});
               continue;
             }
-            const factor=64*m.scale/Math.max(held.naturalWidth,held.naturalHeight);
+            // Для парных кастетов масштаб задаёт ширину одной перчатки.
+            const basis=settings.gauntletPair?held.naturalWidth:Math.max(held.naturalWidth,held.naturalHeight);
+            const factor=m.scale==null?1:64*m.scale/basis;
             const w=held.naturalWidth*factor,h=held.naturalHeight*factor;
             const x=bone.worldX+64*(m.offsetX||0),y=64*(m.offsetY||0)-bone.worldY;
             const a=(m.bone?Math.atan2(bone.matrix.b,bone.matrix.a):m.followRotation?-(Math.atan2(bone.matrix.b,bone.matrix.a)-m.restAngle*Math.PI/180):0)+(m.angle||0)*Math.PI/180;
             const left=-w*(m.x??.34),top=-h*(m.y??.66);
-            for(const dx of [left,left+w])for(const dy of [top,top+h]){
+            if(!camera)for(const dx of [left,left+w])for(const dy of [top,top+h]){
               const u=x+dx*Math.cos(a)-dy*Math.sin(a),v=y+dx*Math.sin(a)+dy*Math.cos(a);
               span=Math.max(span,Math.abs(u)/(u<0?cx-.045:.955-cx),Math.abs(v)/(v<0?cy-.045:.955-cy));
             }
-            parts.push({index:m.layer==="front"?order.length:m.layer==="back"?0:order.indexOf(slot),x,y,a,left,top,w,h});
+            parts.push({index:m.layer==="front"?order.length:m.layer==="back"?0:order.indexOf(slot),x,y,a,left,top,w,h,flipX:m.flipX});
           }
         }
         if(settings.normalize&&!frame12){
@@ -334,6 +355,7 @@ window.GTStage = (() => {
               ctx.translate(rig.x+unit*part.x,rig.y+unit*part.y);
               if(part.matrix)ctx.transform(...part.matrix,0,0);
               ctx.rotate(part.a);
+              if(part.flipX)ctx.scale(-1,1);
               ctx.drawImage(held,part.left*unit,part.top*unit,part.w*unit,part.h*unit);
               ctx.restore();
             }

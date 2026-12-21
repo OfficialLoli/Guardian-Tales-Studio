@@ -1,0 +1,98 @@
+{
+  "name": "Сумерки",
+  "category": "gauntlet",
+  "icon": "icon.png",
+  "rank": 5,
+  "owned": true,
+  "exclusive": true,
+  "priority": 13,
+  "rarity": 5,
+  "scale": 36,
+  "book": true,
+  "collab": false,
+  "levels": [
+    {
+      "level": 1,
+      "dps": "721-792",
+      "attack": "Тьма ATK  173-190",
+      "defense": "24-26",
+      "split": false
+    },
+    {
+      "level": 100,
+      "dps": "5661-6216",
+      "attack": "Тьма ATK  1361-1494",
+      "defense": "163-178",
+      "split": false
+    },
+    {
+      "level": 115,
+      "dps": "6192-6799",
+      "attack": "Тьма ATK  1488-1634",
+      "defense": "173-190",
+      "split": false
+    },
+    {
+      "level": 130,
+      "dps": "6773-7437",
+      "attack": "Тьма ATK  1628-1788",
+      "defense": "183-201",
+      "split": true
+    }
+  ],
+  "options": "Шанс критич. удара  4,0%\nЗАЩ  {defense}\nHP  +20,0%\nСкорость восстановления навыка  +20,0%\nУрон навыка  +18,0%\n[Клод, граф Демоншинский только]\nПри попадании Багрового фестиваля наносит дополнительно 50% DPS каждые 2 секунд. Восстанавливает HP Клода на 50% нанесенного урона. Снижает ATK врагов, получивших дополнительный урон, на 10% на 2 секунд.\n[Клод, граф Демоншинский только]\nНавык оружия Ур. + 4\n[Требуется Лимит Брейк 5]\nATK +10,0%",
+  "skill": "Кровавая буря",
+  "effect": "Создает вихрь, который наносит урон врагам поблизости. Переводит врагов в состояние сбит",
+  "sub": "ЗАЩ  +18,0%",
+  "preview": {
+    "level": 1,
+    "power": 180,
+    "cooldown": "11"
+  },
+  "hero": "claude",
+  "signature": true,
+  "type": "Эпичный Кастет",
+  "status": "down",
+  "abilityPreview": {
+    "level": 5,
+    "power": 260,
+    "cooldown": "8,8"
+  },
+  "subRange": "Предоставляет 0 - 1 способностей",
+  "extra": "[Эксклюзивное разделение опции]\nATK +15,0%\nHP +15,0%\nНавык урона +45,0%",
+  "pose": {
+    "previewSkin": 5,
+    "loop": "gauntlet_idle_side",
+    "camera": {
+      "span": 110,
+      "x": 0.5,
+      "y": 0.76
+    },
+    "mounts": [
+      {
+        "slot": "[base]weapon1_side",
+        "layer": "slot",
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.1875,
+        "offsetX": 0.03515625,
+        "offsetY": 0.015625,
+        "angle": 0,
+        "followRotation": false,
+        "flipX": false
+      },
+      {
+        "slot": "[base]weapon2_side",
+        "layer": "front",
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 0.1875,
+        "offsetX": -0.03515625,
+        "offsetY": 0.015625,
+        "angle": 0,
+        "followRotation": false,
+        "flipX": true
+      }
+    ]
+  }
+}

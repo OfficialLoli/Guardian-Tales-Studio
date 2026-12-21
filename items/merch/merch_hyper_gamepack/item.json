@@ -1,0 +1,107 @@
+{
+  "name": "Игровой набор Легенда о Хипере",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 60,
+  "rarity": 1,
+  "scale": 57,
+  "book": true,
+  "collab": false,
+  "ranks": [
+    {
+      "rank": 3,
+      "id": "merch_hyper_gamepack_3",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "ЗАЩ　+0,1%",
+                "Щит увелич +3,0% при убийстве врага"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "ЗАЩ　+3,0%",
+                "Щит увелич +3,0% при убийстве врага"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 2,
+      "id": "merch_hyper_gamepack_2",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "ЗАЩ　+0,1%",
+                "Щит увелич +2,0% при убийстве врага"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "ЗАЩ　+3,0%",
+                "Щит увелич +2,0% при убийстве врага"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 1,
+      "id": "merch_hyper_gamepack_1",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "ЗАЩ　+0,1%",
+                "Щит увелич +1,0% при убийстве врага"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "ЗАЩ　+3,0%",
+                "Щит увелич +1,0% при убийстве врага"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

@@ -68,12 +68,12 @@ projectFiles.ready.then(() => {
     tab: "profile",
     element: "Все герои",
     max: false,
-    variant: "myth",
+    variant: null,
     galleryMode: "choose",
     phrase: null,
     filterOpen: false,
     mode: "normal",
-    stage: 4,
+    stage: 0,
     skill: null,
   };
   const esc = (value) =>
@@ -93,8 +93,49 @@ projectFiles.ready.then(() => {
   const ui = (name, cls = "") => img(`assets/ui/${name}.png`, cls);
   const button = (label, action, cls = "", extra = "") =>
     `<button type="button" class="${cls}" data-action="${esc(action)}" ${extra}>${label}</button>`;
-  const stars = (n, myth = false) =>
-    `<span class="stars ${myth ? "myth" : ""}">${Array.from({ length: n }, () => ui(myth ? "herostar_myth_red_on" : "herostar_gold_on")).join("")}</span>`;
+  const rankCard = h => catalog.find(c=>c.id===h.id) || h;
+  function ranks(h){
+    const c=rankCard(h), p=h.profile||c._rankProfile||{}, skins=p.chibi?.skins||{};
+    const base=Number(c.stars)||3;
+    const available=Object.keys(skins).filter(k=>skins[k]).map(Number);
+    if(skins.asc6)available.push(6);
+    for(let n=1;n<=6;n++) if(p["chibi"+n+"-icon"])available.push(n);
+    if(!available.length){
+      for(const row of h.ability?.stages||c._stages||[])available.push(Number(row.stars));
+    }
+    // A collab's sixth stage is always mythic, including legacy cards.
+    const hasSix=c.myth===true || (c.collab && (Number(c.maxStars)===6||available.includes(6))) ||
+      (c.myth==null && available.includes(6));
+    const max=hasSix?6:Math.min(c.maxStars||5,5);
+    const result=[];
+    for(let n=max;n>=base;n--){
+      if(n===5 && c.ascension && skins.asc5 && !skins[5] && !p["chibi5-icon"]){
+        result.push({n,skin:"asc5",asc:true});
+        continue;
+      }
+      if(available.length && !available.includes(n) && !(n===6 && skins.asc6))continue;
+      if(n===5 && c.ascension)result.push({n,skin:skins.asc5?"asc5":5,asc:true});
+      result.push({n,skin:n===6&&skins.asc6?"asc6":n,asc:n===6&&c.ascension});
+    }
+    return result.map(rank=>({...rank,myth:rank.n===6}));
+  }
+  function upgradeBadge(c){
+    if(!state.max)return "";
+    const top=ranks(c)[0];
+    if(!top?.myth&&!top?.asc)return "";
+    const [icon,label]=top.myth?["ic_myth_01","Миф"]:["ic_ascent_01","Восхождение"];
+    return `<span class="myth-badge" role="img" aria-label="${label}" title="${label}" style="background-image:url(media/ui/${icon}.png)"></span>`;
+  }
+  function stars(n,c,asc=false){
+    const color=c.collab?"purple":asc||n===6&&c.ascension?"green":
+      n===6?"red":({1:"orange",2:"blue",3:"yellow"}[c.stars]||"yellow");
+    const sprite={orange:"bronze",blue:"silver",yellow:"gold",purple:"collab",green:"promote_silver",red:"myth_red"}[color];
+    return `<span class="stars" data-color="${color}" aria-label="${n} ★">${ui("herostar_"+sprite+"_on").repeat(n)}</span>`;
+  }
+  function catalogStars(c){
+    const top=ranks(c)[0];
+    return state.max&&top?stars(top.n,c,top.asc):stars(Number(c.stars)||3,c);
+  }
   const bar = (p) =>
     `<span class="progress-bar"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
   const hero = () => db[state.hero];
@@ -143,11 +184,32 @@ projectFiles.ready.then(() => {
     ];
     return `${header("Знания")}<section class="home-cards">${cards.map((c) => button(`<h1>${c.name}</h1><div class="ornament">✦</div><strong class="${c.progress ? "" : "hidden-progress"}">${c.progress || "&nbsp;"}</strong><div class="book">${c.icon.endsWith(".svg") ? img("assets/ui/"+c.icon) : ui(c.icon)}</div>`, c.action, `knowledge-card ${c.cls}`, "")).join("")}</section>`;
   }
-  function badge(label) {
-    if (label === "Земля" || label === "Поддержка")
-      return `<span role="img" aria-label="${label}" class="gt-element ${label === "Земля" ? "earth" : "support"}"></span>`;
-    if (!label) return "";
-    return esc(label);
+  const labels={
+    "земля":"earth","поддержка":"support","тьма":"dark","свет":"light",
+    "вода":"water","огонь":"fire","база":"basic","базовая":"basic","базовый":"basic",
+    "дальний бой":"ranged","ближний бой":"melee","воин":"melee","танк":"tank","защитник":"tank"
+  };
+  const symbol=v=>Object.hasOwn(labels,String(v).trim().toLowerCase())?labels[String(v).trim().toLowerCase()]:null;
+  function badge(label,custom){
+    const id=symbol(label);
+    if(!custom&&!id)return "";
+    const role={support:"support",ranged:"sniper",melee:"warrior",tank:"tanker"}[id];
+    const sprite=role?"ic_atk_type_"+role:"ic_attribute_"+({earth:"ground",basic:"no"}[id]||id);
+    const src=custom||"media/ui/"+sprite+".png";
+    return `<span role="img" aria-label="${esc(label)}" class="gt-element ${id||""}" ${src?'style="background-image:url(&quot;'+esc(encodeURI(src))+'&quot;)"':""}></span>`;
+  }
+  function chain(skill){
+    const types={air:"Авиа",wound:"Ранен",down:"Сбит",all:"Все"};
+    const parse=s=>String(s||"").toLowerCase().replaceAll("ё","е").split(/\s*(?:→|->|-)\s*/).map(k=>{
+      k=k.trim();
+      return Object.keys(types).find(id=>id===k||types[id].toLowerCase()===k)||
+        ({injured:"wound",downed:"down",any:"all",airborne:"air"})[k];
+    });
+    for(const value of [skill.icon,skill.status]){
+      const pair=parse(value);
+      if(pair.length===2&&pair.every(Boolean))return {pair,text:pair.map(k=>types[k]).join(" → ")};
+    }
+    return {text:skill.status};
   }
   function percentage(entry) {
     const [done, total] = String(entry.count).split("/").map(Number);
@@ -187,9 +249,9 @@ projectFiles.ready.then(() => {
       }) +
       "%";
     const found = catalog.filter(
-      (h) => !elements[state.element] || h.element === elements[state.element],
+      (h) => !elements[state.element] || symbol(h.element) === symbol(elements[state.element]),
     );
-    return `${header("Знания героев")}<section class="list-layout"><div class="list-panel"><div class="hero-grid" id="hero-grid">${found.map((h) => button(`${img(h["character-icon"], "portrait", h.name)}<div class="hero-info"><b>${esc(h.name)}</b>${stars(state.max ? (h.myth ? 6 : 5) : h.stars, h.myth)}${state.max && h.myth ? '<span class="myth-badge" role="img" aria-label="Миф"></span>' : ""}<div class="tiny-icons">${badge(h.role)}${badge(h.element)}</div>${bar(h.progress)}</div>`, `hero:${h.id}`, "hero-card", `aria-label="${esc(h.name)}"`)).join("")}</div><footer class="list-footer"><span><img class="hero-count" alt="" src="media/ui/ic_hero_cha_00.png"> ${esc(state.element)} <b>${found.length}/${catalog.length}</b></span><label>Посмотреть макс улучшения <input type="checkbox" data-action="max" ${state.max ? "checked" : ""}></label><div class="filter-wrap">${button(`<span>☰</span>${esc(state.element)}${ui("ic_filter_00")}`, "filter", "filter")}${state.filterOpen ? `<div class="filter-menu">${filters.map((f) => button(esc(f) + (f === state.element ? "　✓" : ""), `element:${f}`, f === state.element ? "selected" : "")).join("")}</div>` : ""}</div></footer></div><aside class="knowledge-bonus"><div class="bonus-panel"><h2>Бонус знания</h2><b>${totals.earned}/${totals.total}</b><div class="bonus-values">${[
+    return `${header("Знания героев")}<section class="list-layout"><div class="list-panel"><div class="hero-grid" id="hero-grid">${found.map((h) => button(`${img(h["character-icon"], "portrait", h.name)}<div class="hero-info"><b>${esc(h.name)}</b>${catalogStars(h)}${upgradeBadge(h)}<div class="tiny-icons">${badge(h.role)}${badge(h.element)}</div>${bar(h.progress)}</div>`, `hero:${h.id}`, "hero-card", `aria-label="${esc(h.name)}"`)).join("")}</div><footer class="list-footer"><span><img class="hero-count" alt="" src="media/ui/ic_hero_cha_00.png"> ${esc(state.element)} <b>${found.length}/${catalog.length}</b></span><label>Посмотреть макс улучшения <input type="checkbox" data-action="max" ${state.max ? "checked" : ""}></label><div class="filter-wrap">${button(`<span>☰</span>${esc(state.element)}${ui("ic_filter_00")}`, "filter", "filter")}${state.filterOpen ? `<div class="filter-menu">${filters.map((f) => button(esc(f) + (f === state.element ? "　✓" : ""), `element:${f}`, f === state.element ? "selected" : "")).join("")}</div>` : ""}</div></footer></div><aside class="knowledge-bonus"><div class="bonus-panel"><h2>Бонус знания</h2><b>${totals.earned}/${totals.total}</b><div class="bonus-values">${[
       ["Увл. ATK", gain("ATK")],
       ["Увл. ЗАЩ", gain("ЗАЩ")],
       ["Увл. HP", gain("HP")],
@@ -200,11 +262,11 @@ projectFiles.ready.then(() => {
       )}</div><p>Бонус Знания дается с наградами прогресса героя. Бонус применяется ко всем Героям.</p></div></aside></section>`;
   }
   function chibi(p, n, cls = "chibi") {
-    return `<span class="mini ${cls}">${p.chibi?.skins[n] ? `<canvas data-skin="${n}"></canvas>` : img(p["chibi" + n + "-icon"])}</span>`;
+    return `<span class="mini ${cls}">${p.chibi?.skins?.[n] ? `<canvas data-skin="${n}"></canvas>` : p["chibi"+n+"-icon"]?img(p["chibi"+n+"-icon"]):""}</span>`;
   }
   function profileTab(h) {
     const p = h.profile;
-    return `<div class="profile-content scroll"><div class="evolutions">${[6, 5, 4, 3].map((n) => `<div>${chibi(p, n)}${stars(n, n === 6)}</div>`).join("")}</div><h3>Инфо о Герое</h3><div class="facts">${[
+    return `<div class="profile-content scroll"><div class="evolutions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1vw,18px);padding-inline:2%">${ranks(h).map(({n,skin,asc}) => `<div>${chibi(p, skin)}${stars(n,rankCard(h),asc)}</div>`).join("")}</div><h3>Инфо о Герое</h3><div class="facts">${[
       ["Рост", p.height],
       ["Возраст", p.age],
       ["Вес", p.weight],
@@ -214,7 +276,7 @@ projectFiles.ready.then(() => {
     ]
       .map(
         ([k, v]) =>
-          `<div><span>${k}</span><b>${badge(["Роль", "Элемент"].includes(k) ? v : null)}${esc(v)}</b></div>`,
+          `<div><span>${k}</span><b>${badge(["Роль", "Элемент"].includes(k) ? v : null,k==="Роль"?p["role-icon"]:k==="Элемент"?p["element-icon"]:null)}${esc(v)}</b></div>`,
       )
       .join(
         "",
@@ -233,10 +295,15 @@ projectFiles.ready.then(() => {
     if (!icons.length) return "";
     const index = weaponChoice.get(state.hero) ?? icons.length - 1;
     const item=content.items.find(it=>it.id===a.itemIds?.[index]);
-    const rank=item?.rank??(index===1?6:5);
+    const rank=Number(item?.rank??(index===1?6:5));
     const myth=rank===6;
     const label = myth ? "Мифическое оружие" : "Обычное оружие";
-    const art = `<span class="weapon ${myth ? "rare" : "base"}">${img(icons[index], "staff", label)}${lib.flags(item)}<span class="gear-stars">${'<img alt="" src="media/ui/ic_rank_star_green_00.png">'.repeat(rank)}</span></span>`;
+    // Use the gauntlet's catalog size unless the author sets a separate preview size.
+    const size=Number(item?.abilityScale ?? (item?.category==="gauntlet" ? item.scale ?? 36 : null));
+    const icon=size>0 && size<=100
+      ? `<img class="staff" src="${esc(icons[index])}" alt="${label}" draggable="false" style="width:${size}%;height:${size}%;left:50%;top:49%;transform:translate(-50%,-50%);object-fit:contain">`
+      : img(icons[index],"staff",label);
+    const art = `<span class="weapon r${rank}">${icon}${lib.flags(item)}<span class="gear-stars">${'<img alt="" src="media/ui/ic_rank_star_green_00.png">'.repeat(rank)}</span></span>`;
     if (detail)
       return `<h3>${esc(hero().profile.name)} · ${label}</h3>${art}<p>${rank} ★</p>`;
     const view = 'aria-label="Посмотреть оружие"';
@@ -249,11 +316,11 @@ projectFiles.ready.then(() => {
     if (!a?.stages?.length) return "";
     const row = currentStage(a);
     const options = [
-      ["Этап улучшения", stars(row.stars, row.stars === 6), "stars"],
+      ["Этап улучшения", stars(row.stars,rankCard(h),row.ascended), "stars"],
       ["Ур. героя", "Ур. " + row.level, "level"],
       ["Способ-ть Пробуждения", row.awake ? "Включить" : "Убрать", "awake"],
     ];
-    return `<div class="ability-card"><div class="crest">${chibi(h.profile, row.stars, "large-chibi")}</div>
+    return `<div class="ability-card"><div class="crest">${chibi(h.profile, row.skin || (row.stars===6&&h.profile.chibi?.skins?.asc6?"asc6":row.ascended&&h.profile.chibi?.skins?.asc5&&row.stars===5?"asc5":row.stars), "large-chibi")}</div>
           ${options
             .map(([label, value, key]) => {
               const fixed = choices(a, key).length < 2;
@@ -304,16 +371,21 @@ projectFiles.ready.then(() => {
       rowsFor(a).indexOf(next);
   }
   function boundSkills(a,row){
-    if(row.skills)return ["leader","normalAttack","special","chain"].map(key=>row.skills[key]);
+    if(row.skills)return ["leader","normalAttack","special","chain"].map(key=>{
+      const skill=row.skills[key];
+      if(key!=="chain"||!skill||skill.icon==="groggy"||state.mode==="coop"||!a.chain)return skill;
+      return {...skill,icon:a.chain.icon,status:a.chain.status};
+    });
     // Compatibility for profiles using the older shared arrays.
     return (a.skills||[]).map(([,name,text,min],i)=>{
       const locked=i===3&&!row.awake||i===2&&row.stars<5;
+      const chainInfo=a.chain||{};
       const mode=Object.keys(a.leaderModes||{})[state.mode==="coop"?2:0];
       return {name,visible:i===2||row.stars>=min,locked,
         lockReason:i===2?"Необходимо улучшить до 5 класса":"Необходимо изучить Пробуждение",
         description:i===0&&mode?a.leaderModes[mode]:i===2&&row.stars===5?text.replace("30%","25%"):text.replace(/ Авиа → Ранен\.$/,""),
-        mode,otherModes:a.leaderModes,icon:state.mode==="coop"?"groggy":"air-wound",
-        status:state.mode==="coop"?"Грогги":"Авиа → Ранен"};
+        mode,otherModes:a.leaderModes,icon:state.mode==="coop"?"groggy":chainInfo.icon,
+        status:state.mode==="coop"?"Грогги":chainInfo.status||text.match(/(?:Авиа|Ранен|Сбит|Все) → (?:Авиа|Ранен|Сбит|Все)/i)?.[0]};
     });
   }
   function variants(skill){
@@ -326,8 +398,16 @@ projectFiles.ready.then(() => {
         : '<span class="chain-pair"><i class="from cross">×</i><i class="to cross">×</i><img class="link" src="media/ui/ic_combo_chain_00.png" alt=""></span>';
     const glyph = (name, cls = "") =>
       `<img class="${cls}" src="media/ui/${name}.png" alt="">`;
-    if (i === 3 && skill.icon !== "groggy")
-      return `<span class="chain-pair">${glyph("air", "from")}${glyph("wound", "to")}${glyph("ic_combo_chain_00", "link")}</span>`;
+    if (i === 3 && skill.icon !== "groggy"){
+      const {pair,text}=chain(skill);
+      if(!pair)return glyph("ic_combo_chain_00");
+      const part=(key,pos)=>{
+        const id=key==="wound"?"poison":key;
+        const frame="media/ui/frame_hexa_skill_combo_"+id+"_mini_00.png";
+        return `<img class="${pos}" data-status="${key}" src="media/ui/combo_ic_${id}_00.png" style="background:transparent url('${frame}') center/100% 100% no-repeat;object-fit:contain" alt="">`;
+      };
+      return `<span class="chain-pair" role="img" aria-label="${esc(text)}">${part(pair[0],"from")}${part(pair[1],"to")}${glyph("ic_combo_chain_00", "link")}</span>`;
+    }
     return glyph(
       [
         "actbtn_ic_lead_atk_00",
@@ -358,7 +438,7 @@ projectFiles.ready.then(() => {
           <div class="bonuses">${row.bonuses.map((x) => `<p>${highlight(x)}</p>`).join("")}</div></div></div>
           <div class="skill-row">${skills.map((entry,index)=>entry&&entry.visible!==false?button(skillIcon(index,entry),"skill:"+index,"hex"+(entry.locked&&index!==3?" unavailable":"")+(index===3?(entry.icon==="groggy"?" groggy":" paired"):"")+(i===index?" selected":""),`aria-label="${esc(entry.name)}" title="${esc(entry.name)}"`):"").join("")}
           <p>Совместимое снаряжение: ${esc(a.snapshot.equipment)}</p>
-          ${skill ? `<article class="skill-tip"><small>${esc(a.skillTypes?.[i])}</small><h3>${locked ? "???" : esc(skill.name)}${button("×", "skill:" + state.skill, "", 'aria-label="Закрыть"')}</h3><p class="${locked ? "blocked" : ""}">${esc(locked?(skill.lockReason||"Навык недоступен"):description||"")}</p>${i===3&&!locked&&skill.status?`<div class="statuses">${esc(skill.status)}</div>`:""}${i===0&&leader&&!locked&&variants(skill).length>1 ? button(esc(leader) + ' <img src="media/ui/ic_item_change_00.png" alt="Сменить режим">', "leader", "tip-mode") : i === 3 && !locked ? button("?", "chain-help", "tip-mode info8", 'aria-label="Помощь"') : ""}</article>` : ""}</div>`;
+          ${skill ? `<article class="skill-tip"><small>${esc(a.skillTypes?.[i])}</small><h3>${locked ? "???" : esc(skill.name)}${button("×", "skill:" + state.skill, "", 'aria-label="Закрыть"')}</h3><p class="${locked ? "blocked" : ""}">${esc(locked?(skill.lockReason||"Навык недоступен"):description||"")}</p>${i===3&&!locked&&chain(skill).text?`<div class="statuses">${esc(chain(skill).text)}</div>`:""}${i===0&&leader&&!locked&&variants(skill).length>1 ? button(esc(leader) + ' <img src="media/ui/ic_item_change_00.png" alt="Сменить режим">', "leader", "tip-mode") : i === 3 && !locked ? button("?", "chain-help", "tip-mode info8", 'aria-label="Помощь"') : ""}</article>` : ""}</div>`;
   }
   function progressTab(h) {
     return `<div class="progress-content scroll">${(h.progress.entries || []).map((e) => `<article><h3>${esc(e.title)}</h3><div class="progress-row"><section><div>Прогресс <b>${percentage(e)}%</b><b>${esc(e.count)}</b></div>${bar(percentage(e))}</section><span class="reward">${/^\d+$/.test(e.reward) ? ui("gem") + "<b>" + esc(e.reward) + "</b>" : esc(e.reward)}</span>${button(percentage(e) === 100 ? "Завершено" : "В процессе", "none", "disabled")}</div></article>`).join("")}</div>`;
@@ -501,6 +581,7 @@ projectFiles.ready.then(() => {
           await projectFiles.enter("list");
           const loaded = await loadHero(value);
           if (!loaded) return toast("Профиль этого героя ещё не добавлен.");
+          frames.clear();
           state.hero = value;
           state.tab = "profile";
           state.mode = "normal";

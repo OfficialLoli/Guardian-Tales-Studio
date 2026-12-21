@@ -7,7 +7,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "sword2",
@@ -17,7 +18,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "rifle",
@@ -27,7 +29,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "bow",
@@ -37,7 +40,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "basket",
@@ -47,7 +51,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "staff",
@@ -57,7 +62,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "gauntlet",
@@ -67,7 +73,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "claw",
@@ -77,7 +84,8 @@
     "view": "weapon",
     "level": 100,
     "percent": 100,
-    "grade": "Космос"
+    "grade": "Космос",
+    "emblem": 7
   },
   {
     "id": "shield",
@@ -87,7 +95,8 @@
     "grade": "Космос",
     "percent": 0,
     "bonus": "HP при наличии щита +8,2%",
-    "view": "weapon"
+    "view": "weapon",
+    "emblem": 7
   },
   {
     "id": "acc",
@@ -97,7 +106,8 @@
     "grade": "Космос",
     "percent": 67,
     "bonus": "ЗАЩ, когда аксессуар оснащен +8,6%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 7
   },
   {
     "id": "hero_skin",
@@ -107,7 +117,8 @@
     "grade": "Космос",
     "percent": 100,
     "bonus": "HP +10,0%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 7
   },
   {
     "id": "costume_wp",
@@ -117,7 +128,8 @@
     "grade": "Космос",
     "percent": 100,
     "bonus": "АТК +10,0%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 7
   },
   {
     "id": "portrait_skin",
@@ -127,7 +139,8 @@
     "grade": "Эксперт",
     "percent": 0,
     "bonus": "АТК +2,2%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 2
   },
   {
     "id": "card",
@@ -137,7 +150,8 @@
     "grade": "Космос",
     "percent": 100,
     "bonus": "АТК, когда карта снаряжена +10,0%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 7
   },
   {
     "id": "merch",
@@ -147,7 +161,8 @@
     "grade": "Супер Мастер",
     "percent": 50,
     "bonus": "АТК при экипированном товаре +4,0%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 4
   },
   {
     "id": "relic",
@@ -157,7 +172,8 @@
     "grade": "Эксперт",
     "percent": 0,
     "bonus": "АТК при экипированной реликвии +2,0%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 2
   },
   {
     "id": "jewel",
@@ -167,6 +183,7 @@
     "grade": "Эксперт",
     "percent": 0,
     "bonus": "АТК +2,0%",
-    "view": "detail"
+    "view": "detail",
+    "emblem": 2
   }
 ]

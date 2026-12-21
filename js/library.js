@@ -1,3 +1,52 @@
+// Отдельные стили каталога не заменяют пользовательский catalog.css.
+if(!document.querySelector('link[data-category-badges]')){
+  const sheet=document.createElement("link");
+  sheet.rel="stylesheet";
+  sheet.href="css/category-badges.css?v=46";
+  sheet.dataset.categoryBadges="";
+  document.head.append(sheet);
+}
+// Один пиксель экспорта 1:1 соответствует одной единице модели.
+// Ширина в единицах Spine, высота опоры от верхней границы.
+const heroFrame40 = window.GTModelFrame = {
+  cell: {span:66,y:0.92},
+  stage: {span:140,x:0.5,y:0.81},
+  // В окне оружия оставляем место под наконечником и плащом.
+  get equipment(){return {span:this.stage.span,x:this.stage.x,y:0.74}}
+};
+document.addEventListener("load",event=>{
+  const img=event.target;
+  if(!img.matches?.(".tile:is(.hero_skin,.portrait_skin) > img.sprite, .hero-stage40:not(.gear-stage41) > img.static10"))return;
+  const frame=img.classList.contains("sprite")?heroFrame40.cell:heroFrame40.stage;
+  const w=img.naturalWidth,h=img.naturalHeight;
+  if(!w||!h)return;
+  let x=w/2;
+  // В обрезанном PNG плащ может сдвинуть центр. Ищем две стопы в нижнем ряду.
+  if(w<=256 && h<=256){
+    const strip=document.createElement("canvas");
+    strip.width=w;strip.height=1;
+    const ctx=strip.getContext("2d");
+    if(ctx)try{
+      ctx.drawImage(img,0,h-1,w,1,0,0,w,1);
+      const rgba=ctx.getImageData(0,0,w,1).data;
+      const runs=[];
+      for(let i=0;i<w;i++){
+        if(rgba[i*4+3]<100)continue;
+        const a=i;
+        while(i+1<w && rgba[(i+1)*4+3]>=100)i++;
+        runs.push([a,i+1]);
+      }
+      if(runs.length===2){
+        const [[a,b],[c,d]]=runs;
+        if(b-a>=2 && d-c>=2 && b-a<=6 && d-c<=6 && c-b<=6)x=(a+d)/2;
+      }
+    }catch{ /* Для внешнего изображения остаётся привязка по центру. */ }
+  }
+  img.style.width=(100*w/frame.span)+"%";
+  img.style.left=(50-100*x/frame.span)+"%";
+  img.style.top=(100*frame.y)+"%";
+  img.style.visibility="visible";
+},true);
 // Данные выбранного раздела загружаются перед его открытием.
 window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   const { items, categories, sets, news } = window.content;
@@ -56,13 +105,14 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       return card({...row,book:true,rarity,rank},s.level);
     }
     const it=byId.get(part.ref);
+    if(it && ["hero_skin","portrait_skin"].includes(it.category))return card({...it,book:true},s.level);
     const pic=`<span class="tile framed"><img loading="lazy" src="${esc(s.path+part.icon)}" alt=""></span>`;
     return it ? button(pic,"inspect:"+it.id,"item-btn",`aria-label="${esc(it.name)}"`) : button(pic,"part:"+s.id+":"+s.items.indexOf(part),"item-btn",'aria-label="Увеличить изображение"');
   }
   const filters={"":"Все коллекции",gear:"Коллекция экипировки",skins:"Коллекция костюмов",ATK:"АТК бонус коллекции",ЗАЩ:"ЗАЩ бонус коллекции",HP:"HP бонус коллекции"};
   const skinType=c=>["hero_skin","portrait_skin","costume_wp"].includes(c);
   function matches(s){
-    const skin=s.items.some(id=>skinType(byId.get(id)?.category));
+    const skin=s.items.some(id=>skinType(byId.get(typeof id==="string"?id:id.ref)?.category));
     return !state.stat || s.stat===state.stat || state.stat===(skin?"skins":"gear");
   }
   const close10='<form method="dialog"><button aria-label="Закрыть">×</button></form>';
@@ -84,52 +134,70 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       ${[1,2,3,4,5,6].map(n=>`<div>${"☆".repeat(n)}　Оценка　<b>💎 ${n*10}</b></div>`).join("")}
       <h3>Список Коллекции</h3>Можно заработать бонусы коллекций, если собрать все предметы из коллекции.<br>Полученные бонусы накапливаются и применяются ко всем героям.<br>Уровни предметов, которые не достигли необходимого уровня, будут отмечены красным.<br>Вы можете проверить свой прогресс, нажав кнопку «Получить».`;
     else {
+      const entries=items.filter(it=>it.category===c.id);
+      const owned=entries.filter(it=>it.owned!==false).length;
       title="Уровень Знаний "+c.name;
       body=`<h3>Повысить рейтинг знаний.</h3>Когда вы получаете или повышаете уровень предмета, вы можете зарабатывать Очки Знаний.<br>По мере увеличения уровня знаний бонус стата улучшается.
-      <p>${esc(c.name)}　Ур. ${c.level??100}　${esc(c.grade||"Космос")}<br>${esc(c.bonus)}</p>
-      ${["Новичок","Ученик","Эксперт","Мастер","Супер Мастер","Легенда","Миф","Космос"].map((t,i)=>`<section><span class="rank-medal"><img src="media/ui/ic_collection_rank_0${i}.png" alt=""><img src="${esc(c.icon)}" alt="${esc(c.name)}"></span> Ур. ${i*10}–${i===7?"":i*10+9}　<strong>${t}</strong></section>`).join("")}`;
+      <div class="knowledge-current">${badge37(c)}
+        <div>${esc(c.name)}　<b>${owned}/${entries.length}</b><br>${esc(c.bonus||"")}</div>
+        <div class="knowledge-grade">Ур. ${esc(c.level??100)}　<strong>${esc(c.grade||"Космос")}</strong></div>
+      </div>
+      ${["Новичок","Ученик","Эксперт","Мастер","Супер Мастер","Легенда","Миф","Космос"].map((t,i)=>`<section class="knowledge-row">${badge37(c,i)}<div>Ур. ${i*10}–${i===7?"":i*10+9} <strong>${t}</strong></div></section>`).join("")}`;
     }
-    show10(`<article><header>${esc(title)}</header><div class="libscroll">${body}</div></article>`,"reference10",title);
+    show10(`<article><header>${esc(title)}</header><div class="libscroll">${body}</div></article>`,mode==="rank-help"?"reference10 knowledge-help":"reference10",title);
   }
   function dress10(box,it,kind){
     const a=it.attachment;
     const owner=content.wearers[a?.owner];
     const src=owner?.model||it.model;
     const settings=a?{helmet:owner?.helmet,mask:owner?.mask,baseline:box.classList.contains("doll10")?.8:.71,...a}:
-      {loop:it.loop,skin:it.skin,span:it.span||85,normalize:!it.span&&it.category==="hero_skin",baseline:.8,mounts:[]};
-    if(!src)return;
+      {loop:it.loop,skin:it.skin,mounts:[]};
+    if(!src){
+      if(box.classList.contains("gear-stage41"))box.insertAdjacentHTML("beforeend",'<img class="static10" src="'+esc(source(it))+'" alt="">');
+      return;
+    }
     if(kind){
       let img=box.querySelector(".held");
       if(!img){img=document.createElement("img");img.className="held";box.append(img)}
       img.src=source(it);
     }
+    settings.camera=box.classList.contains("doll10")?heroFrame40.stage:heroFrame40.equipment;
+    settings.normalize=false;
     GTStage.dress(box,src,settings).catch(error=>{
       console.warn("Модель",src,error);
-      box.innerHTML='<img class="static10" src="'+esc(source(it))+'" alt="">';
+      box.insertAdjacentHTML("beforeend",'<img class="static10" src="'+esc(source(it))+'" alt="">');
     });
   }
   async function costumeView(box,item){
-    const fallback=()=>{box.innerHTML='<img class="static10" src="'+esc(source(item))+'" alt="">';};
+    const fallback=()=>{box.insertAdjacentHTML("beforeend",'<img class="static10" src="'+esc(source(item))+'" alt="">');};
     try{
       const data=item;
       if(!box.isConnected||!dialog.open)return;
       if(!data.model){fallback();return}
       const src=data.model.startsWith("./")?item.path+data.model.slice(2):data.model;
       await GTStage.dress(box,src,{loop:data.loop||"idle_side",tracks:data.tracks,skin:data.skin,
-        camera:data.camera,span:data.span||85,normalize:!data.camera&&!data.span,baseline:.8,mounts:[]});
+        camera:heroFrame40.stage,mounts:[]});
     }catch(err){
       console.warn("Не удалось открыть чиби",item.path,err);
       fallback();
     }
   }
-  function special10(it,idx=0,art=false){
+  const merchLabels = new Map([
+    [1, "Нормальный Товар"],
+    [2, "Редкий Товар"],
+    [3, "Уникальный Товар"]
+  ]);
+  function special10(it,idx=0){
     const c=it.category,name=esc(it.name);
     const category=id=>esc(categories.find(x=>x.id===id)?.name||"");
+    const ornament='<span class="costume-pattern42" aria-hidden="true"></span>';
     const pic=f=>`<img src="${esc(it.path+f)}" alt="">`;
     if(skinType(c)){
       const wp=c==="costume_wp";
-      const model=wp?'<div class="doll10"></div>':'<div class="doll10 costume-stage"></div>';
-      const users=wp?[{name:category(it.kind)}]:(it.wearers||[]).map(id=>{
+      const model=`<div class="doll10 costume-stage hero-stage40${wp?" gear-stage41":""}">${ornament}</div>`;
+      const kindKey=wp?String(it.kind??"").trim().toLowerCase():"";
+      const kind=wp?categories.find(row=>row.view==="weapon" && row.id.toLowerCase()===kindKey):null;
+      const users=wp?[{name:kind?.name||(kindKey?"Неизвестный тип оружия — "+kindKey:"Укажи тип оружия в kind"),kindIcon:kind?.icon}]:(it.wearers||[]).map(id=>{
         const card=GTKnowledge.find(h=>h.id===id)||GTKnowledge.find(h=>h.id===id.replace(/_[1-6]$/,""));
         if(!card)return {...content.wearers[id],id:null};
         const stars=card.stars||3;
@@ -137,38 +205,84 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
           role:card.rarityLabel||(["","Обычный Герой","Редкий Герой","Уникальный Герой"][stars]||"Герой")};
       });
       function wearer(u){
+        if(wp)return `<section class="kind44">${u.kindIcon?`<img src="${esc(u.kindIcon)}" alt="">`:""}<span>${esc(u.name)}</span></section>`;
         if(!u.id)return `<section>${u.face?`<img class="face10" src="${esc(u.face)}" alt="">`:""}${esc(u.name)}<br><small>${esc(u.role||"")}</small></section>`;
         return `<button class="wearer12" data-person="${esc(u.id)}">
           <span class="face10 mini"><img src="${esc(u.face)}" alt=""><canvas data-person="${esc(u.id)}" data-skin="${u.stars}"></canvas><b aria-label="${u.stars} ★">${'<i></i>'.repeat(u.stars)}</b></span>
           <span>${esc(u.name)}<br><small>${esc(u.role)}</small></span></button>`;
       }
-      show10(`<article><header>Инфо о костюме</header><div class="costbody"><div class="stage10 ${art?"art10":""}">${art?`<div class="live-art live-gallery" style="background-image:url('${esc(it.bg)}')"></div>`:model}
-        ${it.art?'<button data-switch aria-label="Сменить вид">⇆</button>':""}<p>${name}<br><small>${(it.type?esc(it.type):"")||(c==="portrait_skin"?"Специальный костюм":category(c))}</small></p></div>
-        <aside class="${wp?'':'costume-users'}"><header>${wp?"Надетая экипировка":"Используемые герои"}</header>${users.map(wearer).join("")}</aside></div></article>`,"cost10","Инфо о костюме");
+      show10(`<article><header>Инфо о костюме</header><div class="costbody"><div class="stage10">${model}
+        ${it.art?'<button data-switch aria-label="Сменить вид"><img src="media/ui/ic_item_change_00.png" alt="" style="display:block;width:1em;height:1.2em;object-fit:contain;pointer-events:none"></button>':""}<p>${name}<br><small>${(it.type?esc(it.type):"")||(c==="portrait_skin"?"Специальный костюм":category(c))}</small></p></div>
+        <aside class="${wp?'gear-users44':'costume-users'}"><header>${wp?"Надетая экипировка":"Используемые герои"}</header>${users.map(wearer).join("")}</aside></div></article>`,"cost10","Инфо о костюме");
+      // В catalog.css сокращённое свойство font задаёт Arial для заголовка и карточек.
+      for(const label of dialog.querySelectorAll(".costume-users :is(header,.wearer12,section,small)")){
+        label.style.fontFamily = "Title, sans-serif";
+      }
       for(const link of dialog.querySelectorAll("button[data-person]")){
         link.onclick=()=>{fromHero=true;dialog.close();openHero(link.dataset.person)};
       }
-      GTStage.mount(dialog,{chibi:{}},art?{src:it.art,loop:it.artLoop||"idle",galleryCamera:it.galleryCamera||{height:2310,x:.5,y:.18}}:null,loadHero);
-      if(!art){
-        const box=dialog.querySelector(".doll10");
-        if(box){if(wp)dress10(box,it,it.kind);else costumeView(box,it)}
-      }
+      // Сохраняем карточки героев и их canvas на всё время просмотра.
+      GTStage.mount(dialog,{chibi:{}},null,loadHero);
+      const box=dialog.querySelector(".doll10");
+      if(wp)dress10(box,it,kind?.id||it.kind);else costumeView(box,it);
       const toggle=dialog.querySelector("[data-switch]");
-      if(toggle)toggle.onclick=()=>special10(it,0,!art);
+      if(toggle){
+        const stage=dialog.querySelector(".stage10");
+        let gallery=null, wantArt=false, ready=false;
+        function syncView(){
+          const visible=wantArt && ready;
+          stage.classList.toggle("art10",visible);
+          box.style.visibility=visible?"hidden":"";
+          gallery.style.visibility=visible?"":"hidden";
+          toggle.setAttribute("aria-pressed",String(visible));
+        }
+        toggle.setAttribute("aria-pressed","false");
+        toggle.onclick=async()=>{
+          wantArt=!wantArt;
+          if(gallery){syncView();return}
+          // Размер нужен для Spine до показа первого кадра.
+          gallery=document.createElement("div");
+          gallery.className="live-art live-gallery";
+          gallery.style.cssText="position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;visibility:hidden";
+          if(it.bg)gallery.style.backgroundImage='url("'+it.bg+'")';
+          stage.prepend(gallery);
+          await GTStage.mount(dialog,{chibi:{}},{
+            src:it.art,loop:it.artLoop||"idle",
+            galleryCamera:it.galleryCamera||{height:2310,x:.5,y:.18}
+          },loadHero);
+          if(!dialog.open||!gallery.isConnected)return;
+          if(!gallery.querySelector("canvas")){
+            gallery.remove();
+            gallery=null;
+            wantArt=false;
+            return;
+          }
+          requestAnimationFrame(()=>{
+            if(!dialog.open||!gallery.isConnected)return;
+            ready=true;
+            syncView();
+          });
+        };
+      }
       return;
     }
     const gem=c==="jewel",merch=c==="merch",acc=c==="acc";
     const title=gem?"Информация о драгоценности":merch?"Информация о товаре":"Инфо о экипировке";
+    const subtitle=gem?"Класс "+it.grade:
+      merch?(merchLabels.get(Number(it.rarity))??"Товар"):category(c);
     const tabs=(it.levels||[]).map(l=>l.level);
     const currentLevel=it.levels?.[idx];
     const defense=currentLevel?.defense;
     const sections=currentLevel?.sections||it.sections||[];
-    const line=t=>esc(t).replace(/\+\d+(?:,\d+)?%/g,"<em>$&</em>");
+    const values=merch
+      ? /[+−-]?\d+(?:[.,]\d+)?[ \u00a0\u202f]?%|(?<![\d.,])[−-]0,[234](?!\d|[.,]\d)/g
+      : /\+\d+(?:,\d+)?%/g;
+    const line=t=>esc(t).replace(values,"<em>$&</em>");
     const body=gem&&it.resistance!=null?"Мистическое сопротивление "+esc(String(it.resistance)):
-      sections.length?sections.map(s=>(s.title?`<h4>${esc(s.title)}</h4>`:"")+s.lines.map(line).join("<br>")).join(""):
+      sections.length?sections.map(s=>(s.title?`<h4>${merch?line(s.title):esc(s.title)}</h4>`:"")+s.lines.map(line).join("<br>")).join(""):
       line(it.options||it.description||"").replaceAll("\n","<br>");
-    show10(`${gem?"":`<article><header>Пред. просмотр</header><div class="display10">${pic(it.icon)}<img src="media/ui/base.webp" alt=""></div></article>`}
-    <article><header>${title}</header><section class="summary10">${tile(it,tabs[idx]||it.grade)}<div>${name}<br><small>${gem?"Класс "+it.grade:category(c)}</small>${defense?`<h2>${defense} <small>ЗАЩ</small></h2>`:""}</div></section>
+    show10(`${gem?"":`<article><header>Пред. просмотр</header><div class="display10">${pic(it.icon)}<img src="media/ui/base.webp" alt="">${ornament}</div></article>`}
+    <article><header>${title}</header><section class="summary10">${tile(it,tabs[idx]||it.grade)}<div>${name}<br><small>${subtitle}</small>${defense?`<h2>${defense} <small>ЗАЩ</small></h2>`:""}</div></section>
     ${tabs.length?`<nav>${tabs.map((n,i)=>`<button data-index="${i}" class="${i===idx?"on":""}">Ур. ${n}</button>`).join("")}</nav>`:""}
     <div class="libscroll">${body}</div>${acc||c==="relic"?"<footer>Опции показаны как их достижимое макс. значение.</footer>":""}</article>`,gem?"gem10":"pair10",title);
     dialog.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>special10(it,+b.dataset.index));
@@ -208,6 +322,26 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
         .join("") || "<p>Нет предметов</p>"
     );
   }
+  function categoryEmblem(value) {
+    const key=String(value ?? "").trim();
+    if (/^0?[0-7]$/.test(key)) return "media/ui/ic_collection_rank_0"+Number(key)+".png";
+    if (/^[0-9]+$/.test(key) || !key || typeof value!=="string") return "media/ui/ic_collection_rank_07.png";
+    return key.includes("/") ? key : "media/ui/"+key;
+  }
+  function categoryIcon(c){
+    return c.id==="portrait_skin" && c.icon==="media/ui/ic_wp_costume_s_00.png"
+      ? "media/ui/ic_wp_special_costume_00.png" : c.icon;
+  }
+  // Смещение рамки относительно центра знака с учётом тени и короны.
+
+  function badge37(cat,emblem=cat.emblem){
+    const frame=categoryEmblem(emblem);
+    const index=frame.match(/(?:^|\/)ic_collection_rank_0([0-7])\.png$/)?.[1];
+    const [width,offset]=[
+      [82,3],[112,3],[84,1.5],[116,-2],[116,7.5],[116,-3],[116,3],[123,-3]
+    ][index]||[123,0];
+    return `<span class="badge37" aria-hidden="true" style="--frame-size:${width/123*100}%;--frame-y:${offset/110*100}%"><img src="${esc(frame)}" alt=""><img src="${esc(categoryIcon(cat))}" alt=""></span>`;
+  }
   function library() {
     state.category ??= categories[0].id;
     const cat = categories.find((c) => c.id === state.category),
@@ -216,8 +350,8 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     const [body, side] = state.collection
       ? collection()
       : [
-          `<div class="summary8">${button("?","rank-help","help rank10")}<span class="medal"><img src="${cat.icon}" alt=""></span><div><h2>${esc(cat.name)} <small>${n}/${list.length}</small></h2><span>${esc(cat.bonus || "")}</span><div class="progress9">Ур. ${cat.level ?? 100}　${cat.grade || "Космос"}<b>${cat.percent ?? 100}%</b><progress value="${cat.percent ?? 100}" max="100"></progress></div></div></div><div class="libscroll item-grid">${grid()}</div>`,
-          `<aside class="libscroll category8">${categories.map((c) => button(`<img src="${esc(c.icon)}" alt="">${esc(c.name)}`, "category:" + c.id, cat === c ? "on" : "")).join("")}</aside>`,
+          `<div class="summary8">${button("?","rank-help","help rank10")}${badge37(cat)}<div><h2>${esc(cat.name)} <small>${n}/${list.length}</small></h2><span>${esc(cat.bonus || "")}</span><div class="progress9">Ур. ${cat.level ?? 100}　${cat.grade || "Космос"}<b>${cat.percent ?? 100}%</b><progress value="${cat.percent ?? 100}" max="100"></progress></div></div></div><div class="libscroll item-grid">${grid()}</div>`,
+          `<aside class="libscroll category8 category-list37">${categories.map((c) => button(`<img src="${esc(categoryIcon(c))}" alt=""><span>${esc(c.name)}</span>`, "category:" + c.id, cat === c ? "on" : "")).join("")}</aside>`,
         ];
     return (
       header("Знание предмета") +
@@ -272,6 +406,18 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     position,
     fromHero,
     revision = 0;
+  function weaponLines(it,level){
+    const text=(level?.options||it.options||it.description||"").replace("{defense}",level?.defense||"");
+    if(!it.signature)return esc(text);
+    const lines=text.split("\n");
+    return lines.map(line=>{
+      if(line.startsWith("["))return '<span style="color:#bec4d4">'+esc(line)+'</span>';
+      return esc(line).replace(/^(HP|Скорость восстановления навыка|Урон навыка) /,'<span style="color:#9fdfff">$1</span> ');
+    }).join("\n");
+  }
+  function weaponFooter(it){
+    return '<b>'+(it.owned===false?"Не получено":"Получено")+'</b>';
+  }
   function drawItem() {
     const it = current,
       level = it.levels?.[position],
@@ -281,7 +427,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     dialog.querySelector(".item-data").innerHTML =
       `<div class="item-head">${tile(it, level?.level,!!level?.split)}<div><h2>${esc(it.name)}</h2><span>${esc(it.type || cat.name)}</span><h2>${level?.dps ? esc(level.dps) + " <small>"+(it.category==="shield"?"ЗАЩ":"DPS")+"</small>" : ""}</h2></div>${variants.length > 1 ? `<button id="evolve8" class="${myth ? "on" : ""}" aria-pressed="${myth}">Эволюция 6 ранга</button>` : ""}</div>
     ${level ? `<nav>${it.levels.map((l, i) => `<button data-pos="${i}" class="${position === i ? "on" : ""}">${l.split ? "Разделение" : "Ур. " + l.level}</button>`).join("")}</nav>` : ""}
-    <div class="options8 libscroll">${level||it.options||it.description?"<h4>Опции</h4>":""}<p><b>${esc(level?.attack || "")}</b>\n${esc(level?.options||it.options||it.description||"")}${level?.split ? "\n" + esc(it.extra || "") : ""}</p>${(level?.sub||it.sub) ? `<h4>Подопции <small>${esc(it.subRange||"")}</small></h4><p>${esc(level?.sub||it.sub)}</p>` : it.noSub?"<h4>Подопции</h4><p>Нет подопций</p>":""}</div><footer>${level ? "Опции показаны как их достижимое макс. значение." : ""} <b>${it.owned === false ? "Не получено" : "Получено"}</b></footer>`;
+    <div class="options8 libscroll">${level||it.options||it.description?"<h4>Опции</h4>":""}<p>${it.signature&&level?.attack?.startsWith("Тьма ATK")?'<span style="color:#cc9fea">Тьма ATK</span>'+esc(level.attack.slice(8)):"<b>"+esc(level?.attack || "")+"</b>"}\n${weaponLines(it,level)}${level?.split ? "\n" + esc(it.extra || "") : ""}</p>${(level?.sub||it.sub) ? `<h4>Подопции <small>${esc(it.subRange||"")}</small></h4><p>${it.signature?esc(level?.sub||it.sub).replace(/^ЗАЩ /,'<span style="color:#9fdfff">ЗАЩ</span> '):esc(level?.sub||it.sub)}</p>` : it.noSub?"<h4>Подопции</h4><p>Нет подопций</p>":""}</div><footer>${level ? "Опции показаны как их достижимое макс. значение." : ""} ${weaponFooter(it)}</footer>`;
     dialog.querySelector(".held").src = source(it);
     const holder=dialog.querySelector(".model8");
     holder.classList.toggle("framed",!!it.preframed);
@@ -292,7 +438,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     desc.hidden = !it.skill || !effect;
     desc.innerHTML =
       it.skill && effect
-        ? `<span class="air8"></span><b>${esc(it.skill)} Ур.${effect.level}</b><p>ATK: DPS <strong>${effect.power}%</strong><br>Время восстановления: ${esc(effect.cooldown)} сек</p><p>${esc(it.effect)}</p>`
+        ? `${it.status==="down"?'<span class="air8" role="img" aria-label="Сбит" style="background:url(media/ui/combo_ic_down_00.png) center/55% auto no-repeat,url(media/ui/frame_hexa_skill_combo_down_00.png) center/100% 100% no-repeat"></span>':'<span class="air8"></span>'}<b>${esc(it.skill)} Ур.${effect.level}</b><p>ATK: DPS <strong>${effect.power}%</strong><br>Время восстановления: ${esc(effect.cooldown)} сек</p><p>${it.status==="down"?esc(it.effect).replace(/сбит$/,'<span style="color:#ffda6b">сбит</span>'):esc(it.effect)}</p>`
         : "";
   }
   let activeProfile,activeSkin,activeHero;
@@ -313,8 +459,8 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     activeProfile=profile;activeSkin=skin;activeHero=heroId;
     current = it;
     dialog.dataset.file=it.path+"item.json";
-    position = 0;
     fromHero = !!profile;
+    position = fromHero && it.id==="cwp_claude" ? Math.max(0,it.levels?.findIndex(l=>l.level===115)??0) : 0;
     if(categories.find(x=>x.id===it.category)?.view!=="weapon")return special10(it);
     dialog.className="large8";
     dialog.setAttribute("aria-label",it.name);
@@ -329,7 +475,9 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       if(!profile||token!==revision||!dialog.open)return;
       const pose={...it.pose,...it.pose.byHero?.[heroId||it.hero]};
       const stage=skin??pose.previewSkin??5;
-      await GTStage.preview(box,profile,stage,{...pose,...pose.bySkin?.[stage]});
+      const settings={...pose,...pose.bySkin?.[stage],camera:heroFrame40.equipment,normalize:false};
+      settings.gauntletPair=it.category==="gauntlet" && settings.mounts?.length===2;
+      await GTStage.preview(box,profile,stage,settings);
     }else if(it.attachment){
       box.querySelector(".held").hidden=true;
       dress10(box,it,it.category);

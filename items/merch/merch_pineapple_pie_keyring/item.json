@@ -1,0 +1,107 @@
+{
+  "name": "Брелок - Пирог, запеченный в аду.",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 66,
+  "rarity": 1,
+  "scale": 64,
+  "book": true,
+  "collab": false,
+  "ranks": [
+    {
+      "rank": 3,
+      "id": "merch_pineapple_pie_keyring_3",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+0,1%",
+                "Множ критич. удара　+7,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+3,0%",
+                "Множ критич. удара　+7,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 2,
+      "id": "merch_pineapple_pie_keyring_2",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+0,1%",
+                "Множ критич. удара　+4,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+3,0%",
+                "Множ критич. удара　+4,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 1,
+      "id": "merch_pineapple_pie_keyring_1",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+0,1%",
+                "Множ критич. удара　+1,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "АТК　+3,0%",
+                "Множ критич. удара　+1,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

@@ -27,7 +27,10 @@ for group, marker in groups.items():
         parts = file.parent.relative_to(base).parts
         if not file.is_file() or any(p.startswith("_") for p in parts):
             continue
-        if len(parts) not in ((1, 2) if group == "items" else (1,)) or not all(
+        depths = (1,)
+        if group == "items":
+            depths = (1, 2, 3) if parts[:1] in (("hero_skin",), ("costume_wp",)) else (1, 2)
+        if len(parts) not in depths or not all(
                 re.fullmatch(r"[a-zA-Z0-9-][a-zA-Z0-9_.-]*", p) for p in parts):
             sys.exit(f"Unsupported catalog path: {file.relative_to(out)}")
         key = parts[-1]

@@ -1,0 +1,5 @@
+{
+  "skeleton": "vampire_lord_side.skel.bytes",
+  "texture": "vampire_lord.png",
+  "atlas": "vampire_lord.atlas.txt"
+}

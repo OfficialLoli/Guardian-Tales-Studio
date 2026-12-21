@@ -1,0 +1,113 @@
+{
+  "name": "Запечатанный Снежный Шар Богини",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 36,
+  "rarity": 2,
+  "scale": 57,
+  "book": true,
+  "collab": false,
+  "ranks": [
+    {
+      "rank": 4,
+      "id": "merch_plitvice_snowglobe_4",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,3%",
+                "ЗАЩ　+0,1%",
+                "Огненный тип Атк　+20,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+9,0%",
+                "ЗАЩ　+3,0%",
+                "Огненный тип Атк　+20,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 3,
+      "id": "merch_plitvice_snowglobe_3",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,3%",
+                "ЗАЩ　+0,1%",
+                "Огненный тип Атк　+14,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+9,0%",
+                "ЗАЩ　+3,0%",
+                "Огненный тип Атк　+14,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "rank": 2,
+      "id": "merch_plitvice_snowglobe_2",
+      "levels": [
+        {
+          "level": 1,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+0,3%",
+                "ЗАЩ　+0,1%",
+                "Огненный тип Атк　+8,0%"
+              ]
+            }
+          ]
+        },
+        {
+          "level": 30,
+          "sections": [
+            {
+              "title": "",
+              "lines": [
+                "НР　+9,0%",
+                "ЗАЩ　+3,0%",
+                "Огненный тип Атк　+8,0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
