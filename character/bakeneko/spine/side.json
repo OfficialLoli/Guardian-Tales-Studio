@@ -1,0 +1,5 @@
+{
+  "skeleton": "bakeneko_side.skel.bytes",
+  "texture": "bakeneko.png",
+  "atlas": "bakeneko.atlas.txt"
+}

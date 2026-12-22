@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Мафия Камаэль",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "kamael_mafia",
+  "model": "./chibi/kamael_mafia.json",
+  "loop": "idle_side",
+  "wearers": [
+    "kamael"
+  ],
+  "needsName": true
+}

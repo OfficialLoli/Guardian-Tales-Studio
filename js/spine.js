@@ -39,7 +39,7 @@ window.GTStage = (() => {
     return { data: binary.readSkeletonData(bytes), poses: new Map() };
   }
 
-  async function model(config, skin = "", loop = config.loop) {
+  async function model(config, skin = "", loop = config.loop, channel = "page") {
     if (!cache.has(config))
       cache.set(
         config,
@@ -49,7 +49,8 @@ window.GTStage = (() => {
         }),
       );
     const { data, poses } = await cache.get(config);
-    const poseKey = skin + "@" + loop;
+    // Профиль и примерка используют общие данные Spine, но у каждого свой цикл обновления.
+    const poseKey = channel + ":" + skin + "@" + loop;
     if (!poses.has(poseKey)) {
       const rig = new R.Spine(data);
       rig.autoUpdate = false;
@@ -83,6 +84,38 @@ window.GTStage = (() => {
     });
   }
 
+  // Вычисляем один раз в координатах Spine. Плащ или оружие сбоку
+  // не должны сдвигать центральную ось персонажа.
+  const framing = new WeakMap();
+  function galleryFrame(rig, cam){
+    const legacy = cam && cam.x===.49 && (
+      (cam.height===3980 && cam.y===.17) ||
+      (cam.height===3840 && cam.y===.202) ||
+      (cam.height===2630 && cam.y===.18));
+    if(cam?.height>0 && (cam.auto===false || (!legacy && cam.auto!==true)))
+      return {x:.5,y:.18,...cam};
+    if(framing.has(rig))return framing.get(rig);
+    const skeleton=rig.skeleton;
+    let {x,y,width,height}=skeleton.data;
+    if(!(height>0 && width>0 && Number.isFinite(x+y))){
+      const point=()=>({set(a,b){this.x=a;this.y=b}});
+      const start=point(),size=point();
+      skeleton.getBounds(start,size,[]);
+      x=start.x;y=start.y;width=size.x;height=size.y;
+    }
+    if(!Number.isFinite(x+y+width+height)||height<=0||width<=0)
+      return {height:3980,x:.5,y:.17};
+    // Вертикальная фигура занимает около 85% кадра. Для компактной
+    // композиции оставляем больше места вокруг реквизита и поднятых рук.
+    const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+    const compact=clamp((width/height-.72)/.22,0,1)*clamp((3250-height)/900,0,1);
+    const span=height/(.844-.124*compact);
+    const top=.12+(y+height)/span;
+    const axis=clamp(0,x+width*.2,x+width*.8);
+    const frame={height:span,x:.5-axis/(span*.65),y:top};
+    framing.set(rig,frame);
+    return frame;
+  }
   function fit() {
     if (!view || !portrait) return;
     const box = view.getBoundingClientRect();
@@ -96,8 +129,8 @@ window.GTStage = (() => {
       artRenderer.resize(w, h);
     const gallery = view.classList.contains("live-gallery");
     const cam = gallery
-      ? portrait.config.galleryCamera
-      : portrait.config.profileCamera;
+      ? galleryFrame(portrait.rig,portrait.config.galleryCamera)
+      : portrait.config.profileCamera ?? {scale:.29,x:.49,y:.2};
     const scale = gallery ? h / cam.height : (h / 590) * cam.scale;
     portrait.rig.scale.set(scale, -scale);
     portrait.rig.position.set(w * cam.x, h * cam.y);
@@ -221,7 +254,7 @@ window.GTStage = (() => {
   // Оружие занимает место слота в текущем порядке отрисовки Spine.
   async function preview(box, profile, skin, settings) {
     const config=profile.chibi.variants?.[skin]||profile.chibi.base;
-    const rig=await model(config,profile.chibi.skins[skin],settings.loop);
+    const rig=await model(config,profile.chibi.skins[skin],settings.loop,"preview");
     const active=()=>box.isConnected && box.closest("dialog[open]");
     if(!active())return;
     spriteRenderer ??= renderer();

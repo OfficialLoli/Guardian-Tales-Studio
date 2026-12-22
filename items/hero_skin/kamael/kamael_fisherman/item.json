@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Рыбак Камаэль",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "kamael_fisherman",
+  "model": "./chibi/kamael_fisherman.json",
+  "loop": "idle_side",
+  "wearers": [
+    "kamael"
+  ],
+  "needsName": true
+}

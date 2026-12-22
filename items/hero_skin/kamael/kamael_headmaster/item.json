@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Директор Камаэль",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "kamael_headmaster",
+  "model": "./chibi/kamael_headmaster.json",
+  "loop": "idle_side",
+  "wearers": [
+    "kamael"
+  ],
+  "needsName": true
+}

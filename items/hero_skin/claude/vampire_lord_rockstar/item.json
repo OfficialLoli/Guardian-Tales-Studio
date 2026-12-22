@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Санта Клод",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "vampire_lord_rockstar",
+  "model": "./chibi/vampire_lord_rockstar.json",
+  "loop": "idle_side",
+  "wearers": [
+    "claude"
+  ],
+  "needsName": true
+}

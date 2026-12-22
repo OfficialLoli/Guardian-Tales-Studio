@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Сумеречный отдых Камаэль",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "kamael_retire",
+  "model": "./chibi/kamael_retire.json",
+  "loop": "idle_side",
+  "wearers": [
+    "kamael"
+  ],
+  "needsName": true
+}

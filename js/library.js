@@ -69,12 +69,13 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     }) +
     "%";
   const source = (it) => it.path + it.icon;
-  function tile(it, level = it.grade || "", split=false) {
+  function tile(it, level = it.grade || "", split=false, inGrid=false) {
+    const limited=inGrid && it.limited_item===true && ["card","hero_skin","costume_wp"].includes(it.category);
     
     const rank = Number(it.rank) || 0;
     const r = it.rarity ?? rank;
     const stars = ["grey","grey","blue","brown","yellow","green","green"][r];
-    return `<span class="tile r${r} ${split?"engraved":""} ${it.category} ${it.special?"special10":""}"><img class="sprite" style="--size:${Number(it.scale)||65}%" loading="lazy" src="${esc(source(it))}" alt="">${level ? "<small>" + level + "</small>" : ""}${flags(it,split)}<i>${(`<img src="media/ui/${r>=5?"ic_rank_star_green_00":"gacha_rank_star_"+stars}.png" alt="">`).repeat(rank)}</i></span>`;
+    return `<span class="tile ${limited?"limited-item":""} r${r} ${split?"engraved":""} ${it.category} ${it.special?"special10":""}"><img class="sprite" style="--size:${Number(it.scale)||65}%" loading="lazy" src="${esc(source(it))}" alt="">${level ? "<small>" + level + "</small>" : ""}${flags(it,split)}<i>${(`<img src="media/ui/${r>=5?"ic_rank_star_green_00":"gacha_rank_star_"+stars}.png" alt="">`).repeat(rank)}</i></span>`;
   }
   function flags(it={book:true,exclusive:true},split=false) {
     const marks=[];
@@ -83,9 +84,9 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     else if(it.exclusive) marks.push(it.collab?"only_mark_collab_00":"only_mark_00");
     return '<span class="flags">'+marks.map(m=>`<img src="media/ui/ic_slot_${m}.png" alt="">`).join("")+'</span>';
   }
-  function card(it, level) {
+  function card(it, level, inGrid=false) {
     return button(
-      tile(it, level),
+      tile(it, level, false, inGrid),
       "inspect:" + it.id,
       "item-btn",
       `title="${esc(it.name)}" aria-label="${esc(it.name)}"`,
@@ -134,7 +135,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       ${[1,2,3,4,5,6].map(n=>`<div>${"☆".repeat(n)}　Оценка　<b>💎 ${n*10}</b></div>`).join("")}
       <h3>Список Коллекции</h3>Можно заработать бонусы коллекций, если собрать все предметы из коллекции.<br>Полученные бонусы накапливаются и применяются ко всем героям.<br>Уровни предметов, которые не достигли необходимого уровня, будут отмечены красным.<br>Вы можете проверить свой прогресс, нажав кнопку «Получить».`;
     else {
-      const entries=items.filter(it=>it.category===c.id);
+      const entries=items.filter(it=>(it.listCategory??it.category)===c.id);
       const owned=entries.filter(it=>it.owned!==false).length;
       title="Уровень Знаний "+c.name;
       body=`<h3>Повысить рейтинг знаний.</h3>Когда вы получаете или повышаете уровень предмета, вы можете зарабатывать Очки Знаний.<br>По мере увеличения уровня знаний бонус стата улучшается.
@@ -187,6 +188,20 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     [2, "Редкий Товар"],
     [3, "Уникальный Товар"]
   ]);
+  const relicLabels=["","Нормальный","Редкий","Уникальный","Легендарный","Эпичный"];
+  function relicSection(section){
+    const [title,legacyHint]=(section.title||"").split(/\s*　\s*|\s+(?=Улучшить способности)/);
+    const hint=section.hint||legacyHint;
+    const sub=title==="Подопция";
+    const lines=section.lines.map(raw=>{
+      const text=esc(raw);
+      if(title==="Базовая опция" || (sub && /^Множитель критич/.test(text)))
+        return text.replace(/[+−-]?\d+(?:[.,]\d+)?%/g,"<em>$&</em>");
+      if(!sub)return text;
+      return text.replace(/[+−-]?\d+(?:[.,]\d+)?%|\d+$/g,'<span class="relic-number">$&</span>');
+    });
+    return `<section class="relic-options">${title?`<h4><span>${esc(title)}</span>${hint?`<span>${esc(hint)}</span>`:""}</h4>`:""}<div class="${sub?"relic-sub":""}">${lines.join("<br>")}</div></section>`;
+  }
   function special10(it,idx=0){
     const c=it.category,name=esc(it.name);
     const category=id=>esc(categories.find(x=>x.id===id)?.name||"");
@@ -248,7 +263,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
           stage.prepend(gallery);
           await GTStage.mount(dialog,{chibi:{}},{
             src:it.art,loop:it.artLoop||"idle",
-            galleryCamera:it.galleryCamera||{height:2310,x:.5,y:.18}
+            galleryCamera:it.galleryCamera
           },loadHero);
           if(!dialog.open||!gallery.isConnected)return;
           if(!gallery.querySelector("canvas")){
@@ -269,7 +284,8 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     const gem=c==="jewel",merch=c==="merch",acc=c==="acc";
     const title=gem?"Информация о драгоценности":merch?"Информация о товаре":"Инфо о экипировке";
     const subtitle=gem?"Класс "+it.grade:
-      merch?(merchLabels.get(Number(it.rarity))??"Товар"):category(c);
+      merch?(merchLabels.get(Number(it.rarity))??"Товар"):
+      c==="relic"?((relicLabels[it.rarity??it.rank]||"")+" Реликвия").trim():category(c);
     const tabs=(it.levels||[]).map(l=>l.level);
     const currentLevel=it.levels?.[idx];
     const defense=currentLevel?.defense;
@@ -279,6 +295,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       : /\+\d+(?:,\d+)?%/g;
     const line=t=>esc(t).replace(values,"<em>$&</em>");
     const body=gem&&it.resistance!=null?"Мистическое сопротивление "+esc(String(it.resistance)):
+      c==="relic"&&sections.length?sections.map(relicSection).join(""):
       sections.length?sections.map(s=>(s.title?`<h4>${merch?line(s.title):esc(s.title)}</h4>`:"")+s.lines.map(line).join("<br>")).join(""):
       line(it.options||it.description||"").replaceAll("\n","<br>");
     show10(`${gem?"":`<article><header>Пред. просмотр</header><div class="display10">${pic(it.icon)}<img src="media/ui/base.webp" alt="">${ornament}</div></article>`}
@@ -308,17 +325,81 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
         )}</div><p>Бонус коллекции применен ко всем Героям.</p></aside>`,
     ];
   }
+  const cardTypes = new Map([
+    ["atk","АТК"],["crit","Крит. удар"],["def","ЗАЩ"],["hp","HP"],["heal","Лечение"],
+    ["kill_a_atk","АТК увеличивается при убийстве (A)"],
+    ["kill_b_weapon_regen","Время регенерации навыков оружия уменьшается при убийстве (B)"],
+    ["kill_c_hp","HP лечит при убийстве (C)"],["kill_d_shield","Щит увеличивает при убийстве (D)"],
+    ["battle_start","На начале Битвы"],["negation","Отрицание"],
+    ["skill_damage","Урон навыка"],["element_atk","АТК элемента"]
+  ]);
+  const chosen={card:"",hero_skin:"",costume_wp:""};
+  function weaponKind(it){
+    const parts=it.path.split("/");
+    return parts.length===5 && parts[1]==="costume_wp"?parts[2]:String(it.kind||"").trim().toLowerCase();
+  }
+  function effect(it){
+    const folder=it.path.split("/");
+    const key=it.card_filter || (folder.length===5 && folder[2]);
+    if(cardTypes.has(key))return key;
+    // Карты вне групп можно также распознать по тексту эффекта.
+    const text=[it.options,it.description,...(it.sections||[]).flatMap(s=>s.lines||[])].filter(Boolean).join(" ").toLowerCase();
+    if(/убийств|уничтожени/.test(text)){
+      if(/регенерац|перезаряд/.test(text))return "kill_b_weapon_regen";
+      if(/щит/.test(text))return "kill_d_shield";
+      if(/hp|леч|здоров/.test(text))return "kill_c_hp";
+      if(/атк|atk|атак/.test(text))return "kill_a_atk";
+    }
+    if(/начал[еа] (битвы|боя)|старт[ае] боя/.test(text))return "battle_start";
+    if(/отрицани|невосприим|иммунитет/.test(text))return "negation";
+    if(/урон навыка/.test(text))return "skill_damage";
+    if(/элемент|стихи|огня|воды|земли|света|тьмы|базов/.test(text))return "element_atk";
+    if(/крит/.test(text))return "crit";
+    if(/лечени|исцел/.test(text))return "heal";
+    if(/защ/.test(text))return "def";
+    if(/hp|здоров/.test(text))return "hp";
+    if(/атк|atk|атак/.test(text))return "atk";
+    return "";
+  }
+  const owners=it=>(it.wearers||[]).map(id=>content.skinOwners.get(id)?.key||id);
+  function itemFilter(category,list){
+    if(!Object.hasOwn(chosen,category))return "";
+    const options=category==="card"?cardTypes:
+      category==="costume_wp"?new Map(categories.filter(c=>c.view==="weapon").map(c=>[c.id,c.name])):new Map(
+      [...new Set(list.flatMap(owners))].map(id=>[id,content.skinOwners.get(id)?.name||id])
+        .sort((a,b)=>a[1].localeCompare(b[1],"ru")));
+    if(!options.has(chosen[category]))chosen[category]="";
+    const selected=chosen[category];
+    return `<footer class="item-filters"><details class="filter-wrap">
+      <summary class="filter"><span>☰</span><span>${esc(options.get(selected)||"Все")}</span><img src="assets/ui/ic_filter_00.png" alt="Фильтр"></summary>
+      <div class="filter-menu libscroll">${[["","Все"],...options].map(([key,label])=>
+        button((category==="costume_wp"&&key?`<img class="kind-icon" src="${esc(categories.find(c=>c.id===key).icon)}" alt="">`:"")+esc(label),"item-filter:"+key,key===selected?"selected":"",`aria-pressed="${key===selected}"`)).join("")}</div>
+    </details></footer>`;
+  }
+  document.addEventListener("click",event=>{
+    const menu=app.querySelector(".item-filters details[open]");
+    if(menu&&!menu.contains(event.target))menu.open=false;
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key!=="Escape")return;
+    const menu=app.querySelector(".item-filters details[open]");
+    if(menu){menu.open=false;menu.querySelector("summary").focus()}
+  });
   function grid() {
+    const key=chosen[state.category];
     return (
       items
-        .filter(i => i.category === state.category)
+        .filter(i => (i.listCategory??i.category) === state.category)
+        .filter(i=>!key || (state.category==="card"?effect(i)===key:state.category==="costume_wp"?weaponKind(i)===key:owners(i).includes(key)))
         .sort(
-          (a, b) =>
-            Math.min(5,b.baseRarity??b.rarity??0)-Math.min(5,a.baseRarity??a.rarity??0) ||
+          (a, b) => state.category==="relic"
+            ? (a.groupPriority??a.priority??10)-(b.groupPriority??b.priority??10) ||
+              a.path.localeCompare(b.path) || (b.rank??b.rarity)-(a.rank??a.rarity)
+            : Math.min(5,b.baseRarity??b.rarity??0)-Math.min(5,a.baseRarity??a.rarity??0) ||
             (a.priority ?? 10) - (b.priority ?? 10) ||
             (b.rank || 0) - (a.rank || 0),
         )
-        .map((i) => card(i))
+        .map((i) => card(i,undefined,true))
         .join("") || "<p>Нет предметов</p>"
     );
   }
@@ -345,12 +426,13 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   function library() {
     state.category ??= categories[0].id;
     const cat = categories.find((c) => c.id === state.category),
-      list = items.filter((i) => i.category === cat.id),
+      list = items.filter((i) => (i.listCategory??i.category) === cat.id),
+      filterBar = itemFilter(cat.id,list),
       n = list.filter((i) => i.owned !== false).length;
     const [body, side] = state.collection
       ? collection()
       : [
-          `<div class="summary8">${button("?","rank-help","help rank10")}${badge37(cat)}<div><h2>${esc(cat.name)} <small>${n}/${list.length}</small></h2><span>${esc(cat.bonus || "")}</span><div class="progress9">Ур. ${cat.level ?? 100}　${cat.grade || "Космос"}<b>${cat.percent ?? 100}%</b><progress value="${cat.percent ?? 100}" max="100"></progress></div></div></div><div class="libscroll item-grid">${grid()}</div>`,
+          `<div class="summary8">${cat.id==="unlisted"?"":button("?","rank-help","help rank10")}${badge37(cat)}<div><h2>${esc(cat.name)} <small>${n}/${list.length}</small></h2><span>${esc(cat.bonus || "")}</span>${cat.id==="unlisted"?"":`<div class="progress9">Ур. ${cat.level ?? 100}　${cat.grade || "Космос"}<b>${cat.percent ?? 100}%</b><progress value="${cat.percent ?? 100}" max="100"></progress></div>`}</div></div><div class="libscroll item-grid">${grid()}</div>${filterBar}`,
           `<aside class="libscroll category8 category-list37">${categories.map((c) => button(`<img src="${esc(categoryIcon(c))}" alt=""><span>${esc(c.name)}</span>`, "category:" + c.id, cat === c ? "on" : "")).join("")}</aside>`,
         ];
     return (
@@ -389,13 +471,32 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     out.push(esc(input.slice(cursor)));
     return out.join("");
   }
+  function comicPin(){
+    queueMicrotask(async()=>{
+      const pin=app.querySelector(".comic-pin");
+      if(!pin)return;
+      try{
+        const comics=await import("./comics.js?v=51");
+        if(pin.isConnected)comics.mount(pin,light);
+      }catch(error){
+        console.warn(error);
+        pin.querySelector("small").textContent="Не удалось загрузить список";
+      }
+    });
+    return `<section class="comic-pin"><button type="button" class="post8 comic-head" disabled aria-expanded="false" aria-controls="comic-list">
+      <span class="comic-icon" aria-hidden="true"></span>
+      <span><b>Кантерберийские Хроники</b><small>Загрузка списка…</small></span>
+      <span class="comic-fixed"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M14 2l8 8-2 2-1-1-5 5v3l-5-4-7 7 6-8-4-4h4l5-5-1-1Z"/></svg>Закреплено</span>
+      <em aria-hidden="true">›</em></button>
+      <div id="comic-list" class="libscroll" hidden></div></section>`;
+  }
   function feed() {
     const n = news.find((n) => n.id === state.post);
     const start = header("Новости Loli Group");
     if (!n)
       return (
         start +
-        `<section class="feed8 libscroll">${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img loading="lazy" decoding="async" style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${newsText(p.title)}</b><small>${newsText(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
+        `<section class="feed8 libscroll">${comicPin()}${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img loading="lazy" decoding="async" style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${newsText(p.title)}</b><small>${newsText(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
       );
     return (
       start +
@@ -412,7 +513,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     const lines=text.split("\n");
     return lines.map(line=>{
       if(line.startsWith("["))return '<span style="color:#bec4d4">'+esc(line)+'</span>';
-      return esc(line).replace(/^(HP|Скорость восстановления навыка|Урон навыка) /,'<span style="color:#9fdfff">$1</span> ');
+      return esc(line).replace(/^(HP|ЗАЩ(?= +\+)|Скорость восстановления навыка|Урон навыка) /,'<span style="color:#9fdfff">$1</span> ');
     }).join("\n");
   }
   function weaponFooter(it){
@@ -427,7 +528,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     dialog.querySelector(".item-data").innerHTML =
       `<div class="item-head">${tile(it, level?.level,!!level?.split)}<div><h2>${esc(it.name)}</h2><span>${esc(it.type || cat.name)}</span><h2>${level?.dps ? esc(level.dps) + " <small>"+(it.category==="shield"?"ЗАЩ":"DPS")+"</small>" : ""}</h2></div>${variants.length > 1 ? `<button id="evolve8" class="${myth ? "on" : ""}" aria-pressed="${myth}">Эволюция 6 ранга</button>` : ""}</div>
     ${level ? `<nav>${it.levels.map((l, i) => `<button data-pos="${i}" class="${position === i ? "on" : ""}">${l.split ? "Разделение" : "Ур. " + l.level}</button>`).join("")}</nav>` : ""}
-    <div class="options8 libscroll">${level||it.options||it.description?"<h4>Опции</h4>":""}<p>${it.signature&&level?.attack?.startsWith("Тьма ATK")?'<span style="color:#cc9fea">Тьма ATK</span>'+esc(level.attack.slice(8)):"<b>"+esc(level?.attack || "")+"</b>"}\n${weaponLines(it,level)}${level?.split ? "\n" + esc(it.extra || "") : ""}</p>${(level?.sub||it.sub) ? `<h4>Подопции <small>${esc(it.subRange||"")}</small></h4><p>${it.signature?esc(level?.sub||it.sub).replace(/^ЗАЩ /,'<span style="color:#9fdfff">ЗАЩ</span> '):esc(level?.sub||it.sub)}</p>` : it.noSub?"<h4>Подопции</h4><p>Нет подопций</p>":""}</div><footer>${level ? "Опции показаны как их достижимое макс. значение." : ""} ${weaponFooter(it)}</footer>`;
+    <div class="options8 libscroll">${level||it.options||it.description?"<h4>Опции</h4>":""}<p>${it.signature&&level?.attack?.startsWith("Тьма ATK")?'<span style="color:#cc9fea">Тьма ATK</span>'+esc(level.attack.slice(8)):"<b>"+esc(level?.attack || "")+"</b>"}\n${weaponLines(it,level)}${level?.split ? "\n" + esc(it.extra || "") : ""}</p>${(level?.sub||it.sub) ? `<h4>Подопции <small>${esc(it.subRange||"")}</small></h4><p>${it.signature?esc(level?.sub||it.sub).replace(/^(ЗАЩ|Скорость восстановления навыка) /,'<span style="color:#9fdfff">$1</span> '):esc(level?.sub||it.sub)}</p>` : it.noSub?"<h4>Подопции</h4><p>Нет подопций</p>":""}</div><footer>${level ? "Опции показаны как их достижимое макс. значение." : ""} ${weaponFooter(it)}</footer>`;
     dialog.querySelector(".held").src = source(it);
     const holder=dialog.querySelector(".model8");
     holder.classList.toggle("framed",!!it.preframed);
@@ -438,11 +539,11 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     desc.hidden = !it.skill || !effect;
     desc.innerHTML =
       it.skill && effect
-        ? `${it.status==="down"?'<span class="air8" role="img" aria-label="Сбит" style="background:url(media/ui/combo_ic_down_00.png) center/55% auto no-repeat,url(media/ui/frame_hexa_skill_combo_down_00.png) center/100% 100% no-repeat"></span>':'<span class="air8"></span>'}<b>${esc(it.skill)} Ур.${effect.level}</b><p>ATK: DPS <strong>${effect.power}%</strong><br>Время восстановления: ${esc(effect.cooldown)} сек</p><p>${it.status==="down"?esc(it.effect).replace(/сбит$/,'<span style="color:#ffda6b">сбит</span>'):esc(it.effect)}</p>`
+        ? `${it.status==="down"?'<span class="air8" role="img" aria-label="Сбит" style="background:url(media/ui/combo_ic_down_00.png) center/55% auto no-repeat,url(media/ui/frame_hexa_skill_combo_down_00.png) center/100% 100% no-repeat"></span>':'<span class="air8"></span>'}<b>${esc(it.skill)} Ур.${effect.level}</b><p>ATK: DPS <strong>${effect.power}%</strong><br>Время восстановления: ${esc(effect.cooldown)} сек</p><p>${it.status==="down"?esc(it.effect).replace(/сбит(?=\.?$)/,'<span style="color:#ffda6b">сбит</span>'):esc(it.effect)}</p>`
         : "";
   }
   let activeProfile,activeSkin,activeHero;
-  async function inspect(id, profile = null, skin = null, heroId = null) {
+  async function inspect(id, profile = null, skin = null, heroId = null, tab = null) {
     const token = ++revision;
     let it=byId.get(id);
     if(!it)return;
@@ -460,7 +561,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     current = it;
     dialog.dataset.file=it.path+"item.json";
     fromHero = !!profile;
-    position = fromHero && it.id==="cwp_claude" ? Math.max(0,it.levels?.findIndex(l=>l.level===115)??0) : 0;
+    position = tab ?? (fromHero && it.id==="cwp_claude" ? Math.max(0,it.levels?.findIndex(l=>l.level===115)??0) : 0);
     if(categories.find(x=>x.id===it.category)?.view!=="weapon")return special10(it);
     dialog.className="large8";
     dialog.setAttribute("aria-label",it.name);
@@ -502,7 +603,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
         position,
         Math.max(0, (current.levels?.length || 1) - 1),
       );
-      inspect(current.id, activeProfile, activeSkin, activeHero);
+      inspect(current.id, activeProfile, activeSkin, activeHero, position);
     }
     if (b.dataset.pos !== undefined) {
       position = Number(b.dataset.pos);
@@ -546,6 +647,9 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
         return "items";
       case "hide-sets":
         state.hide = el.checked;
+        return "items";
+      case "item-filter":
+        if(Object.hasOwn(chosen,state.category))chosen[state.category]=value;
         return "items";
       case "category":
         state.category = value;

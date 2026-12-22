@@ -185,5 +185,12 @@
     "bonus": "АТК +2,0%",
     "view": "detail",
     "emblem": 2
+  },
+  {
+    "id": "unlisted",
+    "name": "Не вошедшие",
+    "icon": "media/ui/unlisted.svg",
+    "view": "detail",
+    "emblem": 0
   }
 ]

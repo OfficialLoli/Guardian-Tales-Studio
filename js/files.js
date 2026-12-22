@@ -60,7 +60,7 @@ window.projectFiles = (() => {
       function add(path){
         if(!/^[a-zA-Z0-9-][a-zA-Z0-9_.-]*(?:\/[a-zA-Z0-9-][a-zA-Z0-9_.-]*){0,2}$/.test(path))return;
         const parts=path.split("/");
-        if(parts.length===3 && !["hero_skin","costume_wp"].includes(parts[0]))return;
+        if(parts.length===3 && !["hero_skin","costume_wp","card","unlisted"].includes(parts[0]))return;
         const id=parts.pop();
         const old=found.get(id);
         if(old&&old!==path)throw Error("Повтор ID: items/"+old+" и items/"+path);
@@ -80,16 +80,16 @@ window.projectFiles = (() => {
           return;
         }
         if(dir.own)add(name);
-        if(!["hero_skin","costume_wp"].includes(name)){
+        if(!["hero_skin","costume_wp","card","unlisted"].includes(name)){
           for(const child of dir.children)add(name+"/"+child);
           return;
         }
-        // Старые костюмы содержат item.json прямо здесь. В папке героя или типа оружия лежат папки костюмов.
+        // Здесь возможна как папка предмета, так и группа папок.
         await Promise.all(dir.children.map(async child=>{
           const base=name+"/"+child;
           const sub=await folders("items/"+base,true);
           if(!sub || sub.own){add(base);return}
-          for(const skin of sub.children)add(base+"/"+skin);
+          for(const childId of sub.children)add(base+"/"+childId);
         }));
       }));
       for(const [id,path] of found)paths.set(id,"items/"+path+"/");
@@ -117,7 +117,7 @@ window.projectFiles = (() => {
       const id=variant.id===undefined?folder+"_"+rank:variant.id;
       if(typeof id!=="string"||!/^[a-zA-Z0-9-][a-zA-Z0-9_.-]*$/.test(id))fail("некорректный ID "+id);
       const priority=variant.priority??((common.priority??10)+index);
-      return resolveAssets(structuredClone({...common,...variant,category:item.category,rank,id,path,priority}),path);
+      return resolveAssets(structuredClone({...common,...variant,category:item.category,rank,id,path,priority,groupPriority:common.priority??10,listCategory:item.listCategory}),path);
     });
   }
   function expandCatalog(rows){
@@ -149,6 +149,13 @@ window.projectFiles = (() => {
     const path=root==="items"?paths.get(id):root+"/"+id+"/";
     if(!path)throw Error("Предмет не найден: "+id);
     const data=await json(path+file);
+    if(root==="items" && path.startsWith("items/card/"))data.category??="card";
+    if(root==="items" && path.startsWith("items/unlisted/")){
+      data.listCategory="unlisted";
+      if(path.split("/").length===5)data.category??=path.split("/")[2];
+      if(!store.categories.some(c=>c.id===data.category && c.id!=="unlisted"))
+        throw Error("Укажите исходную category в "+path+file);
+    }
     if(root==="items" && path.startsWith("items/costume_wp/")){
       data.category ??= "costume_wp";
       const parts=path.split("/");
@@ -185,7 +192,7 @@ window.projectFiles = (() => {
   const loaded=new Map(), names=new Map(), cards=new Map(), byId=new Map();
   const heroes=window.GTKnowledge=[];
   window.GTCharacters={};
-  const store=window.content={categories:[],news:[],sets:[],items:[],wearers:Object.create(null)};
+  const store=window.content={skinOwners:new Map(),categories:[],news:[],sets:[],items:[],wearers:Object.create(null)};
   function once(cache,key,job){
     if(!cache.has(key))cache.set(key,Promise.resolve().then(job).catch(err=>{cache.delete(key);throw err}));
     return cache.get(key);
@@ -200,7 +207,7 @@ window.projectFiles = (() => {
   function spine(){
     return once(loaded,"runtime",async()=>{
       if(!window.GTSpine)await script("vendor/runtime.js");
-      if(!window.GTStage)await script("js/spine.js?v=44");
+      if(!window.GTStage)await script("js/spine.js?v=53");
     });
   }
   function categories(){
@@ -209,13 +216,18 @@ window.projectFiles = (() => {
   function card(id){
     return once(cards,id,async()=>{
       const record=await row("character",id,"card.json");
-      const path=record.path,dataFile=path+"hero.json",data=await json(dataFile);
-      record._rankProfile=data.profile;
-      record._stages=data.ability?.stages;
-      profiles.set(id,{path,data});
-      Object.assign(record,{dataFile,"character-icon":path+"icon.png",entries:data.progress?.entries||[]});
+      const path=record.path;
+      Object.assign(record,{dataFile:path+"hero.json","character-icon":path+"icon.png"});
       heroes.push(record);
       return record;
+    });
+  }
+  function heroData(id){
+    return once(loaded,"hero/"+id,async()=>{
+      const {path,dataFile}=await card(id);
+      const data=await json(dataFile);
+      profiles.set(id,{path,data});
+      return data;
     });
   }
   function saveItem(it){
@@ -242,16 +254,14 @@ window.projectFiles = (() => {
       const available=await ids("character");
       for(const ref of it.wearers){
         const key=available.includes(ref)?ref:ref.replace(/_[1-6]$/,"");
-        deps.push(available.includes(key)?card(key):wearer(ref));
+        deps.push(available.includes(key)?(it.category==="portrait_skin"?heroData(key):card(key)):wearer(ref));
       }
     }
     await Promise.all(deps);
     return saveItem(await pose(it));
   }
   async function profile(id){
-    await card(id);
-    const h=profiles.get(id);
-    const data=structuredClone(h.data);
+    const data=structuredClone(await heroData(id));
     const refs=data.ability?.itemIds||[];
     const available=await Promise.all(refs.map(async key=>{
       try{await weapon(key);return true}
@@ -266,6 +276,29 @@ window.projectFiles = (() => {
     return data;
   }
   const groups={news:["news","post.json"],items:["items","item.json"],sets:["collections","set.json"],list:["character","card.json"]};
+  async function skinNames(catalog){
+    const refs=[...new Set(catalog.filter(it=>it.category==="hero_skin"&&!it.listCategory)
+      .flatMap(it=>it.wearers||[]))];
+    if(!refs.length)return;
+    const available=new Set(await ids("character").catch(()=>[]));
+    const seen=new Map();
+    async function worker(){
+      while(refs.length){
+        const id=refs.pop(), base=id.replace(/_[1-6]$/,"");
+        const key=available.has(id)?id:available.has(base)?base:id;
+        const entry=await once(seen,key,async()=>{
+          try{
+            if(available.has(key))return {key,name:(await card(key)).name};
+            await wearer(key);
+            return {key,name:store.wearers[key].name};
+          }catch{return {key,name:key}}
+        });
+        store.skinOwners.set(id,entry);
+        store.skinOwners.set(key,entry);
+      }
+    }
+    await Promise.all(Array.from({length:5},worker));
+  }
   async function load(group){
     const [root,file]=groups[group];
     const list=await ids(root);
@@ -275,7 +308,11 @@ window.projectFiles = (() => {
     async function worker(){
       while(n<list.length){
         const id=list[n++];
-        try{rows.push(group==="list"?await card(id):await row(root,id,file))}
+        try{
+          // Знания и доступные ранги читаем из самого героя при входе в раздел.
+          if(group==="list")rows.push(await heroData(id));
+          else rows.push(await row(root,id,file));
+        }
         catch(err){errors.push(err.message)}
         update(++done,list.length,root);
       }
@@ -293,6 +330,7 @@ window.projectFiles = (() => {
     if(group==="news")rows.sort((a,b)=>String(b.order??b.id).localeCompare(String(a.order??a.id)));
     if(group==="items"){
       const catalog=expandCatalog(rows);
+      await skinNames(catalog);
       store.items.length=0;byId.clear();
       for(const it of catalog)saveItem(it);
     }else if(group==="list")heroes.sort(order);
@@ -315,5 +353,5 @@ window.projectFiles = (() => {
       status.classList.add("complete");timer=setTimeout(()=>status.hidden=true,460);
     }
   }
-  return {enter,profile,item,byId,ready:Promise.resolve(),get busy(){return busy}};
+  return {enter,profile,item,byId,loadedHero:id=>profiles.get(id)?.data,ready:Promise.resolve(),get busy(){return busy}};
 })();

@@ -1120,3 +1120,85 @@ select {
   background:url(../assets/ui/herostar_gold_on.png) center/100% 100% no-repeat;
   image-rendering:auto;
 }
+
+/* Реликвии */
+#equipment.panel10 .libscroll:has(.relic-options){padding:.32em}
+.relic-options{background:#292b3d;border-radius:.2em;overflow:hidden;color:#f4f5ff}
+.relic-options+.relic-options{margin-top:.36em}
+#equipment.panel10 .relic-options h4{display:flex;align-items:center;justify-content:space-between;gap:.9em;line-height:1.04;min-height:2.32em;background:#243256;color:#a5bbdf;margin:0;padding:.16em .82em}
+.relic-options h4 span:first-child{flex:none}
+.relic-options h4 span+span{text-align:right;overflow-wrap:anywhere}
+.relic-options>div{padding:.2em .82em .62em}
+.relic-sub{color:#8fdcf5}
+.relic-number{color:#f4f5ff}
+#equipment.panel10 .relic-options em{color:#39ed3e}
+
+/* Особая тема действует только в сетке. */
+/* Слои MainUiS3 из Item Box 90px. Окраска задаётся отдельно. */
+.item-grid .tile.limited-item{background:#3b3475;isolation:isolate;border:0}
+.item-grid .tile.limited-item::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:#7d3af3;
+ mask:url(../media/ui/gradation_r4_01.png) bottom/100% 74% no-repeat,
+      url(../media/ui/gradation_r4_00.png) bottom/100% 40% no-repeat
+}
+.item-grid .tile.limited-item:is(.hero_skin,.costume_wp){background:#242459}
+.item-grid .tile.limited-item:is(.hero_skin,.costume_wp)::before{
+ background:linear-gradient(#47418e,#863beb 57%,#393181);
+ mask:url(../media/ui/limited_pattern.png) center/100% 100% no-repeat;opacity:.5
+}
+.item-grid .tile.limited-item:after{content:"";position:absolute;inset:auto auto 0 0;width:20%;height:20%;background:#a064f7 url(../media/ui/ic_deco_star_00.png) center/78% no-repeat;border-radius:0 20% 0 0;z-index:3}
+.item-grid .tile.costume_wp:not(.limited-item):not(.special10):after{background-color:#283461;background-image:url(../media/ui/ic_wp_costume_00.png)}
+.library8>section:has(.item-filters){container-type:size}
+.library8 footer.item-filters{flex:none;justify-content:flex-end;height:45px;padding:4px 3px;background:#465a83a0;font-size:14px;color:#b5c5e0}
+.item-filters summary{cursor:pointer;list-style:none;padding-left:7px}
+.item-filters summary::-webkit-details-marker{display:none}
+.item-filters summary span+span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.item-filters .filter-menu{max-height:min(350px,100cqh - 48px);max-width:calc(100cqw - 6px);overscroll-behavior:contain}
+.item-filters .filter-menu button{white-space:normal;line-height:1.22;overflow-wrap:anywhere}
+@media(max-aspect-ratio:6/5){
+ .library8>section:has(.item-filters){height:max(360px,calc(100dvh - 155px));flex:none}
+}
+
+/* Переводы в ленте новостей */
+.comic-pin{position:sticky;top:0;z-index:2;flex:none;border-radius:6px;overflow:hidden;background:#223256;box-shadow:0 3px 6px #101e3c66}
+.comic-head.post8{width:100%;gap:14px;border:1px solid #e8c86d;border-left:5px solid #ffda69;background:linear-gradient(112deg,#416491,#2d426a 64%,#26395e);color:#eaf3ff}
+.comic-head.post8:disabled{opacity:1;cursor:default}
+.comic-icon{flex:none;display:grid;place-items:center;width:66px;aspect-ratio:1;border:2px solid #c3e8fa;border-radius:4px;background:linear-gradient(145deg,#409ee0,#214780)}
+.comic-head>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.comic-head .comic-fixed{margin-left:auto;display:flex;align-items:center;gap:4px;border-radius:3px;padding:5px 8px;color:#ffdc76;background:#192944a8;font-size:13px}
+.comic-head.post8 em,.comic-row em{font:normal 28px/1 Arial;color:#c1def6;margin:0 6px;transform:rotate(90deg)}
+.comic-pin [aria-expanded=true] em{transform:rotate(-90deg);color:#ffda69}
+.comic-head:disabled em{visibility:hidden}
+#comic-list{position:relative;max-height:340px;overscroll-behavior:contain;padding:0 6px 6px;overflow-anchor:none}
+#comic-list h3{margin:0;padding:10px 12px;font-size:14px;color:#8fdcf5}
+.comic-row{display:flex;align-items:center;text-align:left;width:100%;gap:12px;padding:7px 14px;min-height:44px;background:#374c71;border-radius:4px;color:#f2f6ff;margin-bottom:3px;font-size:15px}
+.comic-row b{min-width:3em;text-align:center;color:#ffda69}
+.comic-row span{flex:1;overflow-wrap:anywhere}
+.comic-row:disabled{background:#293b5c;color:#94a9c8;cursor:default;filter:none}
+.comic-row:disabled b{color:inherit}
+.comic-row[aria-expanded=true]{background:#158fd6}
+.comic-page{min-height:48px;padding:8px 0 14px;text-align:center;background:#18253d}
+.comic-page button{display:block;width:min(100%,630px);margin:auto;cursor:zoom-in;padding:0}
+.comic-page button:disabled::before{content:"Загрузка…";display:block;padding:18px;color:#aac7e9}
+ .comic-page img:not([hidden]){display:block;width:100%;height:auto;max-height:265px;object-fit:contain}
+#light.comic-light{width:fit-content;max-width:96vw;max-height:96vh;max-height:96dvh;overscroll-behavior:contain}
+#light.comic-light form{left:0;width:100%;z-index:1}
+#light.comic-light .comic-toggle{display:block;padding:0;width:auto;height:auto;background:none;cursor:zoom-in;filter:none;line-height:0}
+#light.comic-light img{display:block;width:auto;height:auto;max-width:96vw;max-height:96vh;max-height:96dvh;object-fit:contain}
+#light.comic-zoomed{width:96vw}
+#light.comic-zoomed .comic-toggle{width:max(100%,min(1400px,180vw));cursor:zoom-out}
+#light.comic-zoomed img{width:100%;max-width:none;max-height:none}
+@media(max-aspect-ratio:6/5){
+ .comic-page img:not([hidden]){max-height:min(56dvh,465px)}
+ .comic-head.post8 b{font-size:clamp(13px,3.8vw,17px)}
+}
+.item-filters .kind-icon{width:23px;height:23px;object-fit:contain;vertical-align:middle;margin-right:13px}
+@media(max-aspect-ratio:6/5){
+ #comic-list{max-height:min(65dvh,540px)}
+ .comic-head.post8{gap:9px;min-height:75px}
+ .comic-head.post8 small{font-size:12px}
+ .comic-head .comic-fixed{font-size:0;gap:0;padding:5px}
+ .comic-icon{width:48px}
+ .comic-row{font-size:14px;padding:6px;gap:5px}
+}
+.comic-icon{overflow:hidden}.comic-icon>svg{display:block;width:100%;height:100%;min-width:0;min-height:0}

@@ -1,0 +1,10 @@
+{
+  "name": "Микке",
+  "element": "Базовый",
+  "role": "Воин",
+  "stars": 3,
+  "myth": true,
+  "progress": 100,
+  "ascension": false,
+  "teamBuffs": ["Урон в ближнем бою"]
+}

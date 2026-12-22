@@ -4,5 +4,7 @@
   "role": "Дальний бой",
   "stars": 3,
   "myth": false,
-  "progress": 100
+  "progress": 100,
+  "ascension": false,
+  "teamBuffs": ["Урон дальнего боя"]
 }

@@ -29,7 +29,7 @@ for group, marker in groups.items():
             continue
         depths = (1,)
         if group == "items":
-            depths = (1, 2, 3) if parts[:1] in (("hero_skin",), ("costume_wp",)) else (1, 2)
+            depths = (1, 2, 3) if parts[:1] in (("hero_skin",), ("costume_wp",), ("card",), ("unlisted",)) else (1, 2)
         if len(parts) not in depths or not all(
                 re.fullmatch(r"[a-zA-Z0-9-][a-zA-Z0-9_.-]*", p) for p in parts):
             sys.exit(f"Unsupported catalog path: {file.relative_to(out)}")
@@ -40,3 +40,29 @@ for group, marker in groups.items():
         entries.append("/".join(parts))
     print(group, len(entries))
 (out / "folders.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+
+# Local comics are direct children only. Publish the index even for an empty folder.
+comics = out / "comics"
+comics.mkdir(exist_ok=True)
+images = sorted(f.name for f in comics.iterdir()
+                if f.is_file() and f.suffix.lower() in {".png",".jpg",".jpeg",".webp",".gif",".avif"})
+(comics / "index.json").write_text(json.dumps(images, ensure_ascii=False) + "\n", encoding="utf-8")
+
+# Refresh only the published copy. An unavailable API must not break deployment.
+if json.loads((out / 'news/comics.json').read_text(encoding='utf-8-sig')).get('source') == 'github':
+    from urllib.request import urlopen
+    try:
+        url = 'https://api.github.com/repos/OfficialLoli/ComicsGT_RUS/contents/?ref=main'
+        with urlopen(url, timeout=10) as response:
+            rows = json.load(response)
+        names = [entry['name'] for entry in rows if entry['type']=='file'
+                 and entry['path']==entry['name']
+                 and Path(entry['name']).suffix.lower() in {'.png','.jpg','.jpeg','.webp','.gif','.avif'}]
+        if names:
+            backup = out / 'news/comics-github.json'
+            tmp = backup.with_suffix('.tmp')
+            tmp.write_text(json.dumps(names, ensure_ascii=False, indent=2)+'\n',encoding='utf-8')
+            tmp.replace(backup)
+            print('Comics backup:',len(names))
+    except (OSError,ValueError,TypeError,KeyError) as error:
+        print('Keeping previous comics backup:',error)

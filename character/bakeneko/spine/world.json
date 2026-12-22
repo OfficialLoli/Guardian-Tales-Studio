@@ -1,0 +1,5 @@
+{
+  "skeleton": "illust_bakeneko.skel.bytes",
+  "texture": "illust_bakeneko.rgba4444.png",
+  "atlas": "illust_bakeneko.atlas.txt"
+}
