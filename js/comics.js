@@ -135,22 +135,18 @@ function decorate(pin){
   const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
   midnight=setTimeout(()=>decorate(pin),next-now+150);
 }
-let githubCache;
+import {githubList} from "./github-list.js";
 export async function collect(){
   const cfg=JSON.parse(await request("news/comics.json"));
   if(cfg.source==="local")return {groups:catalogue(await localNames(cfg),"comics/")};
   if(cfg.source!=="github")throw Error("Неизвестный источник комиксов");
-  if(githubCache && Date.now()-githubCache.time<300000)return githubCache;
-  try{
-    const files=JSON.parse(await request("https://api.github.com/repos/"+repo+"/contents/?ref=main"));
+  const result=await githubList("https://api.github.com/repos/"+repo+"/contents/?ref=main",files=>{
     const names=files.filter(f=>f.type==="file" && f.path===f.name && valid(f.name)).map(f=>f.name);
     if(!names.length)throw Error("Пустой ответ GitHub");
-    try{localStorage.setItem(backupKey,JSON.stringify(names))}catch{/* Доступен резерв сборки. */}
-    githubCache={groups:catalogue(names,raw),time:Date.now()};
-    return githubCache;
-  }catch{
-    return {groups:catalogue(savedNames()??JSON.parse(await request("news/comics-github.json")),raw),saved:true};
-  }
+    return names;
+  });
+  const names=result.items ?? savedNames() ?? JSON.parse(await request("news/comics-github.json"));
+  return {groups:catalogue(names,raw),saved:result.saved};
 }
 function enlarge(light,src){
   const picture=light.querySelector("img"), old=picture.alt;

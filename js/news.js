@@ -22,13 +22,13 @@ window.GTNews = (() => {
     }finally{clearTimeout(timer)}
   }
   async function remote(config){
-    let folders=config.fallbackFolders||[];
-    try {
-      const data=await get("https://api.github.com/repos/"+repo+"/git/trees/main?recursive=1");
+    const {githubList}=await import("./github-list.js");
+    const result=await githubList("https://api.github.com/repos/"+repo+"/git/trees/main?recursive=1",data=>{
       if(data.truncated)throw Error("Неполный список новостей");
-      folders=data.tree.filter(x=>x.type==="blob"&&/^(?:[0-9]{4}\/)?[^_./][^/]*\/post\.json$/.test(x.path))
+      return data.tree.filter(x=>x.type==="blob"&&/^(?:[0-9]{4}\/)?[^_./][^/]*\/post\.json$/.test(x.path))
         .map(x=>x.path.slice(0,-"/post.json".length));
-    }catch(error){console.warn("Используем резервный список новостей",error)}
+    });
+    const folders=result.items ?? config.fallbackFolders ?? [];
     return folders.map(id=>({id,path:raw+id.split("/").map(encodeURIComponent).join("/")+"/",github:true}));
   }
   function asset(name,insideDone){
