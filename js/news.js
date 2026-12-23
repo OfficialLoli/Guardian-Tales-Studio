@@ -11,7 +11,7 @@ window.GTNews = (() => {
   function fresh(order,now=new Date()){
     // Compare calendar dates independently of daylight saving transitions.
     const delta=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-published(order);
-    return delta>=0 && delta<4*day;
+    return delta>=0 && delta<21*day;
   }
   async function get(url){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
@@ -26,10 +26,10 @@ window.GTNews = (() => {
     try {
       const data=await get("https://api.github.com/repos/"+repo+"/git/trees/main?recursive=1");
       if(data.truncated)throw Error("Неполный список новостей");
-      folders=data.tree.filter(x=>x.type==="blob"&&/^[^_./][^/]*\/post\.json$/.test(x.path))
-        .map(x=>x.path.split("/")[0]);
+      folders=data.tree.filter(x=>x.type==="blob"&&/^(?:[0-9]{4}\/)?[^_./][^/]*\/post\.json$/.test(x.path))
+        .map(x=>x.path.slice(0,-"/post.json".length));
     }catch(error){console.warn("Используем резервный список новостей",error)}
-    return folders.map(id=>({id,path:raw+encodeURIComponent(id)+"/",github:true}));
+    return folders.map(id=>({id,path:raw+id.split("/").map(encodeURIComponent).join("/")+"/",github:true}));
   }
   function asset(name,insideDone){
     const path=String(name||"").replace(/^\.\//,"");

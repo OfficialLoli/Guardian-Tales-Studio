@@ -75,8 +75,8 @@ if config.get("source") != "local":
     try:
         with urlopen("https://api.github.com/repos/OfficialLoli/NewsGT_RU/git/trees/main?recursive=1", timeout=10) as response:
             tree = json.load(response)
-        folders = [row["path"].split("/")[0] for row in tree["tree"]
-                   if row["type"] == "blob" and re.fullmatch(r"[^_./][^/]*/post\.json", row["path"])]
+        folders = [row["path"].rsplit("/", 1)[0] for row in tree["tree"]
+                   if row["type"] == "blob" and re.fullmatch(r"(?:[0-9]{4}/)?[^_./][^/]*/post\.json", row["path"])]
         if folders and not tree.get("truncated"):
             config["fallbackFolders"] = folders
             config_file.write_text(json.dumps(config, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
