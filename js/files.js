@@ -301,6 +301,13 @@ window.projectFiles = (() => {
   }
   async function load(group){
     const [root,file]=groups[group];
+    if(group==="news"){
+      const posts=await GTNews.load(()=>ids(root));
+      lastNews=posts.length?Date.now():0;
+      store.news.splice(0,store.news.length,...posts);
+      update(1,1,root);
+      return;
+    }
     const list=await ids(root);
     if(group==="items")await categories();
     const rows=[], errors=[];
@@ -327,7 +334,6 @@ window.projectFiles = (() => {
     }
     const order=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
     rows.sort(order);
-    if(group==="news")rows.sort((a,b)=>String(b.order??b.id).localeCompare(String(a.order??a.id)));
     if(group==="items"){
       const catalog=expandCatalog(rows);
       await skinNames(catalog);
@@ -336,8 +342,9 @@ window.projectFiles = (() => {
     }else if(group==="list")heroes.sort(order);
     else store[group].push(...rows);
   }
-  let busy=false, timer;
+  let busy=false, timer, lastNews=0;
   async function enter(group){
+    if(group==="news" && Date.now()-lastNews>300000)loaded.delete(group);
     if(!groups[group]||loaded.has(group))return;
     busy=true;
     clearTimeout(timer);

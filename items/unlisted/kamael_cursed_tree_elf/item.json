@@ -1,0 +1,14 @@
+{
+  "typeLabel": "",
+  "limited_item": false,
+  "name": "???",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "kamael_cursed_tree_elf",
+  "model": "./chibi/kamael_cursed_tree_elf.json",
+  "loop": "idle_side",
+
+  "needsName": true
+}

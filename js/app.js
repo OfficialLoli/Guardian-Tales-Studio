@@ -120,22 +120,27 @@ projectFiles.ready.then(() => {
     }
     return result.map(rank=>({...rank,myth:rank.n===6}));
   }
+  // Цвет зависит от доступного улучшения, а не от выбранной ступени.
+  function mythAvailable(c){
+    return c.myth===true || ((c.collab || c.myth==null) && ranks(c)[0]?.myth);
+  }
   function upgradeBadge(c){
     if(!state.max)return "";
-    const top=ranks(c)[0];
-    if(!top?.myth&&!top?.asc)return "";
-    const [icon,label]=top.myth?["ic_myth_01","Миф"]:["ic_ascent_01","Восхождение"];
+    const myth=mythAvailable(c);
+    if(!myth&&!c.ascension)return "";
+    const [icon,label]=myth?["ic_myth_01","Миф"]:["ic_ascent_01","Восхождение"];
     return `<span class="myth-badge" role="img" aria-label="${label}" title="${label}" style="background-image:url(media/ui/${icon}.png)"></span>`;
   }
   function stars(n,c,asc=false){
-    const color=c.collab?"purple":asc||n===6&&c.ascension?"green":
-      n===6?"red":({1:"orange",2:"blue",3:"yellow"}[c.stars]||"yellow");
+    const base=Number(c.stars)||3, myth=!!mythAvailable(c)||n===6;
+    const color=c.collab?"purple":base===1?"orange":
+      base===2?(asc||c.ascension||myth?"green":"blue"):myth?"red":"yellow";
     const sprite={orange:"bronze",blue:"silver",yellow:"gold",purple:"collab",green:"promote_silver",red:"myth_red"}[color];
     return `<span class="stars" data-color="${color}" aria-label="${n} ★">${ui("herostar_"+sprite+"_on").repeat(n)}</span>`;
   }
   function catalogStars(c){
     const top=ranks(c)[0];
-    return state.max&&top?stars(top.n,c,top.asc):stars(Number(c.stars)||3,c);
+    return stars(state.max?(mythAvailable(c)?6:top?.n||5):Number(c.stars)||3,c);
   }
   const bar = (p) =>
     `<span class="progress-bar"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
@@ -319,7 +324,7 @@ projectFiles.ready.then(() => {
       }) +
       "%";
     const found = catalog.filter(h=>matchesHero(h));
-    return `${header("Знания героев")}<section class="list-layout"><div class="list-panel"><div class="hero-grid" id="hero-grid">${found.map((h) => button(`${img(h["character-icon"], "portrait", h.name)}<div class="hero-info"><b>${esc(h.name)}</b>${catalogStars(h)}${upgradeBadge(h)}<div class="tiny-icons">${badge(h.role)}${badge(h.element)}</div>${bar(h.progress)}</div>`, `hero:${h.id}`, "hero-card", `aria-label="${esc(h.name)}"`)).join("")}</div><footer class="list-footer"><span><img class="hero-count" alt="" src="media/ui/ic_hero_cha_00.png"> ${esc(state.element)} <b>${found.length}/${catalog.length}</b></span><label>Посмотреть макс улучшения <input type="checkbox" data-action="max" ${state.max ? "checked" : ""}></label><div class="filter-wrap">${heroFilterButtons()}${state.filterOpen ? `<div class="filter-menu">${filters.map((f) => button(esc(f) + (f === state.element ? "　✓" : ""), `element:${f}`, f === state.element ? "selected" : "")).join("")}</div>` : ""}</div></footer></div><aside class="knowledge-bonus"><div class="bonus-panel"><h2>Бонус знания</h2><b>${totals.earned}/${totals.total}</b><div class="bonus-values">${[
+    return `${header("Знания героев")}<section class="list-layout"><div class="list-panel"><div class="hero-grid" id="hero-grid">${found.map((h) => button(`${img(h["character-icon"], "portrait", h.name)}<div class="hero-info"><b>${esc(h.name)}</b>${catalogStars(h)}${upgradeBadge(h)}<div class="tiny-icons">${badge(h.role)}${badge(h.element)}</div>${bar(h.progress)}</div>`, `hero:${h.id}`, "hero-card", `aria-label="${esc(h.name)}"`)).join("")}</div><footer class="list-footer"><span><img class="hero-count" alt="" src="media/ui/ic_hero_cha_00.png"> <span class="count-label">${esc(state.element)}</span> <b>${found.length}/${catalog.length}</b></span><label>Посмотреть макс улучшения <input type="checkbox" data-action="max" ${state.max ? "checked" : ""}></label><div class="filter-wrap">${heroFilterButtons()}${state.filterOpen ? `<div class="filter-menu">${filters.map((f) => button(esc(f) + (f === state.element ? "　✓" : ""), `element:${f}`, f === state.element ? "selected" : "")).join("")}</div>` : ""}</div></footer></div><aside class="knowledge-bonus"><div class="bonus-panel"><h2>Бонус знания</h2><b>${totals.earned}/${totals.total}</b><div class="bonus-values">${[
       ["Увл. ATK", gain("ATK")],
       ["Увл. ЗАЩ", gain("ЗАЩ")],
       ["Увл. HP", gain("HP")],
@@ -494,7 +499,7 @@ projectFiles.ready.then(() => {
     const [leader,description]=variants(skill)[i===0?state.leader:0]||[];
     const mode = (id, label) =>
       button(label, "mode:" + id, state.mode === id ? "selected" : "");
-    const highlight = (x) => esc(x).replace(/(\+[0-9,]+%)/g, "<em>$1</em>");
+    const highlight = (x) => esc(x).replace(/([+−-]\d+(?:[.,]\d+)?[ \u00a0\u202f]?%)/g, "<em>$1</em>");
     return `<div class="ability-content">
           <nav class="subtabs">${mode("normal", "Нормальная")}${mode("coop", "Co-op экспедиция")}</nav>
           <div class="stats"><div>${Object.entries(row.stats)

@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Член клуба Кендо Микке",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "bakeneko_kendou",
+  "model": "./chibi/bakeneko_kendou.json",
+  "loop": "idle_side",
+  "wearers": [
+    "bakeneko"
+  ],
+  "needsName": true
+}

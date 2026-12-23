@@ -1,0 +1,16 @@
+{
+  "typeLabel": "",
+  "limited_item": false,
+  "name": "Клод с цветком на голове",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "ds_vampire_lord_flower",
+  "model": "./chibi/ds_vampire_lord_flower.json",
+  "loop": "idle_side",
+  "wearers": [
+    "claude"
+  ],
+  "needsName": true
+}

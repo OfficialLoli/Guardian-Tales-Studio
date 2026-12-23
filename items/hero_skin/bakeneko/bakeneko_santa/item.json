@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Рождественский Санта Микке",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "bakeneko_santa",
+  "model": "./chibi/bakeneko_santa.json",
+  "loop": "idle_side",
+  "wearers": [
+    "bakeneko"
+  ],
+  "needsName": true
+}

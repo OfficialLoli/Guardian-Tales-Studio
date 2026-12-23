@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Наемник в сапогах Микке",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "bakeneko_boots",
+  "model": "./chibi/bakeneko_boots.json",
+  "loop": "idle_side",
+  "wearers": [
+    "bakeneko"
+  ],
+  "needsName": true
+}

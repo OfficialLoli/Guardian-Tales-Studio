@@ -276,3 +276,65 @@
     bottom:1%;
   }
 }
+
+.skill-tip p {white-space:pre-wrap;overflow-wrap:anywhere}
+.feed8 .post8.fresh-news {
+  background-image:radial-gradient(ellipse at 18% 55%, #ef525c55, #de42542b 47%, transparent 93%);
+}
+@media (max-aspect-ratio:6/5) {
+  .list-panel {height:clamp(360px,54svh,680px);flex:none;min-width:0}
+  .list-panel .hero-grid {min-height:0;flex:1 1 0}
+  .list-panel .list-footer {
+    display:grid;grid-template-columns:auto minmax(0,1fr);
+    gap:6px;flex:none;justify-items:end;
+  }
+  .list-footer>span {white-space:nowrap;justify-self:start}
+  .list-footer .filter-wrap {grid-column:1/-1;min-width:0}
+  .list-footer .count-label {display:none}
+  .list-footer label {font-size:clamp(10px,3.2vw,13px)}
+  .set-list article h4 {
+    display:grid;grid-template-columns:minmax(0,1fr) max-content;
+    align-items:center;gap:12px;line-height:1.28;overflow-wrap:anywhere;
+  }
+  .set-list article h4 b {text-align:right;float:none;white-space:nowrap}
+  #equipment.panel10:is(.pair10,.cost10) {
+    height:90dvh;width:94vw;font-size:clamp(13px,3.9vw,18px);
+    flex-direction:column;gap:6px;
+  }
+  #equipment.panel10:is(.pair10,.cost10) article {min-height:0}
+  #equipment.pair10 article:first-of-type {flex:0 0 30%}
+  #equipment.pair10 article+article {flex:1}
+  #equipment.panel10:is(.pair10,.cost10) header {padding:.6em 2.2em}
+  #equipment.pair10 .display10 {container-type:size}
+  #equipment.pair10 .display10>img:first-child {height:69cqh;width:80cqh}
+  #equipment.pair10 .display10>img+img {width:min(78cqh,42cqw);margin-top:-4cqh}
+  #equipment.pair10 .display10>.costume-pattern42 {width:min(75cqh,43cqw)}
+  #equipment.pair10 .summary10 {align-items:center;overflow-wrap:anywhere}
+  #equipment.pair10 .summary10 .tile {width:min(16vw,9dvh)}
+  #equipment.pair10 .libscroll {min-height:0;overflow-y:auto}
+  #equipment.pair10 .relic-options h4 {flex-wrap:wrap;gap:.32em;line-height:1.25;padding:.5em}
+  #equipment.pair10 .relic-options h4 span+span {margin-left:auto;overflow-wrap:normal}
+  #equipment.pair10 footer {padding:.5em}
+  #equipment.cost10 .costbody {flex-direction:column}
+  #equipment.cost10 .costbody aside {flex:1;min-height:0;width:auto;overflow-y:auto}
+  #equipment.cost10 .stage10 {flex:0 0 62%;overflow:hidden}
+  #equipment.cost10 .stage10 .costume-stage.hero-stage40 {
+    width:min(96cqw,90cqh,290px);height:min(96cqw,90cqh,290px);top:55%;
+  }
+  #equipment.cost10 .stage10:not(.art10):has(.hero-stage40)>p {
+    top:68%;max-height:31%;overflow:auto;overflow-wrap:anywhere;white-space:pre-line;
+  }
+  #equipment.cost10 .stage10.art10>p {max-height:24%;overflow:auto}
+  #equipment.cost10 .wearer12 .mini {width:min(19vw,10dvh)}
+  #equipment.cost10 .stage10 button {z-index:5}
+}
+@media(max-width:750px) {
+  .set-list article h4 {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center}
+}
+@media (max-aspect-ratio:6/5) {
+  #equipment.panel10:is(.pair10,.cost10)[open] #sound {
+    position:absolute;left:2px;top:0;bottom:auto;
+    width:2.5em;height:2.5em;font-size:inherit;padding:0;
+    background:none;box-shadow:none;
+  }
+}

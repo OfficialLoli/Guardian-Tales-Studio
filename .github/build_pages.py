@@ -66,3 +66,20 @@ if json.loads((out / 'news/comics.json').read_text(encoding='utf-8-sig')).get('s
             print('Comics backup:',len(names))
     except (OSError,ValueError,TypeError,KeyError) as error:
         print('Keeping previous comics backup:',error)
+
+# Refresh the small directory fallback only. Images and posts remain in NewsGT_RU.
+config_file = out / "news/news-config.json"
+config = json.loads(config_file.read_text(encoding="utf-8"))
+if config.get("source") != "local":
+    from urllib.request import urlopen
+    try:
+        with urlopen("https://api.github.com/repos/OfficialLoli/NewsGT_RU/git/trees/main?recursive=1", timeout=10) as response:
+            tree = json.load(response)
+        folders = [row["path"].split("/")[0] for row in tree["tree"]
+                   if row["type"] == "blob" and re.fullmatch(r"[^_./][^/]*/post\.json", row["path"])]
+        if folders and not tree.get("truncated"):
+            config["fallbackFolders"] = folders
+            config_file.write_text(json.dumps(config, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+            print("News folders:", len(folders))
+    except (OSError,ValueError,TypeError,KeyError) as error:
+        print("Keeping previous news folders:", error)

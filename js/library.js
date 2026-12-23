@@ -2,7 +2,7 @@
 if(!document.querySelector('link[data-category-badges]')){
   const sheet=document.createElement("link");
   sheet.rel="stylesheet";
-  sheet.href="css/category-badges.css?v=46";
+  sheet.href="css/category-badges.css?v=56";
   sheet.dataset.categoryBadges="";
   document.head.append(sheet);
 }
@@ -209,6 +209,8 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     const pic=f=>`<img src="${esc(it.path+f)}" alt="">`;
     if(skinType(c)){
       const wp=c==="costume_wp";
+      const label=it.typeLabel??it.type??(c==="portrait_skin"?"Специальный костюм":null);
+      const caption=label==null?category(c):esc(String(label).trim());
       const model=`<div class="doll10 costume-stage hero-stage40${wp?" gear-stage41":""}">${ornament}</div>`;
       const kindKey=wp?String(it.kind??"").trim().toLowerCase():"";
       const kind=wp?categories.find(row=>row.view==="weapon" && row.id.toLowerCase()===kindKey):null;
@@ -227,7 +229,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
           <span>${esc(u.name)}<br><small>${esc(u.role)}</small></span></button>`;
       }
       show10(`<article><header>Инфо о костюме</header><div class="costbody"><div class="stage10">${model}
-        ${it.art?'<button data-switch aria-label="Сменить вид"><img src="media/ui/ic_item_change_00.png" alt="" style="display:block;width:1em;height:1.2em;object-fit:contain;pointer-events:none"></button>':""}<p>${name}<br><small>${(it.type?esc(it.type):"")||(c==="portrait_skin"?"Специальный костюм":category(c))}</small></p></div>
+        ${it.art?'<button data-switch aria-label="Сменить вид"><img src="media/ui/ic_item_change_00.png" alt="" style="display:block;width:1em;height:1.2em;object-fit:contain;pointer-events:none"></button>':""}<p>${name}${caption?`<br><small>${caption}</small>`:""}</p></div>
         <aside class="${wp?'gear-users44':'costume-users'}"><header>${wp?"Надетая экипировка":"Используемые герои"}</header>${users.map(wearer).join("")}</aside></div></article>`,"cost10","Инфо о костюме");
       // В catalog.css сокращённое свойство font задаёт Arial для заголовка и карточек.
       for(const label of dialog.querySelectorAll(".costume-users :is(header,.wearer12,section,small)")){
@@ -496,7 +498,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     if (!n)
       return (
         start +
-        `<section class="feed8 libscroll">${comicPin()}${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img loading="lazy" decoding="async" style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${newsText(p.title)}</b><small>${newsText(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, "post8")).join("")}</section>`
+        `<section class="feed8 libscroll">${comicPin()}${news.map((p) => button(`${p.cover ? `<span class="preview8 portrait"><img loading="lazy" decoding="async" style="width:${Number(p.crop?.zoom)||100}%;left:${Number(p.crop?.left)||0}%;top:${Number(p.crop?.top)||0}%" src="${esc(p.path + p.cover)}" alt=""></span>` : ""}<span><b>${newsText(p.title)}</b><small>${newsText(p.subtitle || "")}</small></span><em>›</em>`, "post:" + p.id, GTNews.fresh(p.order)?"post8 fresh-news":"post8")).join("")}</section>`
       );
     return (
       start +
