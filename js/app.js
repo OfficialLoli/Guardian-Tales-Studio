@@ -449,8 +449,18 @@ projectFiles.ready.then(() => {
   function boundSkills(a,row){
     if(row.skills)return ["leader","normalAttack","special","chain"].map(key=>{
       const skill=row.skills[key];
-      if(key!=="chain"||!skill||skill.icon==="groggy"||state.mode==="coop"||!a.chain)return skill;
-      return {...skill,icon:a.chain.icon,status:a.chain.status};
+      if(key!=="chain"||!skill||skill.icon==="groggy"||state.mode==="coop")return skill;
+      // В записях без пробуждения часто есть только причина блокировки.
+      let source=a.chain||skill;
+      if(skill.locked && !chain(source).pair){
+        const candidates=(a.stages||[]).filter(r=>r.skills?.chain &&
+          !r.skills.chain.locked && chain(r.skills.chain).pair);
+        const sameRank=r=>r.stars===row.stars && !!r.ascended===!!row.ascended;
+        const match=candidates.find(r=>sameRank(r)&&r.level===row.level)
+          || candidates.find(sameRank) || candidates[0];
+        source=match?.skills.chain||skill;
+      }
+      return {...skill,icon:source.icon,status:source.status};
     });
     // Compatibility for profiles using the older shared arrays.
     return (a.skills||[]).map(([,name,text,min],i)=>{
@@ -468,10 +478,8 @@ projectFiles.ready.then(() => {
     return [[skill?.mode,skill?.description],...Object.entries(skill?.otherModes||{}).filter(([name])=>name!==skill.mode)];
   }
   function skillIcon(i, skill) {
-    if (i === 3 && skill.locked)
-      return skill.icon === "groggy"
-        ? '<img class="coop-locked" src="media/ui/actbtn_ic_groggy.png" alt="Требуется пробуждение">'
-        : '<span class="chain-pair"><i class="from cross">×</i><i class="to cross">×</i><img class="link" src="media/ui/ic_combo_chain_00.png" alt=""></span>';
+    if (i === 3 && skill.locked && skill.icon==="groggy")
+      return '<img class="coop-locked" src="media/ui/actbtn_ic_groggy.png" alt="Требуется пробуждение">';
     const glyph = (name, cls = "") =>
       `<img class="${cls}" src="media/ui/${name}.png" alt="">`;
     if (i === 3 && skill.icon !== "groggy"){
@@ -502,6 +510,11 @@ projectFiles.ready.then(() => {
     const [leader,description]=variants(skill)[i===0?state.leader:0]||[];
     const mode = (id, label) =>
       button(label, "mode:" + id, state.mode === id ? "selected" : "");
+    const skillAttrs=(entry,index)=>{
+      const label=esc(entry.name||entry.lockReason||"");
+      const dim=index===3 && entry.locked && entry.icon!=="groggy";
+      return `aria-label="${label}" title="${label}"${dim?' style="opacity:.55"':""}`;
+    };
     const highlight = (x) => esc(x).replace(/([+−-]\d+(?:[.,]\d+)?[ \u00a0\u202f]?%)/g, "<em>$1</em>");
     return `<div class="ability-content">
           <nav class="subtabs">${mode("normal", "Нормальная")}${mode("coop", "Co-op экспедиция")}</nav>
@@ -512,7 +525,7 @@ projectFiles.ready.then(() => {
             )
             .join("")}</div>
           <div class="bonuses">${row.bonuses.map((x) => `<p>${highlight(x)}</p>`).join("")}</div></div></div>
-          <div class="skill-row">${skills.map((entry,index)=>entry&&entry.visible!==false?button(skillIcon(index,entry),"skill:"+index,"hex"+(entry.locked&&index!==3?" unavailable":"")+(index===3?(entry.icon==="groggy"?" groggy":" paired"):"")+(i===index?" selected":""),`aria-label="${esc(entry.name)}" title="${esc(entry.name)}"`):"").join("")}
+          <div class="skill-row">${skills.map((entry,index)=>entry&&entry.visible!==false?button(skillIcon(index,entry),"skill:"+index,"hex"+(entry.locked&&index!==3?" unavailable":"")+(index===3?(entry.icon==="groggy"?" groggy":" paired"):"")+(i===index?" selected":""),skillAttrs(entry,index)):"").join("")}
           <p>Совместимое снаряжение: ${esc(a.snapshot.equipment)}</p>
           ${skill ? `<article class="skill-tip"><small>${esc(a.skillTypes?.[i])}</small><h3>${locked ? "???" : esc(skill.name)}${button("×", "skill:" + state.skill, "", 'aria-label="Закрыть"')}</h3><p class="${locked ? "blocked" : ""}">${esc(locked?(skill.lockReason||"Навык недоступен"):description||"")}</p>${i===3&&!locked&&chain(skill).text?`<div class="statuses">${esc(chain(skill).text)}</div>`:""}${i===0&&leader&&!locked&&variants(skill).length>1 ? button(esc(leader) + ' <img src="media/ui/ic_item_change_00.png" alt="Сменить режим">', "leader", "tip-mode") : i === 3 && !locked ? button("?", "chain-help", "tip-mode info8", 'aria-label="Помощь"') : ""}</article>` : ""}</div>`;
   }
@@ -661,10 +674,7 @@ projectFiles.ready.then(() => {
           state.hero = value;
           state.tab = "profile";
           state.mode = "normal";
-          state.stage = Math.max(
-            0,
-            loaded.ability?.stages?.findIndex((r) => r.level === 150) ?? 0,
-          );
+          state.stage = Math.max(0, (loaded.ability?.stages?.length ?? 0) - 1);
           state.variant = loaded.illustrations.find((i) => i.ready)?.id || null;
           state.page = "profile";
         } catch (err) {
