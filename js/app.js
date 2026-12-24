@@ -71,7 +71,6 @@ projectFiles.ready.then(() => {
     variant: null,
     galleryMode: "choose",
     phrase: null,
-    filterOpen: false,
     mode: "normal",
     stage: 0,
     skill: null,
@@ -109,7 +108,9 @@ projectFiles.ready.then(() => {
       (c.myth==null && available.includes(6));
     const max=hasSix?6:Math.min(c.maxStars||5,5);
     const result=[];
-    for(let n=max;n>=base;n--){
+    // У Рыцаря в профиле есть 1★, хотя карточка редкого героя начинается с 2★.
+    const first=base===2 && available.includes(1)?1:base;
+    for(let n=max;n>=first;n--){
       if(n===5 && c.ascension && skins.asc5 && !skins[5] && !p["chibi5-icon"]){
         result.push({n,skin:"asc5",asc:true});
         continue;
@@ -120,7 +121,7 @@ projectFiles.ready.then(() => {
     }
     return result.map(rank=>({...rank,myth:rank.n===6}));
   }
-  // Цвет зависит от доступного улучшения, а не от выбранной ступени.
+  // В списке цвет показывает доступность мифа даже на начальном ранге.
   function mythAvailable(c){
     return c.myth===true || ((c.collab || c.myth==null) && ranks(c)[0]?.myth);
   }
@@ -131,16 +132,18 @@ projectFiles.ready.then(() => {
     const [icon,label]=myth?["ic_myth_01","Миф"]:["ic_ascent_01","Восхождение"];
     return `<span class="myth-badge" role="img" aria-label="${label}" title="${label}" style="background-image:url(media/ui/${icon}.png)"></span>`;
   }
-  function stars(n,c,asc=false){
-    const base=Number(c.stars)||3, myth=!!mythAvailable(c)||n===6;
+  function stars(n,c,asc=false,showAvailableMyth=false){
+    const base=Number(c.stars)||3;
+    const myth=Number(n)===6 || showAvailableMyth;
     const color=c.collab?"purple":base===1?"orange":
-      base===2?(asc||c.ascension||myth?"green":"blue"):myth?"red":"yellow";
+      base===2?(asc||myth?"green":"blue"):myth?"red":"yellow";
     const sprite={orange:"bronze",blue:"silver",yellow:"gold",purple:"collab",green:"promote_silver",red:"myth_red"}[color];
     return `<span class="stars" data-color="${color}" aria-label="${n} ★">${ui("herostar_"+sprite+"_on").repeat(n)}</span>`;
   }
   function catalogStars(c){
-    const top=ranks(c)[0];
-    return stars(state.max?(mythAvailable(c)?6:top?.n||5):Number(c.stars)||3,c);
+    const top=ranks(c)[0], myth=!!mythAvailable(c);
+    const count=state.max?(myth?6:top?.n||5):Number(c.stars)||3;
+    return stars(count,c,c.ascension,myth);
   }
   const bar = (p) =>
     `<span class="progress-bar"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
@@ -257,10 +260,11 @@ projectFiles.ready.then(() => {
   };
   const filterStyle=document.createElement("link");
   filterStyle.rel="stylesheet";
-  filterStyle.href="css/hero-filter.css?v=55";
+  filterStyle.href="css/hero-filter.css?v=567";
   document.head.append(filterStyle);
   let selected = new FormData();
   function matchesHero(h, choices=selected){
+    if(choices.has("collab") && h.collab!==true)return false;
     if(choices.has("upgrade") && h.myth!==true && h.ascension!==true)return false;
     for(const key of ["element","role"]){
       const values=choices.getAll(key);
@@ -275,19 +279,18 @@ projectFiles.ready.then(() => {
     selected=next;
     const types=next.getAll("element");
     state.element=types.length===1 ? filters.find(f=>symbol(elements[f])===types[0]) :
-      types.length ? "Несколько стихий" : next.keys().next().done ? "Все герои" : "По фильтру";
-    state.filterOpen=false;
+      types.length ? "Несколько стихий" : next.keys().next().done ? "Все герои" :
+      next.has("collab") ? "Коллаборационные герои" : "По фильтру";
     app.querySelector("#hero-grid").scrollTop=0;
     render();
   }
-  function heroFilterButtons(){
-    const active=[...selected.keys()].some(k=>k!=="element") || selected.getAll("element").length>1;
-    return '<div class="filter hf-trigger">'+
-      button('<span>☰</span><span>'+esc(state.element)+'</span>',"filter","hf-simple",'aria-expanded="'+state.filterOpen+'"')+
-      button(ui("ic_filter_00"),"hero-filter","hf-icon"+(active?" hf-active":""),'aria-label="Фильтр Героев" aria-haspopup="dialog"')+'</div>';
+  function heroFilterButton(){
+    const active=!selected.keys().next().done;
+    const label='<span class="hf-simple"><span>☰</span><span>'+esc(state.element)+'</span></span>';
+    const icon='<span class="hf-icon'+(active?" hf-active":"")+'">'+ui("ic_filter_00")+'</span>';
+    return button(label+icon,"hero-filter","filter hf-trigger",'aria-label="Фильтр Героев" aria-haspopup="dialog"');
   }
   function openHeroFilter(){
-    if(state.filterOpen){state.filterOpen=false;render()}
     const dialog=document.createElement("dialog");
     dialog.className="hf";
     dialog.setAttribute("aria-labelledby","hf-title");
@@ -297,7 +300,7 @@ projectFiles.ready.then(() => {
       const icons=key==="element"||key==="role";
       return `<section><h3>${title}</h3><div>${values.map((name,i)=>option(key,icons?symbol(name):key==="rarity"?String(3-i):name,name,icons?badge(name):"")).join("")}</div></section>`;
     }).join("");
-    dialog.innerHTML=`<form><aside><h2>Другое</h2>${option("upgrade","yes","Исключить героев без мифа / восхождения")}</aside>
+    dialog.innerHTML=`<form><aside><h2>Другое</h2>${option("upgrade","yes","Исключить героев без мифа / восхождения")}${option("collab","yes","Только коллаборационные герои")}</aside>
       <div class="hf-main"><h2 id="hf-title">Фильтр Героев<button type="button" aria-label="Закрыть" class="hf-close">×</button></h2>
       <div class="hf-scroll">${groups}</div><footer><button type="button">Сбросить</button><button type="submit">ОК</button></footer></div></form>`;
     const form=dialog.querySelector("form");
@@ -308,7 +311,7 @@ projectFiles.ready.then(() => {
       const next=new FormData(form);
       dialog.close();
       applyHeroFilter(next);
-      app.querySelector(".hf-icon")?.focus({preventScroll:true});
+      app.querySelector(".hf-trigger")?.focus({preventScroll:true});
     };
     dialog.onclose=()=>dialog.remove();
     document.body.append(dialog);
@@ -324,7 +327,7 @@ projectFiles.ready.then(() => {
       }) +
       "%";
     const found = catalog.filter(h=>matchesHero(h));
-    return `${header("Знания героев")}<section class="list-layout"><div class="list-panel"><div class="hero-grid" id="hero-grid">${found.map((h) => button(`${img(h["character-icon"], "portrait", h.name)}<div class="hero-info"><b>${esc(h.name)}</b>${catalogStars(h)}${upgradeBadge(h)}<div class="tiny-icons">${badge(h.role)}${badge(h.element)}</div>${bar(h.progress)}</div>`, `hero:${h.id}`, "hero-card", `aria-label="${esc(h.name)}"`)).join("")}</div><footer class="list-footer"><span><img class="hero-count" alt="" src="media/ui/ic_hero_cha_00.png"> <span class="count-label">${esc(state.element)}</span> <b>${found.length}/${catalog.length}</b></span><label>Посмотреть макс улучшения <input type="checkbox" data-action="max" ${state.max ? "checked" : ""}></label><div class="filter-wrap">${heroFilterButtons()}${state.filterOpen ? `<div class="filter-menu">${filters.map((f) => button(esc(f) + (f === state.element ? "　✓" : ""), `element:${f}`, f === state.element ? "selected" : "")).join("")}</div>` : ""}</div></footer></div><aside class="knowledge-bonus"><div class="bonus-panel"><h2>Бонус знания</h2><b>${totals.earned}/${totals.total}</b><div class="bonus-values">${[
+    return `${header("Знания героев")}<section class="list-layout"><div class="list-panel"><div class="hero-grid" id="hero-grid">${found.map((h) => button(`${img(h["character-icon"], "portrait", h.name)}<div class="hero-info"><b>${esc(h.name)}</b>${catalogStars(h)}${upgradeBadge(h)}<div class="tiny-icons">${badge(h.role)}${badge(h.element)}</div>${bar(h.progress)}</div>`, `hero:${h.id}`, "hero-card", `aria-label="${esc(h.name)}"`)).join("")}</div><footer class="list-footer"><span><img class="hero-count" alt="" src="media/ui/ic_hero_cha_00.png"> <span class="count-label">${esc(state.element)}</span> <b>${found.length}/${catalog.length}</b></span><label>Посмотреть макс улучшения <input type="checkbox" data-action="max" ${state.max ? "checked" : ""}></label><div class="filter-wrap">${heroFilterButton()}</div></footer></div><aside class="knowledge-bonus"><div class="bonus-panel"><h2>Бонус знания</h2><b>${totals.earned}/${totals.total}</b><div class="bonus-values">${[
       ["Увл. ATK", gain("ATK")],
       ["Увл. ЗАЩ", gain("ЗАЩ")],
       ["Увл. HP", gain("HP")],
@@ -389,7 +392,7 @@ projectFiles.ready.then(() => {
     if (!a?.stages?.length) return "";
     const row = currentStage(a);
     const options = [
-      ["Этап улучшения", stars(row.stars,rankCard(h),row.ascended), "stars"],
+      ["Этап улучшения", stars(row.stars,rankCard(h),Number(row.stars)===5 && (row.ascended||row.skin==="asc5")), "stars"],
       ["Ур. героя", "Ур. " + row.level, "level"],
       ["Способ-ть Пробуждения", row.awake ? "Включить" : "Убрать", "awake"],
     ];
@@ -664,7 +667,6 @@ projectFiles.ready.then(() => {
           );
           state.variant = loaded.illustrations.find((i) => i.ready)?.id || null;
           state.page = "profile";
-          state.filterOpen = false;
         } catch (err) {
           return toast(err.message);
         }
@@ -680,7 +682,6 @@ projectFiles.ready.then(() => {
     else if (state.page === "list" || state.page === "items")
       state.page = "home";
     else return;
-    state.filterOpen = false;
     render();
   }
   app.addEventListener("click", async (e) => {
@@ -740,19 +741,8 @@ projectFiles.ready.then(() => {
         state.page = "list";
         break;
       case "hero":return openHero(value);
-      case "filter":
-        state.filterOpen = !state.filterOpen;
-        break;
       case "hero-filter":
         return openHeroFilter();
-      case "element": {
-        const next=new FormData();
-        if(elements[value]){
-          for(const [key,val] of selected)if(key!=="element")next.append(key,val);
-          next.append("element",symbol(elements[value]));
-        }
-        return applyHeroFilter(next);
-      }
       case "max":
         state.max = el.checked;
         break;

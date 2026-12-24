@@ -1,6 +1,6 @@
 .filter.hf-trigger{gap:0;padding:0 5px 0 0}
 .hf-simple{display:flex;align-items:center;gap:4px;flex:1;height:100%;padding:0 6px}
-.hf-simple span+span{flex:1}
+.hf-simple span+span{flex:1;line-height:1.1;text-align:center}
 .hf-icon{padding:0;position:relative;display:grid;place-items:center}
 .hf-active:after{content:"";position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:#ffda35;box-shadow:0 0 0 1px #263752}
 dialog.hf{margin:auto;padding:0;border:0;background:transparent;color:#dae6ff;width:min(94vw,167vh);height:89vh;height:89dvh;max-width:96vw;max-height:96dvh;font-size:clamp(12px,min(1.16vw,2.1vh),26px);font-weight:600}
@@ -20,7 +20,7 @@ dialog.hf{margin:auto;padding:0;border:0;background:transparent;color:#dae6ff;wi
 .hf label{display:flex;align-items:center;gap:.72em;min-height:3.2em;line-height:1.12;padding:.35em .45em .35em 1em;color:#abb9d5;background:#343c56;border-radius:.12em;cursor:pointer;font-size:.96em}
 .hf label:hover{filter:brightness(1.14)}
 .hf input{margin:0;appearance:none;background:#20283e;width:2em;height:2em;flex:none;border-radius:.12em;order:1;margin-left:auto;cursor:pointer;display:grid;place-items:center}
-.hf aside label{align-items:flex-start;padding:.6em .5em;gap:.5em;min-height:4.3em;font-size:1em}
+.hf aside label{overflow-wrap:anywhere;align-items:flex-start;padding:.6em .5em;gap:.5em;min-height:4.3em;font-size:1em}
 .hf aside input{order:-1;margin:0}
 .hf label:has(:checked){background:#29acf0;color:white}
 .hf input:checked{background:#075895}
@@ -31,8 +31,8 @@ dialog.hf{margin:auto;padding:0;border:0;background:transparent;color:#dae6ff;wi
 .hf footer button+button{background:#ffd316}
 @media(max-aspect-ratio:6/5){
   .hf form{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
-  .hf aside{display:flex;align-items:stretch}
-  .hf aside h2{width:24%;height:auto;font-size:1em}
+  .hf aside{display:grid;grid-template-columns:22% minmax(0,1fr)}
+  .hf aside h2{grid-row:1/3;height:auto;font-size:1em}
   .hf aside label{flex:1;align-items:center;min-height:3.5em}
   .hf section>div{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hf label{gap:.4em;padding:.5em;min-height:3.7em;overflow-wrap:anywhere}

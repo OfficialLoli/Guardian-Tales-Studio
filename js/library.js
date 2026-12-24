@@ -54,7 +54,6 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   const state = {
     category: null,
     collection: false,
-    hide: false,
     stat: "",
     post: null,
 
@@ -310,14 +309,10 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     const totals = { ATK: 0, ЗАЩ: 0, HP: 0 },
       done = sets.filter(completed);
     for (const s of done) totals[s.stat] += Math.round(100 * s.bonus);
-    const visible = sets.filter(
-      (s) =>
-        (!state.hide || !completed(s)) &&
-        matches(s),
-    );
+    const visible = sets.filter(matches);
     return [
       `<div class="libscroll set-list">${visible.map((s) => `<article><h4>${esc(s.title)}<b>Увл. ${s.stat}　${pct(Math.round(s.bonus * 100))}</b></h4><section>${s.items.map((part,index) => partCard(s,part,index)).join("")}<strong>${completed(s) ? "Завершено" : "В процессе"}</strong></section></article>`).join("") || "<p>Нет коллекций по этому фильтру</p>"}</div>
-   <footer><label><input type="checkbox" data-action="hide-sets" ${state.hide ? "checked" : ""}> Скрыть завершенные коллекции</label><details class="filter10"><summary class="filter"><span>☰</span>${filters[state.stat]}<img src="assets/ui/ic_filter_00.png" alt=""></summary><div>${Object.keys(filters).map(k=>button(filters[k],"filter10:"+(k||"all"),state.stat===k?"on":"")).join("")}</div></details></footer>`,
+   <footer style="justify-content:flex-end"><details class="filter10"><summary class="filter"><span>☰</span>${filters[state.stat]}<img src="assets/ui/ic_filter_00.png" alt=""></summary><div>${Object.keys(filters).map(k=>button(filters[k],"filter10:"+(k||"all"),state.stat===k?"on":"")).join("")}</div></details></footer>`,
       `<aside class="totals"><h2>Бонус коллекции</h2>${done.length}/${sets.length}<div>${Object.entries(
         totals,
       )
@@ -646,9 +641,6 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
         return "items";
       case "sets":
         state.collection = true;
-        return "items";
-      case "hide-sets":
-        state.hide = el.checked;
         return "items";
       case "item-filter":
         if(Object.hasOwn(chosen,state.category))chosen[state.category]=value;
