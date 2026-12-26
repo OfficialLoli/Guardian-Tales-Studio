@@ -1,0 +1,13 @@
+{
+  "id": "season-2",
+  "title": "2 сезон",
+  "cover": "art/season-2.webp",
+  "heading": "Сезон 2",
+  "kind": "season",
+  "background": "art/space.webp",
+  "entries": {
+    "file": "lists/season-2.json"
+  },
+  "music": "music/world_map.ogg",
+  "sprite": "art/knight.webp"
+}

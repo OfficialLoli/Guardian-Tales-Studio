@@ -4,10 +4,5 @@
   "cover": "art/season-3.webp",
   "heading": "Сезон 3",
   "kind": "season",
-  "background": "art/space.webp",
-  "entries": {
-    "file": "lists/season-3.json"
-  },
-  "music": "music/world_map.ogg",
-  "sprite": "art/knight.webp"
+  "locked": true
 }

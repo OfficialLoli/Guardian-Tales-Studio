@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+ <defs>
+  <filter id="neon" x="-40%" y="-30%" width="180%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="tower" x2="0" y2="1"><stop stop-color="#350022" stop-opacity=".96"/><stop offset="1" stop-color="#11000f" stop-opacity=".98"/></linearGradient>
+ </defs>
+ <g fill="#120015" stroke="#4d0645" stroke-width="6" opacity=".8">
+  <path d="M0 620h90V470h92v210h75V550h96v450H0z"/>
+  <path d="M1600 580h-110V420h-92v260h-72v320h274z"/>
+  <path d="M0 900h210v-140h90v240H0zM1600 850h-230v-160h-90v310h320z"/>
+ </g>
+ <!-- Lilith Tower silhouette and floor bays -->
+ <path d="M440 100 650 100 800 24 950 100 1160 100 1122 156 1122 1000 478 1000 478 156Z" fill="#170012" stroke="#9b074c" stroke-width="10" opacity=".96"/>
+ <path d="M520 178 800 54 1080 178V1000H520Z" fill="url(#tower)" stroke="#ff1674" stroke-width="8" filter="url(#neon)"/>
+ <g fill="#220017" stroke="#c20b5d" stroke-width="6">
+  <path d="M560 220h480v218H560z"/><path d="M560 470h480v218H560z"/><path d="M560 720h480v280H560z"/>
+ </g>
+ <g fill="none" stroke="#ff2a83" stroke-width="5" filter="url(#neon)">
+  <path d="M800 54 520 178M800 54l280 124M520 178h560M520 438h560M520 688h560"/>
+  <path d="M650 178v822M950 178v822M800 178v822" stroke="#8e094d" stroke-width="3"/>
+  <path d="M560 252h480M560 502h480M560 752h480" stroke="#ff4b94" stroke-width="3"/>
+ </g>
+ <g fill="#ff3c8b" opacity=".65"><path d="M478 156h18v844h-18zM1104 156h18v844h-18z"/><path d="M430 100h35l-42 64h-26zM1135 100h35l43 64h-26z"/></g>
+</svg>
