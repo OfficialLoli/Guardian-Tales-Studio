@@ -1,7 +1,7 @@
 {
   "width": 1600,
   "height": 1000,
-  "image": "markers/queenship.svg",
+  "image": "maps/15-city.svg",
   "nodes": [
     {
       "id": "queenship_1_1",

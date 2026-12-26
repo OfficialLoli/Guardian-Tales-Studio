@@ -178,20 +178,28 @@ function createLore({app, header, esc, render}) {
 
 // Координаты в системе окна книги, независимо от поворота телефона.
 function floatKnight(sprite) {
-  if (!sprite || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // The world list is a moving scene on every supported viewport.  Previously
+  // the desktop browser could report `prefers-reduced-motion` and skip the
+  // scene entirely, leaving the knight frozen while the phone kept moving it.
+  if (!sprite) return;
   const panel=sprite.parentNode.querySelector(".lr-panel");
+  if (!panel) return;
   let x=310,y=210,last=0,dx=1,dy=Math.random()<.5?-1:1;
   let angle=.45+Math.random()*.55;
+  const bounds=()=>({
+    right:Math.max(150,panel.offsetLeft-126),
+    bottom:Math.max(120,panel.parentNode.clientHeight-130)
+  });
   function tick(time){
     if (!sprite.isConnected) return;
     const dt=Math.min(.06,(time-last)/1000);
     last=time;
-    const right=panel.offsetLeft-126,bottom=panel.parentNode.clientHeight-130;
+    const {right,bottom}=bounds();
     x+=dx*dt*62*Math.cos(angle);
     y+=dy*dt*62*Math.sin(angle);
     if(x<12||x>right){dx*=-1;x=Math.max(12,Math.min(x,right));angle=.4+Math.random()*.7}
     if(y<55||y>bottom){dy*=-1;y=Math.max(55,Math.min(y,bottom));angle=.4+Math.random()*.7}
-    sprite.style.transform='translate('+x+'px,'+(y+5*Math.sin(time/650))+'px) rotate('+12*Math.sin(time/2600)+'deg)';
+    sprite.style.transform='translate3d('+x+'px,'+(y+5*Math.sin(time/650))+'px,0) rotate('+12*Math.sin(time/2600)+'deg)';
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

@@ -1,7 +1,7 @@
 function loreMapView(map,world,esc,difficulty){
   const n=Number(world.id.split("-")[1]);
   const theme=n<=11?"paper":n<=17?"city":n===18?"labose":"island";
-  return `<section class="lr-local ${theme} w${n}">
+  return `<section class="lr-local ${theme} w${n}" data-world="${n}" data-difficulty="${esc(difficulty)}">
     <div class="lr-pan"></div>
     <div class="lr-switch"></div>
     <aside><button aria-label="Увеличить">+</button><button aria-label="Показать целиком">⛶</button><button aria-label="Уменьшить">−</button></aside>
@@ -75,14 +75,18 @@ function attachLoreMap(root,map,world,difficulty,esc) {
   const pane=root.querySelector(".lr-pan"),switcher=root.querySelector(".lr-switch");
   const {width:w,height:h,layers=[]}=map;
   const paper=root.classList.contains('paper');
+  const cardMarkers=root.matches('.w15,.w16');
   let layer=map.initial??0;
   function marker(n,i){
     const type=n.type||(n.label?"main":"quest");
-    const size=Number(n.iconSize)||(type==="main"?(paper?86:96):54);
+    // The extracted world-map markers are authored at game scale.  Keep the
+    // chapter markers large enough to read after the map is fitted into the
+    // desktop window, while side encounters stay compact.
+    const size=Number(n.iconSize)||(type==="main"?(paper?92:cardMarkers?154:118):58);
     const icon=n.icon||('pins/sub_'+(type==='battle'?'battle':type==='puzzle'?'puzzle':'quest')+'_1.png');
     return `<g transform="translate(${n.x} ${n.y})">
-      <foreignObject x="-75" y="-90" width="150" height="180">
-        <button xmlns="http://www.w3.org/1999/xhtml" class="lr-pin ${type==='main'?'major':'minor'}" style="--size:${size}px;--angle:${i%2?5:-5}deg" data-pin="${i}" aria-label="${esc(n.title||n.label||'Подэтап '+(i+1))}">
+      <foreignObject x="${cardMarkers?-110:-75}" y="-90" width="${cardMarkers?220:150}" height="180">
+        <button xmlns="http://www.w3.org/1999/xhtml" class="lr-pin ${type==='main'?'major':'minor'}${cardMarkers&&type==='main'?' card':''}" style="--size:${size}px;--angle:${i%2?5:-5}deg" data-pin="${i}" aria-label="${esc(n.title||n.label||'Подэтап '+(i+1))}">
           <i><img draggable="false" src="lore/${esc(icon)}" alt=""></i>
           ${n.label?`<b>${esc(n.label.split('-').pop())}</b>`:''}
           <span>${loreStars(n)}</span>

@@ -158,5 +158,6 @@
       ]
     ]
   ],
-  "showCaption": true
+  "showCaption": true,
+  "decoration": "maps/13-tower.svg"
 }

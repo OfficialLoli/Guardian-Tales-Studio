@@ -72,16 +72,15 @@ dialog.hf #sound{top:2px;right:10px}
 .lr-plain .lr-panel{width:76%;margin:71px auto 22px;box-shadow:0 6px 24px #12193766}
 .lr-map{background:#05060a}
 .lr-map:before{background:linear-gradient(90deg,transparent 50%,#151824 66%)}
-.lr-knight{position:absolute;top:0;left:0;width:108px;filter:drop-shadow(0 0 22px #dce5ff55);pointer-events:none}
-@media(prefers-reduced-motion:reduce){.lr-knight{left:28%;top:42%}}
+.lr-knight{position:absolute;top:0;left:0;width:124px;filter:drop-shadow(0 0 22px #dce5ff55);pointer-events:none;image-rendering:auto;will-change:transform;z-index:1}
 .lr-local,.lr-pan,.lr-local:after,.lr-detail{position:absolute;inset:0;overflow:hidden}
-.lr-local{background:radial-gradient(#734221,#1f100b)}
+.lr-local{background:radial-gradient(ellipse at 50% 42%,#81502d 0,#3b2115 58%,#160d0d 100%);isolation:isolate}
 .lr-local:after{content:"";pointer-events:none;background:radial-gradient(ellipse 75% 85%,transparent 45%,#09060d99),linear-gradient(#05060ec4,transparent 15%,transparent 87%,#06071588)}
 .lr-pan{touch-action:none;cursor:grab;user-select:none}
 .lr-pan:active{cursor:grabbing}
 .lr-pan>svg{transform-origin:0 0;overflow:visible;pointer-events:none}
-.lr-pan polyline{fill:none;stroke:#ffedc3;stroke-linecap:round;stroke-width:5;stroke-dasharray:1 10}
-.paper .lr-pan{background:repeating-linear-gradient(1deg,#ffd99509 0 1px,transparent 2px 6px),radial-gradient(#b68341,#4b2714 75%)}
+.lr-pan polyline{fill:none;stroke:#ffedc3;stroke-linecap:round;stroke-width:6;stroke-dasharray:2 16;filter:drop-shadow(0 0 4px #ffcf6e);animation:lr-route 1.8s linear infinite}
+.paper .lr-pan{background:repeating-linear-gradient(1deg,#ffd99509 0 1px,transparent 2px 6px),radial-gradient(ellipse at 50% 42%,#b68341,#4b2714 75%)}
 .paper .terrain{filter:drop-shadow(0 4px 12px #2c1309) saturate(1.38)}
 .paper polyline{stroke:#633625}
 .lr-local aside,.lr-switch,.lr-caption{position:absolute;z-index:1}
@@ -104,6 +103,8 @@ dialog.hf #sound{top:2px;right:10px}
 .lr-pin span img,.lr-detail header img{width:20px;image-rendering:pixelated}
 .city{background:radial-gradient(#116486,#020919)}
 .city .terrain{opacity:.74}
+.city .lr-pan{background:radial-gradient(ellipse at 50% 50%,#143f62 0,#061323 64%,#01040c 100%)}
+.city .lr-pan>svg{filter:drop-shadow(0 0 20px #10bfff33)}
 .w14{background:radial-gradient(#00694f,#010909 75%)}
 .w14 .terrain{filter:hue-rotate(-48deg) saturate(1.5) brightness(.65)}
 .w14 .lr-pan{background:url(../lore/maps/14.webp) center/920px 575px;background-blend-mode:multiply;background-color:#083230}
@@ -114,6 +115,10 @@ dialog.hf #sound{top:2px;right:10px}
 .labose[data-layer="0"] .lr-pan,.w15 .lr-pan,.w16 .lr-pan{background:repeating-linear-gradient(90deg,#ffdad824 0 1px,transparent 1px 58px),repeating-linear-gradient(#ffdad824 0 1px,transparent 1px 48px)}
 .w15 .terrain{opacity:.86}
 .w16 .terrain{opacity:.26}
+.w15 .lr-pan{background:radial-gradient(ellipse at 50% 54%,#38285e 0,#14132e 68%,#070817 100%)}
+.w15 .terrain{opacity:1;filter:drop-shadow(0 8px 18px #050413aa)}
+.w16 .lr-pan{background:radial-gradient(ellipse at 50% 48%,#281b4f 0,#0a0a20 72%,#03030c 100%)}
+.w16 .terrain{opacity:1;filter:drop-shadow(0 0 16px #a84cff44) saturate(1.2)}
 .island{background:radial-gradient(#97845c,#303223)}
 .island .terrain{filter:drop-shadow(0 7px 4px #0006)}
 .w19,.w20{background:radial-gradient(#657c48,#1d383d)}
@@ -169,6 +174,16 @@ dialog.hf #sound{top:2px;right:10px}
 .lr-caption{text-align:right}
 .lr-caption small{display:block;color:#ced6e7;margin-bottom:4px}
 
+/* Keep the map art readable at desktop scale while retaining the layered game
+   look on narrow screens. */
+.lr-local[data-world] .lr-pan{background-color:#241510}
+.lr-local[data-world] .lr-pan>svg{filter:drop-shadow(0 10px 18px #12080566)}
+.lr-local[data-world] .terrain{shape-rendering:geometricPrecision}
+@media(min-width:900px){
+  .lr-knight{width:132px}
+  .lr-caption{right:74px;bottom:34px}
+}
+
 /* Сезоны — движение не затрагивает список и кнопки. */
 .lr-map{overflow:hidden;isolation:isolate}
 .lr-map .lr-cover{position:absolute;inset:-18% -10%;width:120%;height:136%;opacity:.48;filter:saturate(.89)}
@@ -204,3 +219,28 @@ dialog.hf #sound{top:2px;right:10px}
 .w16 .lr-pan{background:none}
 .w16[data-layer] .terrain{opacity:.94}
 .w16 .lr-pan polyline,.w17 .lr-pan polyline{stroke:#f5dc8c;stroke-dasharray:none;stroke-width:3}
+
+/* World 13 uses the neon tower treatment visible in the reference capture.
+   The map texture supplies the side buildings, while this frame restores the
+   glowing central tower and its dark magenta room stack. */
+.w13{background:radial-gradient(ellipse at 50% 44%,#4a0b42 0,#180018 57%,#050006 100%)}
+.w13 .lr-pan{background:radial-gradient(ellipse at 50% 44%,#260022 0,#09000d 68%,#020003 100%)}
+.w13 .terrain{display:none}
+.w13 .lr-pan>svg{filter:drop-shadow(0 0 15px #ff137a66)}
+.w13 .lr-pin i{filter:drop-shadow(0 0 8px #1faeff) drop-shadow(0 0 12px #ff237c66)}
+.w13 .lr-pan polyline{stroke:#ffe28c;filter:drop-shadow(0 0 5px #ffb13b)}
+
+/* Worlds 15 and 16 use chapter cards instead of the small floating badges. */
+.w15,.w16{background:#090513}
+.w15 .terrain{opacity:1;filter:none}
+.w16 .terrain{opacity:.94;filter:saturate(1.35) brightness(.7) contrast(1.2)}
+.w15 .lr-pin.card,.w16 .lr-pin.card{width:var(--size);height:112px;filter:drop-shadow(0 0 8px #00bfff99)}
+.w15 .lr-pin.card i,.w16 .lr-pin.card i{inset:8px 0 16px;background:linear-gradient(135deg,#0d376a,#087ed1 48%,#102d73);border:4px solid #21d8ff;border-radius:4px;box-shadow:inset 0 0 0 2px #083a88,0 0 14px #00bfffcc}
+.w15 .lr-pin.card i:after,.w16 .lr-pin.card i:after{content:"";position:absolute;inset:9px;border:1px solid #8ceeff66;box-shadow:0 0 10px #24cfff55}
+.w15 .lr-pin.card i img,.w16 .lr-pin.card i img{width:58%;height:76%;left:21%;top:10%;object-fit:contain;filter:drop-shadow(0 0 7px #00d9ff)}
+.w15 .lr-pin.card b,.w16 .lr-pin.card b{top:-7px;left:-18px;width:42px;height:42px;clip-path:none;transform:none;border-radius:3px;background:#fff2ba;color:#5a2a27;box-shadow:0 0 9px #ffd65c;font-size:21px}
+.w15 .lr-pin.card span,.w16 .lr-pin.card span{top:94%;background:#160c2a;color:#ffdc76;box-shadow:0 0 7px #ffb836}
+.w15 .lr-pin.card span img,.w16 .lr-pin.card span img{width:19px;height:19px}
+.w15 .lr-pan polyline,.w16 .lr-pan polyline{stroke:#fff1bf;stroke-width:5;stroke-dasharray:2 13;filter:drop-shadow(0 0 5px #ffd86a)}
+
+@keyframes lr-route{to{stroke-dashoffset:-36}}
