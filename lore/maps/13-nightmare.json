@@ -1,0 +1,162 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/13.webp",
+  "nodes": [
+    {
+      "id": "nightmare_lilithtower_1",
+      "x": 800,
+      "y": 885,
+      "label": "13-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-nightmare-1.svg"
+    },
+    {
+      "id": "nightmare_lilithtower_2",
+      "x": 800,
+      "y": 689,
+      "label": "13-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-nightmare-2.svg"
+    },
+    {
+      "id": "nightmare_lilithtower_3",
+      "x": 800,
+      "y": 497,
+      "label": "13-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-nightmare-3.svg"
+    },
+    {
+      "id": "nightmare_lilithtower_4",
+      "x": 800,
+      "y": 301,
+      "label": "13-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-nightmare-4.svg"
+    },
+    {
+      "id": "nightmare_lilithtower_5",
+      "x": 800,
+      "y": 115,
+      "label": "13-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-nightmare-5.svg"
+    }
+  ],
+  "paths": [
+    [
+      [
+        800,
+        885
+      ],
+      [
+        829,
+        839
+      ],
+      [
+        829,
+        689
+      ],
+      [
+        800,
+        689
+      ]
+    ],
+    [
+      [
+        800,
+        689
+      ],
+      [
+        771,
+        638
+      ],
+      [
+        771,
+        497
+      ],
+      [
+        800,
+        497
+      ]
+    ],
+    [
+      [
+        800,
+        497
+      ],
+      [
+        829,
+        433
+      ],
+      [
+        829,
+        301
+      ],
+      [
+        800,
+        301
+      ]
+    ],
+    [
+      [
+        800,
+        301
+      ],
+      [
+        771,
+        261
+      ],
+      [
+        771,
+        117
+      ],
+      [
+        800,
+        115
+      ]
+    ]
+  ],
+  "showCaption": true
+}

@@ -1,0 +1,494 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "markers/queenship.svg",
+  "nodes": [
+    {
+      "id": "queenship_1_1",
+      "x": 130,
+      "y": 673,
+      "label": "15-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-normal-1.svg"
+    },
+    {
+      "id": "queenship_1_2",
+      "x": 525,
+      "y": 525,
+      "label": "15-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-normal-2.svg"
+    },
+    {
+      "id": "queenship_1_3",
+      "x": 661,
+      "y": 525,
+      "label": "15-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-normal-3.svg"
+    },
+    {
+      "id": "queenship_1_4",
+      "x": 944,
+      "y": 525,
+      "label": "15-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-normal-4.svg"
+    },
+    {
+      "id": "queenship_1_5",
+      "x": 1309,
+      "y": 525,
+      "label": "15-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-normal-5.svg"
+    },
+    {
+      "id": "queenship_1_6",
+      "x": 1470,
+      "y": 426,
+      "label": "15-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-normal-6.svg"
+    },
+    {
+      "id": "queenship_1_7",
+      "x": 1147,
+      "y": 327,
+      "label": "15-7",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-normal-7.svg"
+    },
+    {
+      "id": "passage_15_1",
+      "x": 823,
+      "y": 475,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_15_2",
+      "x": 1147,
+      "y": 575,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_15_3",
+      "x": 1430,
+      "y": 624,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_15_4",
+      "x": 1268,
+      "y": 377,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "queenship_substage_racetrack",
+      "x": 781,
+      "y": 426,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queenship_substage_farm",
+      "x": 902,
+      "y": 376,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queenship_substage_simulator",
+      "x": 781,
+      "y": 574,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queenship_substage_among",
+      "x": 986,
+      "y": 624,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queenship_substage_crosselle",
+      "x": 1106,
+      "y": 475,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queenship_substage_treasure",
+      "x": 1430,
+      "y": 575,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queenship_substage_duplication_lab",
+      "x": 1470,
+      "y": 525,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queenship_substage_camilla",
+      "x": 1147,
+      "y": 426,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    }
+  ],
+  "paths": [
+    [
+      [
+        130,
+        673
+      ],
+      [
+        525,
+        525
+      ]
+    ],
+    [
+      [
+        525,
+        525
+      ],
+      [
+        661,
+        525
+      ]
+    ],
+    [
+      [
+        661,
+        525
+      ],
+      [
+        781,
+        574
+      ]
+    ],
+    [
+      [
+        944,
+        525
+      ],
+      [
+        823,
+        475
+      ]
+    ],
+    [
+      [
+        944,
+        525
+      ],
+      [
+        986,
+        624
+      ]
+    ],
+    [
+      [
+        1309,
+        525
+      ],
+      [
+        1268,
+        377
+      ]
+    ],
+    [
+      [
+        1309,
+        525
+      ],
+      [
+        1430,
+        575
+      ]
+    ],
+    [
+      [
+        1470,
+        426
+      ],
+      [
+        1470,
+        525
+      ]
+    ],
+    [
+      [
+        1147,
+        327
+      ],
+      [
+        1147,
+        426
+      ]
+    ],
+    [
+      [
+        823,
+        475
+      ],
+      [
+        781,
+        426
+      ]
+    ],
+    [
+      [
+        823,
+        475
+      ],
+      [
+        902,
+        376
+      ]
+    ],
+    [
+      [
+        823,
+        475
+      ],
+      [
+        781,
+        574
+      ]
+    ],
+    [
+      [
+        1147,
+        575
+      ],
+      [
+        986,
+        624
+      ]
+    ],
+    [
+      [
+        1147,
+        575
+      ],
+      [
+        1106,
+        475
+      ]
+    ],
+    [
+      [
+        1430,
+        624
+      ],
+      [
+        1430,
+        575
+      ]
+    ],
+    [
+      [
+        1268,
+        377
+      ],
+      [
+        1147,
+        426
+      ]
+    ],
+    [
+      [
+        1106,
+        475
+      ],
+      [
+        1147,
+        426
+      ]
+    ],
+    [
+      [
+        1430,
+        575
+      ],
+      [
+        1470,
+        525
+      ]
+    ]
+  ],
+  "showCaption": true
+}

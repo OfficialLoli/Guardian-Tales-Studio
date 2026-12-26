@@ -1,0 +1,180 @@
+[
+  {
+    "id": "world-1",
+    "title": "Кантерберийский лес",
+    "cover": "art/world-1.webp",
+    "label": "Мир 1",
+    "modes": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "locked": false,
+    "music": "music/forest_bright.ogg",
+    "maps": {
+      "normal": "maps/1-normal.json",
+      "nightmare": "maps/1-nightmare.json",
+      "hell": "maps/1-hell.json"
+    }
+  },
+  {
+    "id": "world-2",
+    "title": "Королевство Тиатанов",
+    "cover": "art/world-2.webp",
+    "label": "Мир 2",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/teatans_main.ogg",
+    "maps": {
+      "normal": "maps/2-normal.json",
+      "nightmare": "maps/2-nightmare.json"
+    }
+  },
+  {
+    "id": "world-3",
+    "title": "Школа Магии",
+    "cover": "art/world-3.webp",
+    "label": "Мир 3",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/magic_school_main.ogg",
+    "maps": {
+      "normal": "maps/3-normal.json",
+      "nightmare": "maps/3-nightmare.json"
+    }
+  },
+  {
+    "id": "world-4",
+    "title": "Пустыня Безумия",
+    "cover": "art/world-4.webp",
+    "label": "Мир 4",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/desert_main.ogg",
+    "maps": {
+      "normal": "maps/4-normal.json",
+      "nightmare": "maps/4-nightmare.json"
+    }
+  },
+  {
+    "id": "world-5",
+    "title": "Город Шен",
+    "cover": "art/world-5.webp",
+    "label": "Мир 5",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/china_day.ogg",
+    "maps": {
+      "normal": "maps/5-normal.json",
+      "nightmare": "maps/5-nightmare.json"
+    }
+  },
+  {
+    "id": "world-6",
+    "title": "Трактир...?",
+    "cover": "art/world-6.webp",
+    "label": "Мир 6",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/inn.ogg",
+    "maps": {
+      "normal": "maps/6-normal.json",
+      "nightmare": "maps/6-nightmare.json"
+    }
+  },
+  {
+    "id": "world-7",
+    "title": "Королевство Подземелья",
+    "cover": "art/world-7.webp",
+    "label": "Мир 7",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/dungeon_kingdom_main.ogg",
+    "maps": {
+      "normal": "maps/7-normal.json",
+      "nightmare": "maps/7-nightmare.json"
+    }
+  },
+  {
+    "id": "world-8",
+    "title": "Гора Шиверинг",
+    "cover": "art/world-8.webp",
+    "label": "Мир 8",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/shivermore_main.ogg",
+    "maps": {
+      "normal": "maps/8-normal.json",
+      "nightmare": "maps/8-nightmare.json"
+    }
+  },
+  {
+    "id": "world-9",
+    "title": "Империя Ра",
+    "cover": "art/world-9.webp",
+    "label": "Мир 9",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/steampunk_main.ogg",
+    "maps": {
+      "normal": "maps/9-normal.json",
+      "nightmare": "maps/9-nightmare.json"
+    }
+  },
+  {
+    "id": "world-10",
+    "title": "Неизвестный мир",
+    "cover": "art/world-10.webp",
+    "label": "Мир 10",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/futurecastle_main.ogg",
+    "maps": {
+      "normal": "maps/10-normal.json",
+      "nightmare": "maps/10-nightmare.json"
+    }
+  },
+  {
+    "id": "world-11",
+    "title": "Неизвестный мир ч.2",
+    "cover": "art/world-11.webp",
+    "label": "Мир 11",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/futurecastle2_dungeon.ogg",
+    "maps": {
+      "normal": "maps/11-normal.json",
+      "nightmare": "maps/11-nightmare.json"
+    }
+  }
+]

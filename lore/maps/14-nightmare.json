@@ -1,0 +1,138 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/14.webp",
+  "nodes": [
+    {
+      "id": "nightmare_demonshire_1",
+      "x": 415,
+      "y": 885,
+      "label": "14-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-nightmare-1.svg"
+    },
+    {
+      "id": "nightmare_demonshire_4",
+      "x": 1185,
+      "y": 885,
+      "label": "14-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-nightmare-2.svg"
+    },
+    {
+      "id": "nightmare_demonshire_5",
+      "x": 415,
+      "y": 115,
+      "label": "14-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-nightmare-3.svg"
+    }
+  ],
+  "paths": [
+    [
+      [
+        415,
+        885
+      ],
+      [
+        415,
+        885
+      ]
+    ],
+    [
+      [
+        415,
+        885
+      ],
+      [
+        415,
+        885
+      ]
+    ],
+    [
+      [
+        415,
+        885
+      ],
+      [
+        704,
+        885
+      ],
+      [
+        896,
+        885
+      ],
+      [
+        415,
+        885
+      ]
+    ],
+    [
+      [
+        1185,
+        885
+      ],
+      [
+        896,
+        692
+      ],
+      [
+        896,
+        115
+      ],
+      [
+        704,
+        115
+      ],
+      [
+        1185,
+        885
+      ]
+    ],
+    [
+      [
+        415,
+        885
+      ],
+      [
+        1185,
+        885
+      ]
+    ],
+    [
+      [
+        415,
+        885
+      ],
+      [
+        415,
+        115
+      ]
+    ]
+  ],
+  "showCaption": true
+}

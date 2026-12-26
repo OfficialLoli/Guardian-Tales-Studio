@@ -1,0 +1,106 @@
+{
+  "width": 2048,
+  "height": 1024,
+  "image": "maps/7.webp",
+  "nodes": [
+    {
+      "id": "nightmare_titantavern_1",
+      "x": 490,
+      "y": 474,
+      "label": "6-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/6-nightmare-1.svg"
+    },
+    {
+      "id": "nightmare_titantavern_2",
+      "x": 1076,
+      "y": 662,
+      "label": "6-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/6-nightmare-2.svg"
+    },
+    {
+      "id": "nightmare_titantavern_3",
+      "x": 1416,
+      "y": 549,
+      "label": "6-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/6-nightmare-3.svg"
+    }
+  ],
+  "paths": [
+    [
+      [
+        490,
+        474
+      ],
+      [
+        507,
+        481
+      ],
+      [
+        762,
+        481
+      ],
+      [
+        762,
+        679
+      ],
+      [
+        1036,
+        679
+      ],
+      [
+        1076,
+        662
+      ]
+    ],
+    [
+      [
+        1076,
+        662
+      ],
+      [
+        1107,
+        657
+      ],
+      [
+        1405,
+        657
+      ],
+      [
+        1405,
+        573
+      ],
+      [
+        1416,
+        549
+      ]
+    ]
+  ],
+  "showCaption": true
+}

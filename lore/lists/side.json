@@ -1,0 +1,50 @@
+[
+  {
+    "id": "side-1",
+    "title": "Кантерберийская улица, 21",
+    "cover": "art/story-39.webp",
+    "locked": true
+  },
+  {
+    "id": "side-2",
+    "title": "Однажды в Берривуде",
+    "cover": "art/story-40.webp",
+    "locked": true
+  },
+  {
+    "id": "side-3",
+    "title": "Легенда",
+    "cover": "art/story-41.webp",
+    "locked": true
+  },
+  {
+    "id": "side-4",
+    "title": "Добро пожаловать в кафе суккубов!",
+    "cover": "art/story-42.webp",
+    "locked": true
+  },
+  {
+    "id": "side-5",
+    "title": "Красная Ру",
+    "cover": "art/story-43.webp",
+    "locked": true
+  },
+  {
+    "id": "side-6",
+    "title": "ООО \"Загробная жизнь\"",
+    "cover": "art/story-44.webp",
+    "locked": true
+  },
+  {
+    "id": "side-7",
+    "title": "Миф: Прорастающее семя",
+    "cover": "art/story-45.webp",
+    "locked": true
+  },
+  {
+    "id": "side-8",
+    "title": "Отвечай, Кантербери",
+    "cover": "art/story-46.webp",
+    "locked": true
+  }
+]

@@ -1,0 +1,496 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/17.webp",
+  "nodes": [
+    {
+      "id": "civilwar_1",
+      "x": 492,
+      "y": 269,
+      "label": "17-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/17-normal-1.svg"
+    },
+    {
+      "id": "civilwar_2",
+      "x": 800,
+      "y": 269,
+      "label": "17-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/17-normal-2.svg"
+    },
+    {
+      "id": "civilwar_3",
+      "x": 954,
+      "y": 577,
+      "label": "17-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/17-normal-3.svg"
+    },
+    {
+      "id": "civilwar_4",
+      "x": 800,
+      "y": 731,
+      "label": "17-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/17-normal-4.svg"
+    },
+    {
+      "id": "civilwar_5",
+      "x": 646,
+      "y": 577,
+      "label": "17-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/17-normal-5.svg"
+    },
+    {
+      "id": "civilwar_6",
+      "x": 492,
+      "y": 423,
+      "label": "17-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/17-normal-6.svg"
+    },
+    {
+      "id": "passage_17_1",
+      "x": 646,
+      "y": 269,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_17_2",
+      "x": 800,
+      "y": 423,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_17_3",
+      "x": 954,
+      "y": 731,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_17_4",
+      "x": 646,
+      "y": 731,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_17_5",
+      "x": 492,
+      "y": 577,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "civilwar_substage_lana",
+      "x": 492,
+      "y": 115,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "civilwar_substage_pymon",
+      "x": 800,
+      "y": 115,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "civilwar_substage_agit",
+      "x": 1108,
+      "y": 577,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "civilwar_substage_heavenhold_1",
+      "x": 800,
+      "y": 885,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "civilwar_substage_demonshire",
+      "x": 492,
+      "y": 731,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    }
+  ],
+  "paths": [
+    [
+      [
+        492,
+        269
+      ],
+      [
+        550,
+        269
+      ],
+      [
+        588,
+        269
+      ],
+      [
+        646,
+        269
+      ]
+    ],
+    [
+      [
+        800,
+        269
+      ],
+      [
+        742,
+        308
+      ],
+      [
+        742,
+        423
+      ],
+      [
+        800,
+        423
+      ]
+    ],
+    [
+      [
+        954,
+        577
+      ],
+      [
+        1012,
+        616
+      ],
+      [
+        1012,
+        731
+      ],
+      [
+        954,
+        731
+      ]
+    ],
+    [
+      [
+        800,
+        731
+      ],
+      [
+        742,
+        731
+      ],
+      [
+        704,
+        731
+      ],
+      [
+        646,
+        731
+      ]
+    ],
+    [
+      [
+        646,
+        577
+      ],
+      [
+        588,
+        577
+      ],
+      [
+        550,
+        577
+      ],
+      [
+        492,
+        577
+      ]
+    ],
+    [
+      [
+        646,
+        269
+      ],
+      [
+        704,
+        269
+      ],
+      [
+        742,
+        269
+      ],
+      [
+        800,
+        269
+      ]
+    ],
+    [
+      [
+        800,
+        423
+      ],
+      [
+        896,
+        423
+      ],
+      [
+        896,
+        519
+      ],
+      [
+        954,
+        577
+      ]
+    ],
+    [
+      [
+        954,
+        731
+      ],
+      [
+        896,
+        731
+      ],
+      [
+        858,
+        731
+      ],
+      [
+        800,
+        731
+      ]
+    ],
+    [
+      [
+        646,
+        731
+      ],
+      [
+        704,
+        692
+      ],
+      [
+        704,
+        577
+      ],
+      [
+        646,
+        577
+      ]
+    ],
+    [
+      [
+        492,
+        577
+      ],
+      [
+        434,
+        538
+      ],
+      [
+        434,
+        423
+      ],
+      [
+        492,
+        423
+      ]
+    ],
+    [
+      [
+        492,
+        269
+      ],
+      [
+        492,
+        115
+      ]
+    ],
+    [
+      [
+        800,
+        269
+      ],
+      [
+        800,
+        115
+      ]
+    ],
+    [
+      [
+        954,
+        577
+      ],
+      [
+        1108,
+        577
+      ]
+    ],
+    [
+      [
+        800,
+        731
+      ],
+      [
+        800,
+        885
+      ]
+    ],
+    [
+      [
+        646,
+        731
+      ],
+      [
+        492,
+        731
+      ]
+    ]
+  ],
+  "showCaption": true
+}

@@ -1,0 +1,7 @@
+html{background:#101c3b}
+#sound{position:fixed;top:10px;right:12px;color:white;background:transparent;border:0;z-index:1200}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#app:empty{visibility:hidden}
+
+body>iframe {border:0;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#08090c}
+body>iframe.turned {transform:translate(-50%,-50%) rotate(90deg)}

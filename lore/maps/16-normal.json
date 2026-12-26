@@ -1,0 +1,549 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "",
+  "nodes": [
+    {
+      "id": "queencastle_1_1",
+      "x": 800,
+      "y": 470,
+      "label": "16-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 3,
+      "icon": "markers/16-normal-1.svg"
+    },
+    {
+      "id": "queencastle_1_2",
+      "x": 800,
+      "y": 780,
+      "label": "16-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 0,
+      "icon": "markers/16-normal-2.svg"
+    },
+    {
+      "id": "queencastle_1_3",
+      "x": 800,
+      "y": 490,
+      "label": "16-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 0,
+      "icon": "markers/16-normal-3.svg"
+    },
+    {
+      "id": "queencastle_1_4",
+      "x": 570,
+      "y": 660,
+      "label": "16-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 1,
+      "icon": "markers/16-normal-4.svg"
+    },
+    {
+      "id": "queencastle_1_5",
+      "x": 970,
+      "y": 720,
+      "label": "16-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 2,
+      "icon": "markers/16-normal-5.svg"
+    },
+    {
+      "id": "queencastle_1_6",
+      "x": 560,
+      "y": 760,
+      "label": "16-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 3,
+      "icon": "markers/16-normal-6.svg"
+    },
+    {
+      "id": "queencastle_1_7",
+      "x": 560,
+      "y": 470,
+      "label": "16-7",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 3,
+      "icon": "markers/16-normal-7.svg"
+    },
+    {
+      "id": "queencastle_1_8",
+      "x": 800,
+      "y": 180,
+      "label": "16-8",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 3,
+      "icon": "markers/16-normal-8.svg"
+    },
+    {
+      "id": "passage_16_1",
+      "x": 390,
+      "y": 410,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 1,
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_16_2",
+      "x": 970,
+      "y": 400,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 2,
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_16_3",
+      "x": 910,
+      "y": 660,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 1,
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_16_4",
+      "x": 660,
+      "y": 720,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 2,
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_16_5",
+      "x": 800,
+      "y": 245,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 0,
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "queencastle_substage_android_lab",
+      "x": 405,
+      "y": 720,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 2,
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queencastle_substage_fall_guardian",
+      "x": 1160,
+      "y": 660,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 1,
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queencastle_substage_mario",
+      "x": 1220,
+      "y": 720,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 2,
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queencastle_substage_lifesaving",
+      "x": 1120,
+      "y": 780,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 0,
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queencastle_substage_hidden_room",
+      "x": 710,
+      "y": 410,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 1,
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "queencastle_substage_secret",
+      "x": 674,
+      "y": 400,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "layer": 2,
+      "icon": "pins/sub_quest_1.png"
+    }
+  ],
+  "paths": [
+    {
+      "layer": 0,
+      "points": [
+        [
+          800,
+          780
+        ],
+        [
+          1120,
+          780
+        ]
+      ]
+    },
+    {
+      "layer": 0,
+      "points": [
+        [
+          800,
+          780
+        ],
+        [
+          800,
+          490
+        ]
+      ]
+    },
+    {
+      "layer": 0,
+      "points": [
+        [
+          800,
+          490
+        ],
+        [
+          800,
+          245
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "points": [
+        [
+          570,
+          660
+        ],
+        [
+          570,
+          410
+        ],
+        [
+          390,
+          410
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "points": [
+        [
+          390,
+          410
+        ],
+        [
+          710,
+          410
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "points": [
+        [
+          570,
+          660
+        ],
+        [
+          910,
+          660
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "points": [
+        [
+          570,
+          660
+        ],
+        [
+          1160,
+          660
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          970,
+          720
+        ],
+        [
+          1220,
+          720
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          970,
+          720
+        ],
+        [
+          970,
+          400
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          970,
+          400
+        ],
+        [
+          674,
+          400
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          970,
+          400
+        ],
+        [
+          970,
+          720
+        ],
+        [
+          660,
+          720
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          660,
+          720
+        ],
+        [
+          405,
+          720
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "points": [
+        [
+          560,
+          760
+        ],
+        [
+          560,
+          470
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "points": [
+        [
+          560,
+          470
+        ],
+        [
+          800,
+          470
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "points": [
+        [
+          800,
+          470
+        ],
+        [
+          800,
+          180
+        ]
+      ]
+    }
+  ],
+  "layers": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "initial": 0,
+  "layerImages": [
+    "markers/citadel-0.svg",
+    "markers/citadel-1.svg",
+    "markers/citadel-2.svg",
+    "markers/citadel-3.svg"
+  ],
+  "showCaption": true
+}

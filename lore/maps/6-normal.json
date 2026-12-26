@@ -1,0 +1,326 @@
+{
+  "width": 2048,
+  "height": 1024,
+  "image": "maps/7.webp",
+  "nodes": [
+    {
+      "id": "titantavern_1_1",
+      "x": 490,
+      "y": 474,
+      "label": "6-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/6-normal-1.svg"
+    },
+    {
+      "id": "titantavern_1_2",
+      "x": 1062,
+      "y": 664,
+      "label": "6-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/6-normal-2.svg"
+    },
+    {
+      "id": "titantavern_1_3",
+      "x": 1636,
+      "y": 442,
+      "label": "6-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/6-normal-3.svg"
+    },
+    {
+      "id": "passage_7_1",
+      "x": 720,
+      "y": 482,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_7_4",
+      "x": 1403,
+      "y": 574,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "substage_7_6",
+      "x": 1587,
+      "y": 703,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_7_1",
+      "x": 475,
+      "y": 687,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_7_4",
+      "x": 1215,
+      "y": 699,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_7_5",
+      "x": 281,
+      "y": 475,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    }
+  ],
+  "paths": [
+    [
+      [
+        490,
+        474
+      ],
+      [
+        507,
+        481
+      ],
+      [
+        707,
+        481
+      ],
+      [
+        720,
+        482
+      ]
+    ],
+    [
+      [
+        720,
+        482
+      ],
+      [
+        735,
+        657
+      ],
+      [
+        1033,
+        657
+      ],
+      [
+        735,
+        497
+      ],
+      [
+        1062,
+        664
+      ]
+    ],
+    [
+      [
+        1062,
+        664
+      ],
+      [
+        1087,
+        651
+      ],
+      [
+        1394,
+        651
+      ],
+      [
+        1394,
+        589
+      ],
+      [
+        1403,
+        574
+      ]
+    ],
+    [
+      [
+        1403,
+        574
+      ],
+      [
+        1410,
+        567
+      ],
+      [
+        1410,
+        443
+      ],
+      [
+        1616,
+        443
+      ],
+      [
+        1636,
+        442
+      ]
+    ],
+    [
+      [
+        490,
+        474
+      ],
+      [
+        480,
+        493
+      ],
+      [
+        480,
+        679
+      ],
+      [
+        180,
+        669
+      ],
+      [
+        475,
+        687
+      ]
+    ],
+    [
+      [
+        1062,
+        664
+      ],
+      [
+        1085,
+        698
+      ],
+      [
+        1200,
+        698
+      ],
+      [
+        624,
+        723
+      ],
+      [
+        1215,
+        699
+      ]
+    ],
+    [
+      [
+        490,
+        474
+      ],
+      [
+        479,
+        483
+      ],
+      [
+        285,
+        483
+      ],
+      [
+        281,
+        475
+      ]
+    ],
+    [
+      [
+        1636,
+        442
+      ],
+      [
+        1623,
+        448
+      ],
+      [
+        1623,
+        583
+      ],
+      [
+        1589,
+        583
+      ],
+      [
+        1589,
+        695
+      ],
+      [
+        1587,
+        703
+      ]
+    ]
+  ],
+  "showCaption": true
+}

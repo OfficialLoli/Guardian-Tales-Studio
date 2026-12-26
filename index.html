@@ -3,49 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <script>
-      window.musicRequest=fetch("media/music.ogg",{priority:"high"})
-        .then(r=>r.ok?r.blob():null).catch(()=>null);
-    </script>
-    <style>
-      html{background:#101c3b}
-      #sound{position:fixed;top:10px;right:12px;color:white;background:transparent;border:0;z-index:1200}
-      #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
-      #app:empty{visibility:hidden}
-    </style>
     <title>Guardian Tales Studio</title>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/start.css" />
+    <script defer src="js/start.js"></script>
   </head>
   <body>
     <main id="app" aria-label="Guardian Tales Studio"></main>
-    <div id="loading" role="status" hidden>
-      <div class="sky"></div>
-      <div class="atlas">
-        <div class="sigil" aria-hidden="true">
-          <div class="compass"></div>
-          <div class="volumes">
-            <img data-cover="assets/ui/ic_collection_book_00.png" alt="">
-            <img data-cover="assets/ui/book_news.svg" alt="">
-            <img data-cover="assets/ui/book_lore.svg" alt="">
-            <img data-cover="assets/ui/ic_collection_book_01.png" alt="">
-          </div>
-        </div>
-        <div class="caption">Guardian Tales Studio</div>
-        <div class="meter" role="progressbar" aria-label="Загрузка данных" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
-        <div class="count"><span>Открываем каталог…</span><b>0%</b></div>
-      </div>
-    </div>
-    <script>
-      // Queue the rest after the music request, preserving script order.
-      for (const name of ["style","catalog","loading"]) {
-        const css=document.createElement("link");
-        css.rel="stylesheet";css.href="css/"+name+".css";
-        document.head.append(css);
-      }
-      for(const name of ["interface","media","news","files","library","app"]){
-        const script=document.createElement("script");
-        script.async=false;script.src="js/"+name+".js";
-        document.body.append(script);
-      }
-    </script>
   </body>
 </html>

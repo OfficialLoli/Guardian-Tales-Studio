@@ -1,0 +1,130 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "markers/queenship.svg",
+  "nodes": [
+    {
+      "id": "nightmare_queenship_1",
+      "x": 130,
+      "y": 584,
+      "label": "15-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-nightmare-1.svg"
+    },
+    {
+      "id": "nightmare_queenship_2",
+      "x": 1470,
+      "y": 416,
+      "label": "15-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-nightmare-2.svg"
+    },
+    {
+      "id": "nightmare_queenship_3",
+      "x": 1286,
+      "y": 472,
+      "label": "15-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-nightmare-3.svg"
+    },
+    {
+      "id": "nightmare_queenship_4",
+      "x": 1055,
+      "y": 416,
+      "label": "15-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-nightmare-4.svg"
+    },
+    {
+      "id": "nightmare_queenship_5",
+      "x": 1102,
+      "y": 528,
+      "label": "15-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/15-nightmare-5.svg"
+    }
+  ],
+  "paths": [
+    [
+      [
+        130,
+        584
+      ],
+      [
+        1055,
+        416
+      ]
+    ],
+    [
+      [
+        1470,
+        416
+      ],
+      [
+        1286,
+        472
+      ]
+    ],
+    [
+      [
+        1286,
+        472
+      ],
+      [
+        1102,
+        528
+      ]
+    ],
+    [
+      [
+        1055,
+        416
+      ],
+      [
+        1102,
+        528
+      ]
+    ]
+  ],
+  "showCaption": true
+}

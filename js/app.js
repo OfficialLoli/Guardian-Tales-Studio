@@ -172,6 +172,7 @@ projectFiles.ready.then(() => {
     return `<header class="top"><div class="titlebar">${state.page === "home" ? "" : button(ui("btn_back_arrow_00"), "back", "back", 'aria-label="Назад"')}<b>${esc(title)}</b>${["home","items"].includes(state.page) ? button("?", state.page==="home"?"intro":"item-help", "help") : ""}</div></header>`;
   }
   const lib = createLibrary({ app, header, esc, button, loadHero, openHero });
+  const lore = createLore({app, header, esc, render});
   function home() {
     // Same card dimensions, ornament, colors and native artwork as V0.1.0.
     const cards = [
@@ -191,7 +192,7 @@ projectFiles.ready.then(() => {
       { name: "Новости", icon: "book_news.svg", action: "news", cls: "news" },
       { name: "Лор", icon: "book_lore.svg", action: "lore", cls: "lore" },
     ];
-    return `${header("Знания")}<section class="home-cards">${cards.map((c) => button(`<h1>${c.name}</h1><div class="ornament">✦</div><strong class="${c.progress ? "" : "hidden-progress"}">${c.progress || "&nbsp;"}</strong><div class="book">${c.icon.endsWith(".svg") ? img("assets/ui/"+c.icon) : ui(c.icon)}</div>`, c.action, `knowledge-card ${c.cls}`, "")).join("")}</section>`;
+    return `${header("Знания")}<section class="home-cards">${cards.map((c) => button(`<h1>${c.name}</h1><div class="ornament">✦</div><strong class="${c.progress ? "" : "hidden-progress"}">${c.progress || "&nbsp;"}</strong><div class="book">${c.icon.endsWith(".svg") ? img("assets/ui/"+c.icon) : ui(c.icon)}</div>${c.action==="lore"?'<span class="lr-note"><i></i>Только горизонтально</span>':""}`, c.action, `knowledge-card ${c.cls}`, "")).join("")}</section>`;
   }
   const labels={
     "земля":"earth","поддержка":"support","тьма":"dark","свет":"light",
@@ -604,6 +605,7 @@ projectFiles.ready.then(() => {
     const oldGear = app.querySelector(".gear");
     const menuTop = app.querySelector(".category8")?.scrollTop || 0;
     app.innerHTML =
+      state.page === "lore" ? lore.view() :
       state.page === "news"
         ? lib.feed()
         : state.page === "items"
@@ -630,6 +632,10 @@ projectFiles.ready.then(() => {
     if (app.dataset.page !== state.page)
       app.animate([{ opacity: 0.94 }, { opacity: 1 }], { duration: 240 });
     app.dataset.page = state.page;
+    const inLore = state.page === "lore";
+    parent.studioOrientation?.lock(inLore);
+    window.sectionMusic(inLore ? lore.music() : "");
+    if (inLore) lore.mount();
     const active = ["profile", "gallery"].includes(state.page);
     window.GTStage?.mount(
       app,
@@ -689,6 +695,10 @@ projectFiles.ready.then(() => {
       state.phrase = null;
     } else if (state.page === "profile") state.page = "list";
     else if (state.page === "news") state.page = lib.back();
+    else if (state.page === "lore") {
+      if (app.querySelector(".lr-detail")) return app.querySelector(".lr-close").click();
+      state.page = lore.back();
+    }
     else if (state.page === "list" || state.page === "items")
       state.page = "home";
     else return;
@@ -819,7 +829,12 @@ projectFiles.ready.then(() => {
         return toast("Локальный прототип раздела знаний.");
 
       case "lore":
-        return toast("Раздел «Лор» ещё не подготовлен.");
+        parent.studioOrientation?.lock(true);
+        try { await projectFiles.enter("lore",lore.load); }
+        catch (err) { parent.studioOrientation?.lock(false); return toast("Ошибка загрузки Лора. "+err.message); }
+        lore.reset();
+        state.page = "lore";
+        break;
       case "rewards":
       case "none":
         return;

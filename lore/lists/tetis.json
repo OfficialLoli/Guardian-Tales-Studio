@@ -1,0 +1,23 @@
+[
+  {
+    "id": "tetis-1",
+    "label": "S1. Арка Королевства Адела",
+    "title": "Эльф заброшенной фабрики",
+    "cover": "art/tetis-1.webp",
+    "locked": true
+  },
+  {
+    "id": "tetis-2",
+    "label": "S2. Арка Королевства Адела",
+    "title": "Незваный пассажир поезда",
+    "cover": "art/tetis-2.webp",
+    "locked": true
+  },
+  {
+    "id": "tetis-3",
+    "label": "S3. Арка Королевства Адела",
+    "title": "Юная леди города-крепости",
+    "cover": "art/tetis-3.webp",
+    "locked": true
+  }
+]

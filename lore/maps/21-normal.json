@@ -1,0 +1,245 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/21.webp",
+  "nodes": [
+    {
+      "id": "waterworld_1",
+      "x": 252,
+      "y": 885,
+      "label": "21-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/21-normal-1.svg"
+    },
+    {
+      "id": "waterworld_2",
+      "x": 708,
+      "y": 370,
+      "label": "21-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/21-normal-2.svg"
+    },
+    {
+      "id": "waterworld_3",
+      "x": 947,
+      "y": 115,
+      "label": "21-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/21-normal-3.svg"
+    },
+    {
+      "id": "waterworld_4",
+      "x": 1348,
+      "y": 340,
+      "label": "21-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/21-normal-4.svg"
+    },
+    {
+      "id": "waterworld_5",
+      "x": 1150,
+      "y": 619,
+      "label": "21-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/21-normal-5.svg"
+    },
+    {
+      "id": "waterworld_6",
+      "x": 1013,
+      "y": 422,
+      "label": "21-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/21-normal-6.svg"
+    },
+    {
+      "id": "substage_21_1",
+      "x": 738,
+      "y": 610,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_21_2",
+      "x": 1124,
+      "y": 243,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    }
+  ],
+  "paths": [
+    [
+      [
+        252,
+        885
+      ],
+      [
+        418,
+        885
+      ],
+      [
+        418,
+        370
+      ],
+      [
+        708,
+        370
+      ]
+    ],
+    [
+      [
+        708,
+        370
+      ],
+      [
+        708,
+        115
+      ],
+      [
+        947,
+        115
+      ]
+    ],
+    [
+      [
+        947,
+        115
+      ],
+      [
+        1348,
+        115
+      ],
+      [
+        1348,
+        340
+      ]
+    ],
+    [
+      [
+        1348,
+        340
+      ],
+      [
+        1348,
+        619
+      ],
+      [
+        1150,
+        619
+      ]
+    ],
+    [
+      [
+        1150,
+        619
+      ],
+      [
+        1150,
+        422
+      ],
+      [
+        1013,
+        422
+      ]
+    ],
+    [
+      [
+        708,
+        370
+      ],
+      [
+        708,
+        536
+      ],
+      [
+        738,
+        536
+      ],
+      [
+        738,
+        610
+      ]
+    ],
+    [
+      [
+        1348,
+        340
+      ],
+      [
+        1124,
+        340
+      ],
+      [
+        1124,
+        243
+      ]
+    ]
+  ],
+  "decoration": "markers/scape-21.svg",
+  "showCaption": true
+}

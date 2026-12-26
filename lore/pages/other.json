@@ -1,0 +1,28 @@
+{
+  "id": "other",
+  "title": "Другое",
+  "layout": "grid",
+  "cards": [
+    {
+      "file": "sections/expedition.json"
+    },
+    {
+      "file": "sections/orbit.json"
+    },
+    {
+      "file": "sections/opening.json"
+    },
+    {
+      "file": "sections/tapes.json"
+    },
+    {
+      "file": "sections/comics.json"
+    },
+    {
+      "file": "sections/novel.json"
+    },
+    {
+      "file": "sections/visitor.json"
+    }
+  ]
+}

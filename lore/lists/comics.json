@@ -1,0 +1,128 @@
+[
+  {
+    "id": "comics-1",
+    "label": "Эпизод 1",
+    "title": "Встречайте пирата",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-2",
+    "label": "Эпизод 2",
+    "title": "Покерфейс",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-3",
+    "label": "Эпизод 3",
+    "title": "Мой подарок",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-4",
+    "label": "Эпизод 4",
+    "title": "Праздник",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-5",
+    "label": "Эпизод 5",
+    "title": "Избранный",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-6",
+    "label": "Эпизод 6",
+    "title": "Хищник",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-7",
+    "label": "Эпизод 7",
+    "title": "Морская ведьма",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-8",
+    "label": "Эпизод 8",
+    "title": "Техника тренировки гарпии",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-9",
+    "label": "Эпизод 9",
+    "title": "Тусовщики Трио Безумной Панды",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-10",
+    "label": "Эпизод 10",
+    "title": "Лучший мечник Демоншира",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-11",
+    "label": "Эпизод 11",
+    "title": "Счастливый ребенок, Ноксия",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-12",
+    "label": "Эпизод 12",
+    "title": "Консультационный уголок Хевенхолда",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-13",
+    "label": "Эпизод 13",
+    "title": "Маленькое фестивальное чудо",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-14",
+    "label": "Эпизод 14",
+    "title": "Консультационный уголок Хевенхолда 2",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-15",
+    "label": "Эпизод 15",
+    "title": "Идеальный план отпуска",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-16",
+    "label": "Эпизод 16",
+    "title": "Творец богинь",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-17",
+    "label": "Эпизод 17",
+    "title": "Взломщик",
+    "cover": "art/comics.webp",
+    "locked": true
+  },
+  {
+    "id": "comics-18",
+    "label": "Эпизод 18",
+    "title": "Предложение",
+    "cover": "art/comics.webp",
+    "locked": true
+  }
+]

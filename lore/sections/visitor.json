@@ -1,0 +1,16 @@
+{
+  "id": "visitor",
+  "title": "Посетитель моей комнаты - Гиркас",
+  "kind": "episodes",
+  "layout": "list",
+  "cover": "art/visitor.webp",
+  "music": "music/myroom_visitor.ogg",
+  "groups": [
+    {
+      "title": "Посетитель моей комнаты - Гиркас",
+      "entries": {
+        "file": "lists/visitor.json"
+      }
+    }
+  ]
+}

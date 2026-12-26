@@ -1,0 +1,212 @@
+{
+  "width": 1400,
+  "height": 1400,
+  "image": "maps/2.webp",
+  "nodes": [
+    {
+      "id": "nightmare_teatans_1",
+      "x": 295,
+      "y": 1165,
+      "label": "2-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/2-nightmare-1.svg"
+    },
+    {
+      "id": "nightmare_teatans_2",
+      "x": 434,
+      "y": 869,
+      "label": "2-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/2-nightmare-2.svg"
+    },
+    {
+      "id": "nightmare_teatans_3",
+      "x": 429,
+      "y": 584,
+      "label": "2-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/2-nightmare-3.svg"
+    },
+    {
+      "id": "nightmare_teatans_4",
+      "x": 646,
+      "y": 738,
+      "label": "2-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/2-nightmare-4.svg"
+    },
+    {
+      "id": "nightmare_teatans_5",
+      "x": 799,
+      "y": 561,
+      "label": "2-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/2-nightmare-5.svg"
+    },
+    {
+      "id": "nightmare_teatans_6",
+      "x": 905,
+      "y": 381,
+      "label": "2-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/2-nightmare-6.svg"
+    }
+  ],
+  "paths": [
+    [
+      [
+        295,
+        1165
+      ],
+      [
+        295,
+        1145
+      ],
+      [
+        295,
+        868
+      ],
+      [
+        395,
+        868
+      ],
+      [
+        434,
+        869
+      ]
+    ],
+    [
+      [
+        434,
+        869
+      ],
+      [
+        437,
+        843
+      ],
+      [
+        437,
+        608
+      ],
+      [
+        429,
+        584
+      ]
+    ],
+    [
+      [
+        429,
+        584
+      ],
+      [
+        469,
+        572
+      ],
+      [
+        644,
+        572
+      ],
+      [
+        644,
+        705
+      ],
+      [
+        646,
+        738
+      ]
+    ],
+    [
+      [
+        646,
+        738
+      ],
+      [
+        690,
+        737
+      ],
+      [
+        797,
+        737
+      ],
+      [
+        797,
+        571
+      ],
+      [
+        799,
+        561
+      ]
+    ],
+    [
+      [
+        799,
+        561
+      ],
+      [
+        801,
+        531
+      ],
+      [
+        801,
+        385
+      ],
+      [
+        841,
+        385
+      ],
+      [
+        905,
+        381
+      ]
+    ]
+  ],
+  "showCaption": true
+}

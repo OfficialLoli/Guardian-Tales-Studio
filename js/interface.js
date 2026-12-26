@@ -1,4 +1,21 @@
 document.body.insertAdjacentHTML("beforeend", `
+    <div id="loading" role="status" hidden>
+      <div class="sky"></div>
+      <div class="atlas">
+        <div class="sigil" aria-hidden="true">
+          <div class="compass"></div>
+          <div class="volumes">
+            <img data-cover="assets/ui/ic_collection_book_00.png" alt="">
+            <img data-cover="assets/ui/book_news.svg" alt="">
+            <img data-cover="assets/ui/book_lore.svg" alt="">
+            <img data-cover="assets/ui/ic_collection_book_01.png" alt="">
+          </div>
+        </div>
+        <div class="caption">Guardian Tales Studio</div>
+        <div class="meter" role="progressbar" aria-label="Загрузка данных" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+        <div class="count"><span>Открываем каталог…</span><b>0%</b></div>
+      </div>
+    </div>
     <button id="sound" type="button">
       <svg
         viewBox="0 0 24 24"

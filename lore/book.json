@@ -1,0 +1,16 @@
+{
+  "title": "Книга содержания",
+  "modes": {
+    "normal": "Нормальная",
+    "nightmare": "Кошмар",
+    "hell": "Ад"
+  },
+  "pages": [
+    {
+      "file": "pages/plot.json"
+    },
+    {
+      "file": "pages/other.json"
+    }
+  ]
+}

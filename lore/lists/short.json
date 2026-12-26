@@ -1,0 +1,104 @@
+[
+  {
+    "id": "short-1",
+    "title": "Статья захватчика 2",
+    "cover": "art/story-16.webp",
+    "locked": true
+  },
+  {
+    "id": "short-2",
+    "title": "Пере-Уинд-ап",
+    "cover": "art/story-17.webp",
+    "locked": true
+  },
+  {
+    "id": "short-3",
+    "title": "Гонка Млечного пути",
+    "cover": "art/story-18.webp",
+    "locked": true
+  },
+  {
+    "id": "short-4",
+    "title": "Цветение камелии на горе Шен",
+    "cover": "art/story-19.webp",
+    "locked": true
+  },
+  {
+    "id": "short-5",
+    "title": "Повелитель лета",
+    "cover": "art/story-20.webp",
+    "locked": true
+  },
+  {
+    "id": "short-6",
+    "title": "Старый, Злой и странная Змея",
+    "cover": "art/story-21.webp",
+    "locked": true
+  },
+  {
+    "id": "short-7",
+    "title": "Когда ты загадываешь желание",
+    "cover": "art/story-22.webp",
+    "locked": true
+  },
+  {
+    "id": "short-8",
+    "title": "Тихая гостиница, Священное поле битвы",
+    "cover": "art/story-23.webp",
+    "locked": true
+  },
+  {
+    "id": "short-9",
+    "title": "4й Район, 29-я Улица",
+    "cover": "art/story-24.webp",
+    "locked": true
+  },
+  {
+    "id": "short-10",
+    "title": "Путешественники ледяной горы",
+    "cover": "art/story-25.webp",
+    "locked": true
+  },
+  {
+    "id": "short-11",
+    "title": "Детектив драконов Нева",
+    "cover": "art/story-26.webp",
+    "locked": true
+  },
+  {
+    "id": "short-12",
+    "title": "Город цветов Хелена",
+    "cover": "art/story-27.webp",
+    "locked": true
+  },
+  {
+    "id": "short-13",
+    "title": "Бистро Лин",
+    "cover": "art/story-28.webp",
+    "locked": true
+  },
+  {
+    "id": "short-14",
+    "title": "Элитные агенты-идолы: Эпизод Бианка",
+    "cover": "art/story-29.webp",
+    "locked": true
+  },
+  {
+    "id": "short-15",
+    "title": "Статья захватчика",
+    "cover": "art/story-30.webp",
+    "locked": true
+  },
+  {
+    "id": "short-16",
+    "title": "Рождественская Кэрол",
+    "cover": "art/story-31.webp",
+    "locked": true
+  },
+  {
+    "id": "short-17",
+    "title": "Хеллоуинская ночь",
+    "cover": "art/story-32.webp",
+    "locked": true
+  }
+]

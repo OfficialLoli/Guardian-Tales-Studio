@@ -1,0 +1,58 @@
+[
+  {
+    "id": "world-19",
+    "title": "Лес пикси",
+    "cover": "art/world-19.webp",
+    "label": "Мир 19",
+    "modes": [
+      "normal"
+    ],
+    "locked": false,
+    "music": "music/worldmap.ogg",
+    "maps": {
+      "normal": "maps/19-normal.json"
+    }
+  },
+  {
+    "id": "world-20",
+    "title": "Гора Мотори",
+    "cover": "art/world-20.webp",
+    "label": "Мир 20",
+    "modes": [
+      "normal"
+    ],
+    "locked": false,
+    "music": "music/worldmap.ogg",
+    "maps": {
+      "normal": "maps/20-normal.json"
+    }
+  },
+  {
+    "id": "world-21",
+    "title": "Ла Вентура",
+    "cover": "art/world-21.webp",
+    "label": "Мир 21",
+    "modes": [
+      "normal"
+    ],
+    "locked": false,
+    "music": "music/worldmap.ogg",
+    "maps": {
+      "normal": "maps/21-normal.json"
+    }
+  },
+  {
+    "id": "world-22",
+    "title": "Гора Волвер",
+    "cover": "art/world-22.webp",
+    "label": "Мир 22",
+    "modes": [
+      "normal"
+    ],
+    "locked": false,
+    "music": "music/worldmap.ogg",
+    "maps": {
+      "normal": "maps/22-normal.json"
+    }
+  }
+]

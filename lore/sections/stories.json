@@ -1,0 +1,36 @@
+{
+  "id": "stories",
+  "title": "Доп. история",
+  "cover": "art/story-16.webp",
+  "kind": "stories",
+  "groups": [
+    {
+      "id": "short",
+      "title": "Короткая история",
+      "entries": {
+        "file": "lists/short.json"
+      }
+    },
+    {
+      "id": "memorial",
+      "title": "Мемориал",
+      "entries": {
+        "file": "lists/memorial.json"
+      }
+    },
+    {
+      "id": "side",
+      "title": "Доп. история",
+      "entries": {
+        "file": "lists/side.json"
+      }
+    },
+    {
+      "id": "collabs",
+      "title": "Коллаборационные истории",
+      "entries": {
+        "file": "lists/collabs.json"
+      }
+    }
+  ]
+}

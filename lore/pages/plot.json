@@ -1,0 +1,25 @@
+{
+  "id": "plot",
+  "title": "Сюжет",
+  "layout": "grid",
+  "cards": [
+    {
+      "file": "sections/season-1.json"
+    },
+    {
+      "file": "sections/season-2.json"
+    },
+    {
+      "file": "sections/season-3.json"
+    },
+    {
+      "file": "sections/prologue.json"
+    },
+    {
+      "file": "sections/stories.json"
+    },
+    {
+      "file": "sections/tetis.json"
+    }
+  ]
+}

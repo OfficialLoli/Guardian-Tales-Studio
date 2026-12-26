@@ -1,0 +1,333 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/20.webp",
+  "nodes": [
+    {
+      "id": "dreamvillage_1",
+      "x": 772,
+      "y": 885,
+      "label": "20-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/20-normal-1.svg"
+    },
+    {
+      "id": "dreamvillage_2",
+      "x": 747,
+      "y": 641,
+      "label": "20-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/20-normal-2.svg"
+    },
+    {
+      "id": "dreamvillage_3",
+      "x": 388,
+      "y": 304,
+      "label": "20-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/20-normal-3.svg"
+    },
+    {
+      "id": "dreamvillage_4",
+      "x": 669,
+      "y": 286,
+      "label": "20-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/20-normal-4.svg"
+    },
+    {
+      "id": "dreamvillage_5",
+      "x": 1056,
+      "y": 337,
+      "label": "20-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/20-normal-5.svg"
+    },
+    {
+      "id": "dreamvillage_6",
+      "x": 966,
+      "y": 612,
+      "label": "20-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/20-normal-6.svg"
+    },
+    {
+      "id": "dv_sub_cave",
+      "x": 1212,
+      "y": 515,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_20_1",
+      "x": 998,
+      "y": 796,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_20_2",
+      "x": 499,
+      "y": 663,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_20_3",
+      "x": 554,
+      "y": 115,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    }
+  ],
+  "paths": [
+    [
+      [
+        772,
+        885
+      ],
+      [
+        846,
+        885
+      ],
+      [
+        846,
+        641
+      ],
+      [
+        747,
+        641
+      ]
+    ],
+    [
+      [
+        747,
+        641
+      ],
+      [
+        747,
+        471
+      ],
+      [
+        394,
+        471
+      ],
+      [
+        388,
+        304
+      ]
+    ],
+    [
+      [
+        388,
+        304
+      ],
+      [
+        534,
+        304
+      ],
+      [
+        534,
+        284
+      ],
+      [
+        669,
+        286
+      ]
+    ],
+    [
+      [
+        669,
+        286
+      ],
+      [
+        893,
+        286
+      ],
+      [
+        893,
+        332
+      ],
+      [
+        1056,
+        337
+      ]
+    ],
+    [
+      [
+        1056,
+        337
+      ],
+      [
+        1104,
+        337
+      ],
+      [
+        1104,
+        612
+      ],
+      [
+        966,
+        612
+      ]
+    ],
+    [
+      [
+        966,
+        612
+      ],
+      [
+        1027,
+        661
+      ],
+      [
+        1212,
+        661
+      ],
+      [
+        1212,
+        515
+      ]
+    ],
+    [
+      [
+        772,
+        885
+      ],
+      [
+        892,
+        885
+      ],
+      [
+        892,
+        797
+      ],
+      [
+        998,
+        796
+      ]
+    ],
+    [
+      [
+        747,
+        641
+      ],
+      [
+        647,
+        641
+      ],
+      [
+        561,
+        641
+      ],
+      [
+        499,
+        663
+      ]
+    ],
+    [
+      [
+        388,
+        304
+      ],
+      [
+        388,
+        207
+      ],
+      [
+        553,
+        207
+      ],
+      [
+        554,
+        115
+      ]
+    ]
+  ],
+  "decoration": "markers/scape-20.svg",
+  "showCaption": true
+}

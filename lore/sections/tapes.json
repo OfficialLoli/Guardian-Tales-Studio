@@ -1,0 +1,16 @@
+{
+  "id": "tapes",
+  "title": "Тайные кадры",
+  "kind": "episodes",
+  "layout": "list",
+  "cover": "art/tapes.webp",
+  "music": "music/novel_01.ogg",
+  "groups": [
+    {
+      "title": "Тайные кадры",
+      "entries": {
+        "file": "lists/tapes.json"
+      }
+    }
+  ]
+}

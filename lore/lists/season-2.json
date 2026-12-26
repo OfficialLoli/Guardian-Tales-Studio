@@ -1,0 +1,110 @@
+[
+  {
+    "id": "world-12",
+    "title": "Мир Демонов",
+    "cover": "art/world-12.webp",
+    "label": "Мир 12",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/demonworld_02.ogg",
+    "maps": {
+      "normal": "maps/12-normal.json",
+      "nightmare": "maps/12-nightmare.json"
+    }
+  },
+  {
+    "id": "world-13",
+    "title": "Башня Лилит",
+    "cover": "art/world-13.webp",
+    "label": "Мир 13",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/demonworld_02.ogg",
+    "maps": {
+      "normal": "maps/13-normal.json",
+      "nightmare": "maps/13-nightmare.json"
+    }
+  },
+  {
+    "id": "world-14",
+    "title": "Демоншир",
+    "cover": "art/world-14.webp",
+    "label": "Мир 14",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/demonshire.ogg",
+    "maps": {
+      "normal": "maps/14-normal.json",
+      "nightmare": "maps/14-nightmare.json"
+    }
+  },
+  {
+    "id": "world-15",
+    "title": "Нападение",
+    "cover": "art/world-15.webp",
+    "label": "Мир 15",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/queenship.ogg",
+    "maps": {
+      "normal": "maps/15-normal.json",
+      "nightmare": "maps/15-nightmare.json"
+    }
+  },
+  {
+    "id": "world-16",
+    "title": "Воссоединение",
+    "cover": "art/world-16.webp",
+    "label": "Мир 16",
+    "modes": [
+      "normal",
+      "nightmare"
+    ],
+    "locked": false,
+    "music": "music/queencastle.ogg",
+    "maps": {
+      "normal": "maps/16-normal.json",
+      "nightmare": "maps/16-nightmare.json"
+    }
+  },
+  {
+    "id": "world-17",
+    "title": "Две королевы демонов",
+    "cover": "art/world-17.webp",
+    "label": "Мир 17",
+    "modes": [
+      "normal"
+    ],
+    "locked": false,
+    "music": "music/civilwar.ogg",
+    "maps": {
+      "normal": "maps/17-normal.json"
+    }
+  },
+  {
+    "id": "world-18",
+    "title": "Два Героя",
+    "cover": "art/world-18.webp",
+    "label": "Мир 18",
+    "modes": [
+      "normal"
+    ],
+    "locked": false,
+    "music": "music/laboseworld.ogg",
+    "maps": {
+      "normal": "maps/18-normal.json"
+    }
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "klen",
+    "title": "Clevatess",
+    "cover": "art/klen.webp",
+    "locked": true
+  },
+  {
+    "id": "frieren",
+    "title": "Frieren",
+    "cover": "art/frieren.webp",
+    "locked": true
+  },
+  {
+    "id": "slime_rimuru",
+    "title": "That Time I Got Reincarnated as a Slime",
+    "cover": "art/slime_rimuru.webp",
+    "locked": true
+  },
+  {
+    "id": "dai",
+    "title": "The Adventure of Dai",
+    "cover": "art/dai.webp",
+    "locked": true
+  },
+  {
+    "id": "lina",
+    "title": "Slayers NEXT",
+    "cover": "art/lina.webp",
+    "locked": true
+  }
+]

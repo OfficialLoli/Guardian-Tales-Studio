@@ -9,7 +9,7 @@ window.projectFiles = (() => {
     meter.style.setProperty("--p",value+"%");
     meter.setAttribute("aria-valuenow",value);
     percent.textContent=value+"%";
-    label.textContent=done===total?"Готово":({character:"Герои",items:"Предметы",collections:"Коллекции",wearers:"Модели",news:"Новости"}[group]||"Данные")+"  ·  "+done+" / "+total;
+    label.textContent=done===total?"Готово":({character:"Герои",items:"Предметы",collections:"Коллекции",wearers:"Модели",lore:"Лор",news:"Новости"}[group]||"Данные")+"  ·  "+done+" / "+total;
   }
   async function json(url) {
     const res=await fetch(url,{cache:"no-store"});
@@ -275,7 +275,7 @@ window.projectFiles = (() => {
     await spine();
     return data;
   }
-  const groups={news:["news","post.json"],items:["items","item.json"],sets:["collections","set.json"],list:["character","card.json"]};
+  const groups={lore:["lore","book.json"],news:["news","post.json"],items:["items","item.json"],sets:["collections","set.json"],list:["character","card.json"]};
   async function skinNames(catalog){
     const refs=[...new Set(catalog.filter(it=>it.category==="hero_skin"&&!it.listCategory)
       .flatMap(it=>it.wearers||[]))];
@@ -343,18 +343,18 @@ window.projectFiles = (() => {
     else store[group].push(...rows);
   }
   let busy=false, timer, lastNews=0;
-  async function enter(group){
+  async function enter(group, prepare){
     if(group==="news" && Date.now()-lastNews>300000)loaded.delete(group);
     if(!groups[group]||loaded.has(group))return;
     busy=true;
     clearTimeout(timer);
     const root=groups[group][0];
     status.querySelectorAll("[data-cover]").forEach(img=>{img.src=img.dataset.cover;delete img.dataset.cover});
-    status.querySelector(".caption").textContent=({list:"Герои",items:"Предметы",sets:"Коллекции",news:"Новости"})[group];
+    status.querySelector(".caption").textContent=({list:"Герои",items:"Предметы",sets:"Коллекции",lore:"Лор",news:"Новости"})[group];
     update(0,1,root);
     label.textContent="Открываем раздел…";
     const delay=setTimeout(()=>{status.hidden=false;status.classList.remove("complete")},120);
-    try{await once(loaded,group,()=>load(group))}
+    try{await once(loaded,group,()=>prepare ? prepare((n,total)=>update(n,total,root)) : load(group))}
     finally{
       clearTimeout(delay);busy=false;
       status.classList.add("complete");timer=setTimeout(()=>status.hidden=true,460);

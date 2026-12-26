@@ -1,0 +1,44 @@
+[
+  {
+    "id": "memorial-1",
+    "title": "Тетис Бриллиант Парк",
+    "cover": "art/story-33.webp",
+    "locked": true,
+    "icon": "art/face-33.webp"
+  },
+  {
+    "id": "memorial-2",
+    "title": "Второе лето Стеллы",
+    "cover": "art/story-34.webp",
+    "locked": true,
+    "icon": "art/face-34.webp"
+  },
+  {
+    "id": "memorial-3",
+    "title": "Призма☆Звезда: Взрывное сияние",
+    "cover": "art/story-35.webp",
+    "locked": true,
+    "icon": "art/face-35.webp"
+  },
+  {
+    "id": "memorial-4",
+    "title": "Огонь ради мира!",
+    "cover": "art/story-36.webp",
+    "locked": true,
+    "icon": "art/face-36.webp"
+  },
+  {
+    "id": "memorial-5",
+    "title": "Маскарад насмешек и обмана",
+    "cover": "art/story-37.webp",
+    "locked": true,
+    "icon": "art/face-37.webp"
+  },
+  {
+    "id": "memorial-6",
+    "title": "Последний дракон Шэнь Си",
+    "cover": "art/story-38.webp",
+    "locked": true,
+    "icon": "art/face-38.webp"
+  }
+]

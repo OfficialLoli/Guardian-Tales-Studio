@@ -1,0 +1,8 @@
+{
+  "id": "opening",
+  "title": "Начальный экран",
+  "cover": "art/title.webp",
+  "video": "video/opening.mp4",
+  "locked": false,
+  "music": "music/title.ogg"
+}

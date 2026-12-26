@@ -1,0 +1,72 @@
+[
+  {
+    "id": "tapes-1",
+    "label": "Эпизод 1",
+    "title": "Одноактная пьеса 1",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-2",
+    "label": "Эпизод 2",
+    "title": "Одноактная пьеса 2",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-3",
+    "label": "Эпизод 3",
+    "title": "Одноактная пьеса 3",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-4",
+    "label": "Эпизод 4",
+    "title": "Одноактная пьеса 4",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-5",
+    "label": "Эпизод 5",
+    "title": "Одноактная пьеса 5",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-6",
+    "label": "Эпизод 6",
+    "title": "Одноактная пьеса 6",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-7",
+    "label": "Эпизод 7",
+    "title": "Одноактная пьеса 7",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-8",
+    "label": "Эпизод 8",
+    "title": "Одноактная пьеса 8",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-9",
+    "label": "Эпизод 9",
+    "title": "Одноактная пьеса 9",
+    "cover": "art/tapes.webp",
+    "locked": true
+  },
+  {
+    "id": "tapes-10",
+    "label": "Эпизод 10",
+    "title": "Одноактная пьеса 10",
+    "cover": "art/tapes.webp",
+    "locked": true
+  }
+]

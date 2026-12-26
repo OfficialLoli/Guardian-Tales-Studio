@@ -1,0 +1,228 @@
+{
+  "width": 1400,
+  "height": 1400,
+  "image": "maps/10.webp",
+  "nodes": [
+    {
+      "id": "nightmare_futurecastle_1",
+      "x": 523,
+      "y": 1109,
+      "label": "10-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/10-nightmare-1.svg"
+    },
+    {
+      "id": "nightmare_futurecastle_2",
+      "x": 310,
+      "y": 583,
+      "label": "10-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/10-nightmare-2.svg"
+    },
+    {
+      "id": "nightmare_futurecastle_3",
+      "x": 460,
+      "y": 293,
+      "label": "10-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/10-nightmare-3.svg"
+    },
+    {
+      "id": "nightmare_futurecastle_4",
+      "x": 950,
+      "y": 481,
+      "label": "10-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/10-nightmare-4.svg"
+    },
+    {
+      "id": "nightmare_futurecastle_5",
+      "x": 963,
+      "y": 766,
+      "label": "10-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/10-nightmare-5.svg"
+    },
+    {
+      "id": "nightmare_futurecastle_6",
+      "x": 646,
+      "y": 793,
+      "label": "10-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/10-nightmare-6.svg"
+    }
+  ],
+  "paths": [
+    [
+      [
+        523,
+        1109
+      ],
+      [
+        469,
+        1107
+      ],
+      [
+        425,
+        1107
+      ],
+      [
+        425,
+        595
+      ],
+      [
+        366,
+        595
+      ],
+      [
+        310,
+        583
+      ]
+    ],
+    [
+      [
+        310,
+        583
+      ],
+      [
+        314,
+        541
+      ],
+      [
+        314,
+        292
+      ],
+      [
+        400,
+        292
+      ],
+      [
+        460,
+        293
+      ]
+    ],
+    [
+      [
+        460,
+        293
+      ],
+      [
+        479,
+        339
+      ],
+      [
+        479,
+        426
+      ],
+      [
+        788,
+        426
+      ],
+      [
+        788,
+        486
+      ],
+      [
+        881,
+        486
+      ],
+      [
+        950,
+        481
+      ]
+    ],
+    [
+      [
+        950,
+        481
+      ],
+      [
+        992,
+        531
+      ],
+      [
+        992,
+        715
+      ],
+      [
+        963,
+        766
+      ]
+    ],
+    [
+      [
+        963,
+        766
+      ],
+      [
+        891,
+        760
+      ],
+      [
+        804,
+        760
+      ],
+      [
+        804,
+        799
+      ],
+      [
+        722,
+        799
+      ],
+      [
+        646,
+        793
+      ]
+    ]
+  ],
+  "showCaption": true
+}

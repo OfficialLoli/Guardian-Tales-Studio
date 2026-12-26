@@ -1,0 +1,16 @@
+{
+  "id": "comics",
+  "title": "Специальный Комикс Хевенхолда",
+  "kind": "episodes",
+  "layout": "list",
+  "cover": "art/comics.webp",
+  "music": "music/novel_01.ogg",
+  "groups": [
+    {
+      "title": "Специальный Комикс Хевенхолда",
+      "entries": {
+        "file": "lists/comics.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/19.webp",
+  "nodes": [
+    {
+      "id": "pixyworld_1",
+      "x": 292,
+      "y": 454,
+      "label": "19-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/19-normal-1.svg"
+    },
+    {
+      "id": "pixyworld_2",
+      "x": 723,
+      "y": 571,
+      "label": "19-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/19-normal-2.svg"
+    },
+    {
+      "id": "pixyworld_3",
+      "x": 815,
+      "y": 361,
+      "label": "19-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/19-normal-3.svg"
+    },
+    {
+      "id": "pixyworld_4",
+      "x": 1277,
+      "y": 546,
+      "label": "19-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/19-normal-4.svg"
+    },
+    {
+      "id": "pixyworld_5",
+      "x": 1123,
+      "y": 823,
+      "label": "19-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/19-normal-5.svg"
+    },
+    {
+      "id": "pixyworld_6",
+      "x": 939,
+      "y": 608,
+      "label": "19-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/19-normal-6.svg"
+    },
+    {
+      "id": "pw_sub_east",
+      "x": 1370,
+      "y": 392,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_19_1",
+      "x": 538,
+      "y": 762,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_19_2",
+      "x": 902,
+      "y": 115,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_19_3",
+      "x": 230,
+      "y": 639,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    },
+    {
+      "id": "substage_19_4",
+      "x": 1370,
+      "y": 885,
+      "label": "",
+      "type": "quest",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_quest_1.png"
+    }
+  ],
+  "paths": [
+    [
+      [
+        292,
+        454
+      ],
+      [
+        384,
+        454
+      ],
+      [
+        538,
+        454
+      ],
+      [
+        538,
+        571
+      ],
+      [
+        661,
+        571
+      ],
+      [
+        723,
+        571
+      ]
+    ],
+    [
+      [
+        723,
+        571
+      ],
+      [
+        723,
+        502
+      ],
+      [
+        723,
+        361
+      ],
+      [
+        815,
+        361
+      ]
+    ],
+    [
+      [
+        815,
+        361
+      ],
+      [
+        908,
+        361
+      ],
+      [
+        1093,
+        361
+      ],
+      [
+        1093,
+        546
+      ],
+      [
+        1216,
+        546
+      ],
+      [
+        1277,
+        546
+      ]
+    ],
+    [
+      [
+        1277,
+        546
+      ],
+      [
+        1277,
+        623
+      ],
+      [
+        1277,
+        700
+      ],
+      [
+        1123,
+        700
+      ],
+      [
+        1123,
+        823
+      ]
+    ],
+    [
+      [
+        1123,
+        823
+      ],
+      [
+        1016,
+        823
+      ],
+      [
+        1016,
+        608
+      ],
+      [
+        939,
+        608
+      ]
+    ],
+    [
+      [
+        292,
+        454
+      ],
+      [
+        153,
+        454
+      ],
+      [
+        153,
+        639
+      ],
+      [
+        230,
+        639
+      ]
+    ],
+    [
+      [
+        723,
+        571
+      ],
+      [
+        723,
+        679
+      ],
+      [
+        538,
+        679
+      ],
+      [
+        538,
+        762
+      ]
+    ],
+    [
+      [
+        815,
+        361
+      ],
+      [
+        815,
+        300
+      ],
+      [
+        815,
+        118
+      ],
+      [
+        902,
+        115
+      ]
+    ],
+    [
+      [
+        1277,
+        546
+      ],
+      [
+        1370,
+        546
+      ],
+      [
+        1370,
+        469
+      ],
+      [
+        1370,
+        392
+      ]
+    ],
+    [
+      [
+        1123,
+        823
+      ],
+      [
+        1185,
+        823
+      ],
+      [
+        1370,
+        823
+      ],
+      [
+        1370,
+        885
+      ]
+    ]
+  ],
+  "decoration": "markers/scape-19.svg",
+  "showCaption": true
+}

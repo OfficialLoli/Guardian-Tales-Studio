@@ -1,0 +1,220 @@
+{
+  "width": 1400,
+  "height": 1400,
+  "image": "maps/3.webp",
+  "nodes": [
+    {
+      "id": "nightmare_snowmountain_1",
+      "x": 523,
+      "y": 1108,
+      "label": "8-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/8-nightmare-1.svg"
+    },
+    {
+      "id": "nightmare_snowmountain_2",
+      "x": 683,
+      "y": 928,
+      "label": "8-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/8-nightmare-2.svg"
+    },
+    {
+      "id": "nightmare_snowmountain_3",
+      "x": 841,
+      "y": 804,
+      "label": "8-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/8-nightmare-3.svg"
+    },
+    {
+      "id": "nightmare_snowmountain_4",
+      "x": 682,
+      "y": 687,
+      "label": "8-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/8-nightmare-4.svg"
+    },
+    {
+      "id": "nightmare_snowmountain_5",
+      "x": 869,
+      "y": 531,
+      "label": "8-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/8-nightmare-5.svg"
+    },
+    {
+      "id": "nightmare_snowmountain_6",
+      "x": 670,
+      "y": 401,
+      "label": "8-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/8-nightmare-6.svg"
+    }
+  ],
+  "paths": [
+    [
+      [
+        523,
+        1108
+      ],
+      [
+        550,
+        1063
+      ],
+      [
+        550,
+        1020
+      ],
+      [
+        676,
+        1020
+      ],
+      [
+        676,
+        966
+      ],
+      [
+        683,
+        928
+      ]
+    ],
+    [
+      [
+        683,
+        928
+      ],
+      [
+        693,
+        889
+      ],
+      [
+        693,
+        804
+      ],
+      [
+        790,
+        804
+      ],
+      [
+        841,
+        804
+      ]
+    ],
+    [
+      [
+        841,
+        804
+      ],
+      [
+        844,
+        766
+      ],
+      [
+        844,
+        686
+      ],
+      [
+        741,
+        686
+      ],
+      [
+        682,
+        687
+      ]
+    ],
+    [
+      [
+        682,
+        687
+      ],
+      [
+        688,
+        648
+      ],
+      [
+        688,
+        546
+      ],
+      [
+        818,
+        546
+      ],
+      [
+        869,
+        531
+      ]
+    ],
+    [
+      [
+        869,
+        531
+      ],
+      [
+        860,
+        492
+      ],
+      [
+        860,
+        404
+      ],
+      [
+        721,
+        404
+      ],
+      [
+        670,
+        401
+      ]
+    ]
+  ],
+  "showCaption": true
+}

@@ -1,0 +1,550 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/14.webp",
+  "nodes": [
+    {
+      "id": "demonshire_1_1",
+      "x": 800,
+      "y": 538,
+      "layer": 0,
+      "label": "14-1",
+      "type": "main",
+      "title": "Демоншир Плаза",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [
+        {
+          "title": "Подземный город, Демоншир",
+          "main": true
+        },
+        "Мужчина с маской волка",
+        "Получите лучшую фигурку!"
+      ],
+      "rewards": [],
+      "areas": [
+        {
+          "title": "Окрестности Плаза"
+        },
+        {
+          "title": "Внутри резиденции губернатора"
+        }
+      ],
+      "description": "",
+      "icon": "markers/14-normal-1.svg"
+    },
+    {
+      "id": "demonshire_1_2",
+      "x": 1112,
+      "y": 538,
+      "layer": 0,
+      "label": "14-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-2.svg"
+    },
+    {
+      "id": "passage_14_1",
+      "x": 1112,
+      "y": 226,
+      "layer": 0,
+      "label": "14-3",
+      "type": "battle",
+      "title": "Подземный водный путь 1",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "description": "",
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "demonshire_1_3",
+      "x": 800,
+      "y": 226,
+      "layer": 0,
+      "label": "14-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-4.svg"
+    },
+    {
+      "id": "demonshire_2_1",
+      "x": 800,
+      "y": 538,
+      "layer": 1,
+      "label": "14-5",
+      "type": "main",
+      "title": "Демоншир Плаза",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [
+        {
+          "title": "Подземный город, Демоншир",
+          "main": true
+        },
+        "Мужчина с маской волка",
+        "Получите лучшую фигурку!"
+      ],
+      "rewards": [],
+      "areas": [
+        {
+          "title": "Окрестности Плаза"
+        },
+        {
+          "title": "Внутри резиденции губернатора"
+        }
+      ],
+      "description": "",
+      "icon": "markers/14-normal-5.svg"
+    },
+    {
+      "id": "demonshire_2_4",
+      "x": 488,
+      "y": 538,
+      "layer": 1,
+      "label": "14-6",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-6.svg"
+    },
+    {
+      "id": "passage_14_2",
+      "x": 488,
+      "y": 226,
+      "layer": 1,
+      "label": "14-7",
+      "type": "battle",
+      "title": "Подземный водный путь 2",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "description": "",
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "demonshire_2_3",
+      "x": 800,
+      "y": 226,
+      "layer": 1,
+      "label": "14-8",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-8.svg"
+    },
+    {
+      "id": "demonshire_3_1",
+      "x": 800,
+      "y": 538,
+      "layer": 2,
+      "label": "14-9",
+      "type": "main",
+      "title": "Демоншир Плаза",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [
+        {
+          "title": "Подземный город, Демоншир",
+          "main": true
+        },
+        "Мужчина с маской волка",
+        "Получите лучшую фигурку!"
+      ],
+      "rewards": [],
+      "areas": [
+        {
+          "title": "Окрестности Плаза"
+        },
+        {
+          "title": "Внутри резиденции губернатора"
+        }
+      ],
+      "description": "",
+      "icon": "markers/14-normal-9.svg"
+    },
+    {
+      "id": "passage_14_3",
+      "x": 800,
+      "y": 850,
+      "layer": 2,
+      "label": "14-10",
+      "type": "battle",
+      "title": "Подземный водный путь 3",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "description": "",
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "demonshire_3_5",
+      "x": 488,
+      "y": 850,
+      "layer": 2,
+      "label": "14-11",
+      "type": "main",
+      "title": "Лаборатория искусственного солнца",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [
+        {
+          "title": "Подземный город, Демоншир",
+          "main": true
+        }
+      ],
+      "rewards": [],
+      "areas": [],
+      "description": "",
+      "icon": "markers/14-normal-11.svg"
+    },
+    {
+      "id": "demonshire_3_3",
+      "x": 800,
+      "y": 226,
+      "layer": 2,
+      "label": "14-12",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-12.svg"
+    },
+    {
+      "id": "demonshire_4_1",
+      "x": 800,
+      "y": 538,
+      "layer": 3,
+      "label": "14-13",
+      "type": "main",
+      "title": "Демоншир Плаза",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [
+        {
+          "title": "Подземный город, Демоншир",
+          "main": true
+        },
+        "Мужчина с маской волка",
+        "Получите лучшую фигурку!"
+      ],
+      "rewards": [],
+      "areas": [
+        {
+          "title": "Окрестности Плаза"
+        },
+        {
+          "title": "Внутри резиденции губернатора"
+        }
+      ],
+      "description": "",
+      "icon": "markers/14-normal-13.svg"
+    },
+    {
+      "id": "demonshire_4_2",
+      "x": 1112,
+      "y": 538,
+      "layer": 3,
+      "label": "14-14",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-14.svg"
+    },
+    {
+      "id": "demonshire_4_4",
+      "x": 488,
+      "y": 538,
+      "layer": 3,
+      "label": "14-15",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-15.svg"
+    },
+    {
+      "id": "demonshire_4_5",
+      "x": 488,
+      "y": 850,
+      "layer": 3,
+      "label": "14-16",
+      "type": "main",
+      "title": "Лаборатория искусственного солнца",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [
+        {
+          "title": "Подземный город, Демоншир",
+          "main": true
+        }
+      ],
+      "rewards": [],
+      "areas": [],
+      "description": "",
+      "icon": "markers/14-normal-16.svg"
+    },
+    {
+      "id": "demonshire_4_3",
+      "x": 800,
+      "y": 226,
+      "layer": 3,
+      "label": "14-17",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": 88,
+      "monsterLevel": 81,
+      "element": "Базовый",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/14-normal-17.svg"
+    }
+  ],
+  "paths": [
+    {
+      "layer": 0,
+      "points": [
+        [
+          800,
+          538
+        ],
+        [
+          1112,
+          538
+        ]
+      ]
+    },
+    {
+      "layer": 0,
+      "points": [
+        [
+          1112,
+          538
+        ],
+        [
+          1112,
+          226
+        ]
+      ]
+    },
+    {
+      "layer": 0,
+      "points": [
+        [
+          1112,
+          226
+        ],
+        [
+          800,
+          226
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "points": [
+        [
+          800,
+          538
+        ],
+        [
+          488,
+          538
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "points": [
+        [
+          488,
+          538
+        ],
+        [
+          488,
+          226
+        ]
+      ]
+    },
+    {
+      "layer": 1,
+      "points": [
+        [
+          488,
+          226
+        ],
+        [
+          800,
+          226
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          800,
+          538
+        ],
+        [
+          800,
+          850
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          800,
+          850
+        ],
+        [
+          488,
+          850
+        ]
+      ]
+    },
+    {
+      "layer": 2,
+      "points": [
+        [
+          488,
+          850
+        ],
+        [
+          800,
+          226
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "points": [
+        [
+          800,
+          538
+        ],
+        [
+          1112,
+          538
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "points": [
+        [
+          800,
+          538
+        ],
+        [
+          488,
+          538
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "points": [
+        [
+          800,
+          538
+        ],
+        [
+          488,
+          850
+        ]
+      ]
+    },
+    {
+      "layer": 3,
+      "points": [
+        [
+          800,
+          538
+        ],
+        [
+          800,
+          226
+        ]
+      ]
+    }
+  ],
+  "layers": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "initial": 1,
+  "showCaption": true
+}

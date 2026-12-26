@@ -1,0 +1,15 @@
+{
+  "id": "tetis",
+  "title": "Сказание о герое Тетисе",
+  "kind": "episodes",
+  "cover": "art/tetis-3.webp",
+  "music": "music/chess_lobby_03.ogg",
+  "groups": [
+    {
+      "title": "Сезон Сказания о герое Тетиса",
+      "entries": {
+        "file": "lists/tetis.json"
+      }
+    }
+  ]
+}

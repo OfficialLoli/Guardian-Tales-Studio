@@ -1,0 +1,298 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "image": "maps/13.webp",
+  "nodes": [
+    {
+      "id": "lilithtower_1_1",
+      "x": 800,
+      "y": 885,
+      "label": "13-1",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-normal-1.svg"
+    },
+    {
+      "id": "lilithtower_1_2",
+      "x": 800,
+      "y": 689,
+      "label": "13-2",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-normal-2.svg"
+    },
+    {
+      "id": "lilithtower_1_3",
+      "x": 800,
+      "y": 497,
+      "label": "13-3",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-normal-3.svg"
+    },
+    {
+      "id": "lilithtower_1_4",
+      "x": 800,
+      "y": 301,
+      "label": "13-4",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-normal-4.svg"
+    },
+    {
+      "id": "lilithtower_1_5",
+      "x": 800,
+      "y": 115,
+      "label": "13-5",
+      "type": "main",
+      "title": "",
+      "stars": 3,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "markers/13-normal-5.svg"
+    },
+    {
+      "id": "passage_13_1",
+      "x": 800,
+      "y": 773,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_13_2",
+      "x": 800,
+      "y": 593,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_13_3",
+      "x": 800,
+      "y": 386,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    },
+    {
+      "id": "passage_13_4",
+      "x": 800,
+      "y": 216,
+      "label": "",
+      "type": "battle",
+      "title": "",
+      "stars": 1,
+      "level": null,
+      "monsterLevel": null,
+      "element": "",
+      "quests": [],
+      "rewards": [],
+      "areas": [],
+      "icon": "pins/sub_battle_1.png"
+    }
+  ],
+  "paths": [
+    [
+      [
+        800,
+        885
+      ],
+      [
+        829,
+        839
+      ],
+      [
+        829,
+        773
+      ],
+      [
+        800,
+        773
+      ]
+    ],
+    [
+      [
+        800,
+        689
+      ],
+      [
+        829,
+        638
+      ],
+      [
+        829,
+        593
+      ],
+      [
+        800,
+        593
+      ]
+    ],
+    [
+      [
+        800,
+        497
+      ],
+      [
+        829,
+        433
+      ],
+      [
+        829,
+        386
+      ],
+      [
+        800,
+        386
+      ]
+    ],
+    [
+      [
+        800,
+        301
+      ],
+      [
+        829,
+        261
+      ],
+      [
+        829,
+        216
+      ],
+      [
+        800,
+        216
+      ]
+    ],
+    [
+      [
+        800,
+        773
+      ],
+      [
+        771,
+        749
+      ],
+      [
+        771,
+        689
+      ],
+      [
+        800,
+        689
+      ]
+    ],
+    [
+      [
+        800,
+        593
+      ],
+      [
+        771,
+        568
+      ],
+      [
+        771,
+        497
+      ],
+      [
+        800,
+        497
+      ]
+    ],
+    [
+      [
+        800,
+        386
+      ],
+      [
+        771,
+        359
+      ],
+      [
+        771,
+        301
+      ],
+      [
+        800,
+        301
+      ]
+    ],
+    [
+      [
+        800,
+        216
+      ],
+      [
+        771,
+        191
+      ],
+      [
+        771,
+        115
+      ],
+      [
+        800,
+        115
+      ]
+    ]
+  ],
+  "showCaption": true
+}

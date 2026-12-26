@@ -1,0 +1,72 @@
+[
+  {
+    "id": "novel-1",
+    "label": "Эпизод 1",
+    "title": "Обещание",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-2",
+    "label": "Эпизод 2",
+    "title": "Две луны",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-3",
+    "label": "Эпизод 3",
+    "title": "Сказки с горы шен",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-4",
+    "label": "Эпизод 4",
+    "title": "Игра в прятки",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-5",
+    "label": "Эпизод 5",
+    "title": "История Ёкай кота Тетиса",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-6",
+    "label": "Эпизод 6",
+    "title": "День мертвых",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-7",
+    "label": "Эпизод 7",
+    "title": "История далекого моря",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-8",
+    "label": "Эпизод 8",
+    "title": "Небесная дева и Мудрец из пруда",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-9",
+    "label": "Эпизод 9",
+    "title": "Погоня за необычным присутствием",
+    "cover": "art/novel.webp",
+    "locked": true
+  },
+  {
+    "id": "novel-10",
+    "label": "Эпизод 10",
+    "title": "Следы памяти",
+    "cover": "art/novel.webp",
+    "locked": true
+  }
+]

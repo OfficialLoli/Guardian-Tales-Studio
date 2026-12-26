@@ -1,0 +1,30 @@
+[
+  {
+    "id": "visitor-1",
+    "label": "Эпизод 1",
+    "title": "Начало весны",
+    "cover": "art/visitor.webp",
+    "locked": true
+  },
+  {
+    "id": "visitor-2",
+    "label": "Эпизод 2",
+    "title": "Милый Хаос",
+    "cover": "art/visitor.webp",
+    "locked": true
+  },
+  {
+    "id": "visitor-3",
+    "label": "Эпизод 3",
+    "title": "Разъединенные Сердца",
+    "cover": "art/visitor.webp",
+    "locked": true
+  },
+  {
+    "id": "visitor-4",
+    "label": "Эпизод 4",
+    "title": "Чудо Белого Дня",
+    "cover": "art/visitor.webp",
+    "locked": true
+  }
+]

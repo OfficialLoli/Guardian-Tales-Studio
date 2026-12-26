@@ -1,0 +1,16 @@
+{
+  "id": "novel",
+  "title": "Роман Хевенхолда",
+  "kind": "episodes",
+  "layout": "list",
+  "cover": "art/novel.webp",
+  "music": "music/novel_01.ogg",
+  "groups": [
+    {
+      "title": "Роман Хевенхолда",
+      "entries": {
+        "file": "lists/novel.json"
+      }
+    }
+  ]
+}
