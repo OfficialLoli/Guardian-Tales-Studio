@@ -150,10 +150,18 @@ window.projectFiles = (() => {
     if(!path)throw Error("Предмет не найден: "+id);
     const data=await json(path+file);
     if(root==="items" && path.startsWith("items/card/"))data.category??="card";
+    if(root==="items" && path.startsWith("items/game_icon/")){
+      data.category="game_icon";
+      data.icon ||= "icon.png";
+    }
     if(root==="items" && path.startsWith("items/unlisted/")){
-      data.listCategory="unlisted";
-      if(path.split("/").length===5)data.category??=path.split("/")[2];
-      if(!store.categories.some(c=>c.id===data.category && c.id!=="unlisted"))
+      // Подпапка служит для группировки, тип задаётся только в item.json.
+      data.category = String(data.category ?? "").trim();
+      data.icon ||= "icon.png";
+      // Показываем старые иконки в новом разделе без переноса файлов.
+      data.listCategory=data.category==="game_icon"?"game_icon":"unlisted";
+      if(data.category &&
+         !store.categories.some(c=>c.id===data.category && c.id!=="unlisted"))
         throw Error("Укажите исходную category в "+path+file);
     }
     if(root==="items" && path.startsWith("items/costume_wp/")){
@@ -245,6 +253,7 @@ window.projectFiles = (() => {
   }
   async function item(id){
     const it=await readItem(id);
+    if(it.listCategory==="unlisted" && !it.category)return saveItem(it);
     const deps=[categories()];
     if(it.model||it.attachment||it.pose||it.category.endsWith("_skin")||it.category==="costume_wp")deps.push(spine());
     if(it.attachment?.owner)deps.push(wearer(it.attachment.owner));

@@ -192,5 +192,12 @@
     "icon": "media/ui/unlisted.svg",
     "view": "detail",
     "emblem": 0
+  },
+  {
+    "id": "game_icon",
+    "name": "Иконки игры",
+    "icon": "media/ui/game_icon.webp",
+    "view": "detail",
+    "emblem": 0
   }
 ]

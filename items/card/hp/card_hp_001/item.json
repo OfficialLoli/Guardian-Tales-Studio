@@ -1,0 +1,15 @@
+{
+  "name": "Карточка рыцаря силовой тренировки",
+  "category": "card",
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "НР +10,0%"
+      ]
+    }
+  ]
+}

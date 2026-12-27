@@ -1155,7 +1155,7 @@ b {
   }
 }
 .hero-art.live-art {
-  mask-image: linear-gradient(to right, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 .identity .ability-card {
   width: 340px;
@@ -1819,4 +1819,42 @@ body:has(.gallery-page) #sound {
 #equipment button {
   margin: 16px auto 0;
   padding: 10px 28px;
+}
+
+/* Фон занимает всё окно. Масштаб карточек и камеры Spine остаётся общим. */
+@media (aspect-ratio > 6/5) {
+  body:has(> #app.landscape:is([data-page=home], [data-page=list], [data-page=items], [data-page=news])) {
+    background: linear-gradient(180deg, #384e85, #8193bd 65%, #b5c3de);
+    box-shadow: inset 0 12px 25px #18223f80;
+  }
+  #app.landscape:is([data-page=home], [data-page=list], [data-page=items], [data-page=news]) {
+    height: calc(100vh / var(--scale));
+    background: transparent;
+    box-shadow: none;
+  }
+  .home-cards {
+    top: calc(50% - 158px);
+  }
+  body:has(> #app:is([data-page=home], [data-page=list], [data-page=items], [data-page=news])) > #sound {
+    top: max(env(safe-area-inset-top), calc(8px * var(--scale)));
+  }
+
+  /* Продолжаем градиент профиля за границами сцены 1280 × 590. */
+  body:has(> #app.profile-page) {
+    background: linear-gradient(#24242f calc(50% - 295px * var(--scale)),
+      #2b2d42 calc(50% - 59px * var(--scale)),
+      #4a60c0 calc(50% + 295px * var(--scale)));
+  }
+}
+
+@media (aspect-ratio > 6/5) {
+  /* Оставляем интерфейс на месте, но даём Spine рисовать до краёв окна. */
+  #app.landscape.profile-page {
+    overflow: visible;
+    clip-path: inset(calc(50% - 50vh / var(--scale) - 1px) 0);
+  }
+  .profile-page > .hero-art.live-art {
+    height: calc(100vh / var(--scale) + 4px);
+    top: calc(50% - 50vh / var(--scale) - 2px);
+  }
 }

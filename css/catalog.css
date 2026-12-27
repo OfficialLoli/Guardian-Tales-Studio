@@ -970,6 +970,7 @@ select {
 .summary10 h2{margin-top:.35em}
 .display10,.stage10{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:0}
 .display10 img{width:33%;height:24%;object-fit:contain;object-position:center bottom;image-rendering:pixelated}
+#equipment:has(.summary10 .tile.game_icon) .display10 > img:first-child{width:66%;height:48%}
 .display10 img+img{width:40%;height:auto;margin-top:-3%}
 #equipment.gem10{width:min(90vw,65vh)}
 #equipment.cost10{height:71vh;width:min(94vw,108vh)}
@@ -1202,3 +1203,14 @@ select {
  .comic-row{font-size:14px;padding:6px;gap:5px}
 }
 .comic-icon{overflow:hidden}.comic-icon>svg{display:block;width:100%;height:100%;min-width:0;min-height:0}
+
+@media (max-aspect-ratio:6/5) {
+  /* Удваиваем доступную высоту за вычетом одного заголовка. */
+  #equipment.pair10:has(.summary10 .tile.game_icon) article:first-of-type {
+    flex-basis:calc(60% - 2.55em);
+  }
+  #equipment.pair10:has(.summary10 .tile.game_icon) .display10 > img:first-child {
+    width:min(80cqh, 96cqw);
+    height:69cqh;
+  }
+}

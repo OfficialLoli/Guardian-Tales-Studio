@@ -131,9 +131,13 @@ window.GTStage = (() => {
     const cam = gallery
       ? galleryFrame(portrait.rig,portrait.config.galleryCamera)
       : portrait.config.profileCamera ?? {scale:.29,x:.49,y:.2};
-    const scale = gallery ? h / cam.height : (h / 590) * cam.scale;
+    // Дополнительная высота холста расширяет обзор вокруг исходного кадра.
+    const wideProfile = !gallery && view.classList.contains("hero-art") &&
+      matchMedia("(aspect-ratio > 6/5)").matches;
+    const frameHeight = wideProfile ? w * 590 / 570 : h;
+    const scale = gallery ? h / cam.height : (frameHeight / 590) * cam.scale;
     portrait.rig.scale.set(scale, -scale);
-    portrait.rig.position.set(w * cam.x, h * cam.y);
+    portrait.rig.position.set(w * cam.x, (h - frameHeight) / 2 + frameHeight * cam.y);
   }
   const observer = new ResizeObserver(fit);
 

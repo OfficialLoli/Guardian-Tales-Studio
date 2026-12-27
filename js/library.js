@@ -68,13 +68,16 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     }) +
     "%";
   const source = (it) => it.path + it.icon;
+  const listOnly = it => it.listCategory==="unlisted" && !it.category;
+  const staticTile = (it, html) =>
+    `<span role="img" aria-label="${esc(it.name || it.id)}" title="${esc(it.name || it.id)}">${html}</span>`;
   function tile(it, level = it.grade || "", split=false, inGrid=false) {
-    const limited=inGrid && it.limited_item===true && ["card","hero_skin","costume_wp"].includes(it.category);
+    const limited=inGrid && it.limited_item===true && ["card","game_icon","hero_skin","costume_wp"].includes(it.category);
     
     const rank = Number(it.rank) || 0;
     const r = it.rarity ?? rank;
     const stars = ["grey","grey","blue","brown","yellow","green","green"][r];
-    return `<span class="tile ${limited?"limited-item":""} r${r} ${split?"engraved":""} ${it.category} ${it.special?"special10":""}"><img class="sprite" style="--size:${Number(it.scale)||65}%" loading="lazy" src="${esc(source(it))}" alt="">${level ? "<small>" + level + "</small>" : ""}${flags(it,split)}<i>${(`<img src="media/ui/${r>=5?"ic_rank_star_green_00":"gacha_rank_star_"+stars}.png" alt="">`).repeat(rank)}</i></span>`;
+    return `<span class="tile ${limited?"limited-item":""} r${r} ${split?"engraved":""} ${it.category==="game_icon"?"game_icon card":it.category} ${it.special?"special10":""}"><img class="sprite" style="--size:${Number(it.scale)||65}%" loading="lazy" src="${esc(source(it))}" alt="">${level ? "<small>" + level + "</small>" : ""}${flags(it,split)}<i>${(`<img src="media/ui/${r>=5?"ic_rank_star_green_00":"gacha_rank_star_"+stars}.png" alt="">`).repeat(rank)}</i></span>`;
   }
   function flags(it={book:true,exclusive:true},split=false) {
     const marks=[];
@@ -84,6 +87,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     return '<span class="flags">'+marks.map(m=>`<img src="media/ui/ic_slot_${m}.png" alt="">`).join("")+'</span>';
   }
   function card(it, level, inGrid=false) {
+    if(listOnly(it))return staticTile(it,tile(it,level,false,inGrid));
     return button(
       tile(it, level, false, inGrid),
       "inspect:" + it.id,
@@ -107,6 +111,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     const it=byId.get(part.ref);
     if(it && ["hero_skin","portrait_skin"].includes(it.category))return card({...it,book:true},s.level);
     const pic=`<span class="tile framed"><img loading="lazy" src="${esc(s.path+part.icon)}" alt=""></span>`;
+    if(it && listOnly(it))return staticTile(it,pic);
     return it ? button(pic,"inspect:"+it.id,"item-btn",`aria-label="${esc(it.name)}"`) : button(pic,"part:"+s.id+":"+s.items.indexOf(part),"item-btn",'aria-label="Увеличить изображение"');
   }
   const filters={"":"Все коллекции",gear:"Коллекция экипировки",skins:"Коллекция костюмов",ATK:"АТК бонус коллекции",ЗАЩ:"ЗАЩ бонус коллекции",HP:"HP бонус коллекции"};
@@ -203,7 +208,7 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   }
   function special10(it,idx=0){
     const c=it.category,name=esc(it.name);
-    const category=id=>esc(categories.find(x=>x.id===id)?.name||"");
+    const category=id=>id==="game_icon"?"Иконка игры":esc(categories.find(x=>x.id===id)?.name||"");
     const ornament='<span class="costume-pattern42" aria-hidden="true"></span>';
     const pic=f=>`<img src="${esc(it.path+f)}" alt="">`;
     if(skinType(c)){
@@ -424,12 +429,13 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     state.category ??= categories[0].id;
     const cat = categories.find((c) => c.id === state.category),
       list = items.filter((i) => (i.listCategory??i.category) === cat.id),
+      noRank = cat.id==="unlisted" || cat.id==="game_icon",
       filterBar = itemFilter(cat.id,list),
       n = list.filter((i) => i.owned !== false).length;
     const [body, side] = state.collection
       ? collection()
       : [
-          `<div class="summary8">${cat.id==="unlisted"?"":button("?","rank-help","help rank10")}${badge37(cat)}<div><h2>${esc(cat.name)} <small>${n}/${list.length}</small></h2><span>${esc(cat.bonus || "")}</span>${cat.id==="unlisted"?"":`<div class="progress9">Ур. ${cat.level ?? 100}　${cat.grade || "Космос"}<b>${cat.percent ?? 100}%</b><progress value="${cat.percent ?? 100}" max="100"></progress></div>`}</div></div><div class="libscroll item-grid">${grid()}</div>${filterBar}`,
+          `<div class="summary8">${noRank?"":button("?","rank-help","help rank10")}${badge37(cat)}<div><h2>${esc(cat.name)} <small>${n}/${list.length}</small></h2><span>${esc(cat.bonus || "")}</span>${noRank?"":`<div class="progress9">Ур. ${cat.level ?? 100}　${cat.grade || "Космос"}<b>${cat.percent ?? 100}%</b><progress value="${cat.percent ?? 100}" max="100"></progress></div>`}</div></div><div class="libscroll item-grid">${grid()}</div>${filterBar}`,
           `<aside class="libscroll category8 category-list37">${categories.map((c) => button(`<img src="${esc(categoryIcon(c))}" alt=""><span>${esc(c.name)}</span>`, "category:" + c.id, cat === c ? "on" : "")).join("")}</aside>`,
         ];
     return (
@@ -543,10 +549,11 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
   async function inspect(id, profile = null, skin = null, heroId = null, tab = null) {
     const token = ++revision;
     let it=byId.get(id);
-    if(!it)return;
+    if(!it || listOnly(it))return;
     try{const fresh=await projectFiles.item(id);
       if(token!==revision)return;
 
+      if(listOnly(fresh))return;
       it=fresh;
     }catch(error){
       if(token!==revision)return;

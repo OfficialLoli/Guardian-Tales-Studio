@@ -83,3 +83,39 @@ if config.get("source") != "local":
             print("News folders:", len(folders))
     except (OSError,ValueError,TypeError,KeyError) as error:
         print("Keeping previous news folders:", error)
+
+# Enable caching in the Pages artifact only. Keep the editable site live.
+import hashlib
+from urllib.parse import quote
+
+# Keep the worker in js/ in Git, but serve it at the project root for full scope.
+(out / "js" / "sw.js").replace(out / "sw.js")
+entry = out / "index.html"
+html = entry.read_text(encoding="utf-8")
+tag = '<script defer src="js/start.js"'
+if tag not in html or not (out / "sw.js").is_file():
+    sys.exit("Missing GTStudio cache entry point")
+entry.write_text(html.replace(tag, '<script defer data-cache src="js/start.js"', 1), encoding="utf-8")
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+versions = {}
+for path in sorted(out.rglob("*")):
+    if not path.is_file():
+        continue
+    name = path.relative_to(out).as_posix()
+    if name in {"sw.js", "cache-manifest.json", "cache-version.json"}:
+        continue
+    if path.suffix.lower() in {".mp4", ".webm", ".mov", ".zip", ".rar", ".7z"} or path.stat().st_size > 32*1024*1024:
+        continue
+    versions[quote(name, safe="/-._~")] = digest(path)
+
+manifest = out / "cache-manifest.json"
+manifest.write_text(json.dumps(versions, separators=(",", ":")), encoding="utf-8")
+(out / "cache-version.json").write_text(json.dumps(digest(manifest)), encoding="utf-8")
+print("GTStudio cache entries:", len(versions))

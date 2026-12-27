@@ -19,7 +19,25 @@ if (window === window.top || window.name !== "studio-display") {
   };
   window.addEventListener("resize", fit);
   fit();
-  document.body.replaceChildren(frame);
+  const show = () => document.body.replaceChildren(frame);
+  // Только опубликованная сборка. Сбой регистрации не должен мешать входу.
+  function startPublished() {
+    const sw = navigator.serviceWorker;
+    const ready = sw.register("./sw.js", {updateViaCache:"none"})
+      .then(() => sw.ready);
+    if (sw.controller) {
+      ready.catch(() => {});
+      show();
+    } else {
+      Promise.race([ready, new Promise(resolve => setTimeout(resolve, 1800))])
+        .then(show, show);
+    }
+  }
+  try {
+    if (document.currentScript?.hasAttribute("data-cache") && "serviceWorker" in navigator)
+      startPublished();
+    else show();
+  } catch { show(); }
 } else {
 // Запускаем загрузку музыки до остальных ресурсов.
 window.musicRequest = fetch("media/music.ogg", { priority: "high" })

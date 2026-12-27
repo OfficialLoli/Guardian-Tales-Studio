@@ -1,0 +1,15 @@
+{
+  "name": "Карточка Празднуем с Рыцарем Принцессы",
+  "category": "card",
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "ЗАЩ +7,0%"
+      ]
+    }
+  ]
+}

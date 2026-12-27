@@ -1,0 +1,11 @@
+{
+  "name": "2-ая иконка игры",
+  "icon": "icon.png",
+  "category": "game_icon",
+  "priority": 1,
+  "owned": true,
+  "exclusive": false,
+  "scale": 64,
+  "book": true,
+  "collab": false
+}

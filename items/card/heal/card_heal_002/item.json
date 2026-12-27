@@ -1,0 +1,15 @@
+{
+  "name": "Карточка Несокрушимого Рыцаря",
+  "category": "card",
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "Лечение +10,0%"
+      ]
+    }
+  ]
+}

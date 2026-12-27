@@ -1,0 +1,11 @@
+{
+  "name": "10-ая иконка игры",
+  "icon": "icon.png",
+  "category": "game_icon",
+  "priority": 9,
+  "owned": true,
+  "exclusive": false,
+  "scale": 64,
+  "book": true,
+  "collab": false
+}

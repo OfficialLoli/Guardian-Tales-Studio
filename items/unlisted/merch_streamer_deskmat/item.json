@@ -1,0 +1,11 @@
+{
+  "name": "Игровой коврик",
+  "category": "merch",
+  "icon": "icon.png",
+  "owned": true,
+  "exclusive": false,
+  "priority": 78,
+  "scale": 64,
+  "book": true,
+  "collab": false
+}

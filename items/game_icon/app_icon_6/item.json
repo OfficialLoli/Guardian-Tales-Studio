@@ -1,0 +1,11 @@
+{
+  "name": "6-ая иконка игры",
+  "icon": "icon.png",
+  "category": "game_icon",
+  "priority": 5,
+  "owned": true,
+  "exclusive": false,
+  "scale": 64,
+  "book": true,
+  "collab": false
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Карта безымянной знатной дамы",
+  "category": "card",
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "АТК +7,0%"
+      ]
+    }
+  ]
+}

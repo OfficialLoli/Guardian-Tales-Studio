@@ -1,0 +1,15 @@
+{
+  "name": "Карточка ученицы бегуньи",
+  "category": "card",
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "HP Восст +1,0% при убийстве врага"
+      ]
+    }
+  ]
+}

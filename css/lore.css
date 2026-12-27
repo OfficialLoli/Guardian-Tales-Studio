@@ -53,7 +53,7 @@
 .lr-video video {width:100%;height:100%;display:block}
 #rotate-view {position:fixed;display:grid;place-items:center;z-index:1200;color:white;width:42px;height:42px;background:#1a305044;border:0;border-radius:50%;filter:drop-shadow(0 1px 3px #142448)}
 html[data-lore-lock] #rotate-view {display:none}
-#app.landscape[data-page=lore] {position:absolute;inset:50% auto auto 50%;width:1280px;height:590px;transform:translate(-50%,-50%) scale(var(--scale));padding:0;overflow:hidden}
+#app.landscape[data-page=lore] {position:absolute;inset:50% auto auto 50%;width:calc(100vw / var(--scale));height:calc(100vh / var(--scale));transform:translate(-50%,-50%) scale(var(--scale));padding:0;overflow:hidden}
 #app[data-page=lore] .top {position:absolute;left:64px;right:80px;top:10px;pointer-events:none;background:none;text-shadow:0 2px 6px #000}
 #app[data-page=lore] .back {pointer-events:auto}
 .lr-cards:has(.lr-card:nth-child(7)){grid-template-rows:repeat(3,minmax(170px,1fr));overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ccdcff #162541}
@@ -244,3 +244,19 @@ dialog.hf #sound{top:2px;right:10px}
 .w15 .lr-pan polyline,.w16 .lr-pan polyline{stroke:#fff1bf;stroke-width:5;stroke-dasharray:2 13;filter:drop-shadow(0 0 5px #ffd86a)}
 
 @keyframes lr-route{to{stroke-dashoffset:-36}}
+
+/* Сохраняем ширину книги на сверхшироких экранах. */
+.lr-book {max-width:980px;margin-inline:auto}
+.lr-card img[src$="/expedition.webp"] {object-position:50% 36%}
+.lr-card img[src$="/orbit.webp"] {object-position:50% 9%}
+
+/* Видеоплеер работает без масштабирования основной сцены. */
+body:has(> #app[data-page=lore]) > #sound {
+  top:max(env(safe-area-inset-top),calc(29.5px * var(--scale) - 21px),5px);
+}
+body:has(> #app[data-page=lore] .lr-video) {--video-controls-top:max(env(safe-area-inset-top),calc(50vh - 287px * var(--scale)),5px)}
+body:has(> #app[data-page=lore] .lr-video) > #sound,
+#app[data-page=lore]:has(.lr-video) .top {
+  top:var(--video-controls-top);
+  height:42px;
+}

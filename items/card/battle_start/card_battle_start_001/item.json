@@ -1,0 +1,15 @@
+{
+  "name": "Карта бегуньи лавовой лодки",
+  "category": "card",
+  "owned": true,
+  "icon": "icon.png",
+  "scale": 64,
+  "levels": [],
+  "sections": [
+    {
+      "lines": [
+        "Щит увелич +4,0% в начале битвы"
+      ]
+    }
+  ]
+}
