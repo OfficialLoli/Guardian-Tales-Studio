@@ -258,13 +258,8 @@ dialog.hf #sound{top:2px;right:10px}
 .lr-card img[src$="/expedition.webp"] {object-position:50% 36%}
 .lr-card img[src$="/orbit.webp"] {object-position:50% 9%}
 
-/* Видеоплеер работает без масштабирования основной сцены. */
-body:has(> #app[data-page=lore]) > #sound {
-  top:max(env(safe-area-inset-top),calc(29.5px * var(--scale) - 21px),5px);
-}
-body:has(> #app[data-page=lore] .lr-video) {--video-controls-top:max(env(safe-area-inset-top),calc(50vh - 287px * var(--scale)),5px)}
-body:has(> #app[data-page=lore] .lr-video) > #sound,
+/* Звук остаётся на месте и во время просмотра видео. */
 #app[data-page=lore]:has(.lr-video) .top {
-  top:var(--video-controls-top);
-  height:42px;
+  top:var(--studio-top);
+  height:var(--studio-height);
 }

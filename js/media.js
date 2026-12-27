@@ -91,6 +91,14 @@
     align();
   });
   observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
+  // При смене уровня содержимое открытого окна создаётся заново.
+  const equipment=document.getElementById("equipment");
+  new MutationObserver(()=>{
+    if(equipment.open && open.at(-1)===equipment && toggle.parentNode!==equipment){
+      equipment.append(toggle,rotate);
+      align();
+    }
+  }).observe(equipment,{childList:true});
   window.mixVoice = (voice) => {
     for (const name of ["playing", "pause", "ended", "error"])
       voice.addEventListener(name,()=>music.volume=voice.paused||voice.ended||voice.error?.code ? .18 : .045);

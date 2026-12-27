@@ -813,16 +813,23 @@ b {
   position: relative;
   background: #000;
 }
+/* Галерея сохраняет сетку, шапка наследует геометрию профиля. */
 .gallery-header {
-  height: 8%;
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  gap: 8px;
-  color: #f1f3f9;
-  font-size: clamp(12px, 2vh, 18px);
-  z-index: 2;
-  flex: none;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+  height:39px;
+  font-size:18px;
+  text-shadow:0 2px 3px #162136;
+  z-index:2;
+}
+.gallery-header .back {flex:none}
+.gallery-header b {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .gallery-art {
   position: relative;
@@ -1086,9 +1093,6 @@ b {
 .gallery-art {
   background: transparent;
 }
-.gallery-header {
-  padding: 0 4%;
-}
 .gallery-actions button {
   min-height: 36px;
 }
@@ -1114,9 +1118,9 @@ b {
     gap: 0 2%;
   }
   .gallery-header {
-    grid-column: 1/-1;
-    height: auto;
-    padding: 0;
+    grid-column:1/-1;
+    align-self:start;
+    justify-self:center;
   }
   .gallery-art {
     grid-row: 2/4;
@@ -1379,8 +1383,8 @@ button:active {
 }
 #sound {
   position: fixed;
-  top: max(env(safe-area-inset-top), calc(50% - 287px * var(--scale)));
-  right: max(8px, calc(50% - 568px * var(--scale)));
+  top:var(--studio-top);
+  right:var(--studio-right);
   width: 42px;
   height: 42px;
   display: grid;
@@ -1388,10 +1392,6 @@ button:active {
   z-index: 20;
   color: white;
   filter: drop-shadow(0 1px 3px #142448);
-}
-body:has(.gallery-page) #sound {
-  top: 1vh;
-  right: 3%;
 }
 #sound[aria-pressed="true"] .off,
 #sound[aria-pressed="false"] .on {
@@ -1488,11 +1488,6 @@ body:has(.gallery-page) #sound {
   body {
     display: block;
     min-height: 100dvh;
-  }
-  #sound,
-  body:has(.gallery-page) #sound {
-    top: 5px;
-    right: 8px;
   }
   #app.landscape {
     position: relative;
@@ -1649,8 +1644,8 @@ body:has(.gallery-page) #sound {
     padding-bottom: 24px;
   }
   .gallery-header {
-    padding-right: 50px;
-    font-size: 13px;
+    margin-top:7px;
+    padding:0 118px 0 12px;
   }
 }
 .gt-element {
@@ -1835,26 +1830,123 @@ body:has(.gallery-page) #sound {
   .home-cards {
     top: calc(50% - 158px);
   }
-  body:has(> #app:is([data-page=home], [data-page=list], [data-page=items], [data-page=news])) > #sound {
-    top: max(env(safe-area-inset-top), calc(8px * var(--scale)));
+  /* Высота профиля совпадает с видимой областью. Камера Spine привязана к ширине. */
+  body:has(> #app.profile-page), #app.landscape.profile-page {
+    background: linear-gradient(#24242f, #2b2d42 40%, #4a60c0) !important;
   }
-
-  /* Продолжаем градиент профиля за границами сцены 1280 × 590. */
-  body:has(> #app.profile-page) {
-    background: linear-gradient(#24242f calc(50% - 295px * var(--scale)),
-      #2b2d42 calc(50% - 59px * var(--scale)),
-      #4a60c0 calc(50% + 295px * var(--scale)));
+  #app.landscape.profile-page {
+    height: calc(100vh / var(--scale));
+  }
+  .profile-page > .hero-art.live-art {
+    height: calc(100% + 4px);
+    top: -2px;
+  }
+  .gallery-header {
+    width:1120px;
+    top:calc(10px * var(--scale));
+    transform:scale(var(--scale));
+    transform-origin:top center;
+    padding-right:160px;
   }
 }
 
-@media (aspect-ratio > 6/5) {
-  /* Оставляем интерфейс на месте, но даём Spine рисовать до краёв окна. */
-  #app.landscape.profile-page {
-    overflow: visible;
-    clip-path: inset(calc(50% - 50vh / var(--scale) - 1px) 0);
+/* Скрываем только управление, воспроизведение музыки не меняем. */
+body:has(#equipment.large8[open]) :is(#sound, #rotate-view) {
+  display:none !important;
+}
+
+/* Крестик остаётся в центре правого края заголовка независимо от метрик шрифта. */
+#equipment.panel10 > form[method=dialog],
+#equipment.large8 > form[method=dialog] {
+  --bar: 2.79em;
+  position:absolute;
+  inset:0 0 auto auto;
+  font-size:inherit;
+  margin:0;
+  padding:0;
+  z-index:8;
+  width:max(40px,var(--bar));
+  height:var(--bar);
+}
+#equipment.large8 > form[method=dialog] {
+  --bar:clamp(44px, 7vh, 68px);
+  position:fixed;
+  top:env(safe-area-inset-top);
+  right:max(8px,env(safe-area-inset-right));
+}
+:is(#equipment.large8,#equipment.panel10,#guide) > form[method=dialog] > button {
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  font-size:0;
+  color:#fff;
+}
+:is(#equipment.large8,#equipment.panel10,#guide) > form[method=dialog] > button::before,
+:is(#equipment.large8,#equipment.panel10,#guide) > form[method=dialog] > button::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:clamp(12px,2.2vh,23px);
+  height:clamp(3px,.43vh,5px);
+  background:currentColor;
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+:is(#equipment.large8,#equipment.panel10,#guide) > form[method=dialog] > button::after {
+  transform:translate(-50%,-50%) rotate(-45deg);
+}
+@media (max-aspect-ratio:6/5) {
+  #equipment.panel10:is(.pair10,.cost10) > form[method=dialog] { --bar:2.55em }
+}
+
+/* В диалоге кнопки перемещаются в верхний слой, но остаются на тех же координатах. */
+body {
+  --studio-top: max(env(safe-area-inset-top), calc(8px * var(--scale)));
+  --studio-right: max(8px, calc(50% - 568px * var(--scale)));
+  --studio-height: 42px;
+}
+#equipment.panel10[open] > #sound, #guide[open] > #sound {
+  position:fixed !important;
+  inset:var(--studio-top) var(--studio-right) auto auto !important;
+  width:42px !important;
+  height:var(--studio-height) !important;
+  min-height:0;
+  padding:0;
+  margin:0;
+}
+#guide[open] > form[method=dialog] {position:relative}
+#guide[open] > form[method=dialog] > button {
+  position:absolute; inset:0 0 auto auto; width:45px; height:45px;
+}
+#guide[open] > #rotate-view {right:auto}
+@media (max-aspect-ratio:6/5) {
+  body {--studio-top:5px; --studio-right:8px}
+  /* Верхняя полоса для управления над заголовком. */
+  #equipment.panel10[open], #guide[open] {max-height:calc(100dvh - 106px)}
+  #guide[open] section {max-height:calc(100dvh - 154px)}
+}
+@media (aspect-ratio > 6/5) and (max-height:600px) {
+  body {
+    --studio-height:clamp(32px,calc(59px * var(--scale)),42px);
+    --studio-top:max(env(safe-area-inset-top),calc(29.5px * var(--scale) - 21px),0px);
+    --studio-icon:clamp(16px,calc(28px * var(--scale)),23px);
   }
-  .profile-page > .hero-art.live-art {
-    height: calc(100vh / var(--scale) + 4px);
-    top: calc(50% - 50vh / var(--scale) - 2px);
+  body > :is(#sound,#rotate-view),
+  :is(#equipment.panel10,#guide)[open] > #rotate-view {
+    padding:0;
+    height:var(--studio-height);
   }
+  :is(#sound,#rotate-view) svg {
+    width:var(--studio-icon);
+    height:auto;
+    aspect-ratio:1;
+  }
+  #guide[open] section {max-height:calc(100dvh - 115px)}
 }

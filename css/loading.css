@@ -27,7 +27,7 @@
 @media(max-height:330px){.sigil{font-size:8px}.atlas{margin-top:0}}
 #loading[hidden]{display:none}
 #sound{z-index:1200}
-body:has(#loading:not([hidden])) #sound,dialog[open] #sound{
+dialog[open] #sound{
  position:fixed;top:max(10px,env(safe-area-inset-top));right:14px;
  margin:0;padding:0;width:42px;height:42px;display:grid;place-items:center;
  color:#fff;background:transparent;box-shadow:none;border:0;

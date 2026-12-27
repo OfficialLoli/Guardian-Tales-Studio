@@ -9,7 +9,7 @@ if (window === window.top || window.name !== "studio-display") {
   function fit() {
     const turn = lore ? innerWidth < innerHeight : manual;
     frame.classList.toggle("turned", turn);
-    frame.contentDocument?.documentElement.toggleAttribute("data-lore-lock",lore);
+    frame.contentDocument?.documentElement?.toggleAttribute("data-lore-lock",lore);
     frame.width = turn ? innerHeight : innerWidth;
     frame.height = turn ? innerWidth : innerHeight;
   }
