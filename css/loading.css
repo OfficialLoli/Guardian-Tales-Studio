@@ -30,6 +30,6 @@
 body:has(#loading:not([hidden])) #sound,dialog[open] #sound{
  position:fixed;top:max(10px,env(safe-area-inset-top));right:14px;
  margin:0;padding:0;width:42px;height:42px;display:grid;place-items:center;
- color:#fff;background:#233b69d9;box-shadow:0 0 0 1px #adcfff70;border-radius:50%;
+ color:#fff;background:transparent;box-shadow:none;border:0;
 }
 dialog[open] #sound{right:auto;left:12px;top:auto;bottom:max(10px,env(safe-area-inset-bottom))}

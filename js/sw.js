@@ -49,7 +49,15 @@ async function versions(navigation) {
 }
 
 // Audio players often request a byte range even for a short voice line.
-async function audioRange(response, start, end) {
+async function mediaRange(response, start, end) {
+  // Start playback while the full file is being saved in the background.
+  const length = Number(response.headers.get("Content-Length"));
+  if (start === 0 && !end && length > 0 && !response.headers.has("Content-Encoding")) {
+    const headers = new Headers(response.headers);
+    headers.set("Content-Range", "bytes 0-" + (length-1) + "/" + length);
+    headers.set("Accept-Ranges", "bytes");
+    return new Response(response.body, {status:206, headers});
+  }
   const blob = await response.blob();
   const last = end ? Math.min(Number(end), blob.size - 1) : blob.size - 1;
   if (start > last) return new Response(null, {status:416, headers:{"Content-Range":"bytes */"+blob.size}});
@@ -80,7 +88,7 @@ async function serve(event, path) {
     })().catch(() => {}));
   }
   if (req.method === "HEAD") return new Response(null, {headers:response.headers});
-  return range ? audioRange(response, Number(range[1]), range[2]) : response;
+  return range ? mediaRange(response, Number(range[1]), range[2]) : response;
 }
 
 // Only pictures actually requested by the news and comic viewers. Revalidate
@@ -122,7 +130,8 @@ self.addEventListener("fetch", event => {
     return;
   }
   const range = req.headers.get("Range");
-  if (range && (req.destination !== "audio" || !/^bytes=\d+-\d*$/i.test(range))) return;
+  const movie = url.pathname.startsWith(new URL("lore/video/",root).pathname);
+  if (range && ((!movie && req.destination !== "audio") || !/^bytes=\d+-\d*$/i.test(range))) return;
   const relative = url.pathname.slice(new URL(root).pathname.length);
   const path = relative.split("/").map(part => encodeURIComponent(decodeURIComponent(part))
     .replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase())).join("/") || "index.html";

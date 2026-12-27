@@ -56,12 +56,21 @@
   rotate.id="rotate-view";
   rotate.title="Повернуть экран";
   rotate.setAttribute("aria-label",rotate.title);
-  rotate.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2" transform="rotate(-40 12 12)"/><path d="M3 8V3h5M21 16v5h-5"/></svg>';
+  rotate.type="button";
+  rotate.innerHTML=`<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter">
+    <g transform="rotate(45 16 16)">
+      <path d="M11 6h10l1 1v18l-1 1H11l-1-1V7Z"/>
+      <path d="M14 22.5h4" stroke-width="2"/>
+    </g>
+    <path d="M3 15V9l4-4h5M9 1.8 12.2 5 9 8.2"/>
+    <path d="M29 17v6l-4 4h-5m3 3.2L19.8 27l3.2-3.2"/>
+  </svg>`;
   rotate.onclick=()=>parent.studioOrientation?.rotate();
   const align=()=>{
     if(!toggle.offsetWidth)return;
     const r=toggle.getBoundingClientRect();
-    rotate.style.top=r.top+"px";
+    rotate.style.top=(r.top+(r.height-rotate.offsetHeight)/2)+"px";
     rotate.style.left=(r.left>innerWidth/2?r.left-rotate.offsetWidth-16:r.right+16)+"px";
   };
   toggle.after(rotate);

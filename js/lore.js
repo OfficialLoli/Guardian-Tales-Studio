@@ -118,14 +118,23 @@ function createLore({app, header, esc, render}) {
   return {
     view,
     async load(progress) {
-      const sprites=new Set();
+      if(book)return;
+      // Pages publishes the JSON together. Local editing still reads individual files.
+      let documents;
+      if(document.querySelector("script[data-cache]")){
+        try{
+          const res=await fetch(path("book-index.json"));
+          if(res.ok)documents=await res.json();
+        }catch{ /* Старые сборки могут содержать только исходные файлы. */ }
+      }
       async function read(file){
+        if(documents && Object.hasOwn(documents,file))
+          return expand(structuredClone(documents[file]));
         const res=await fetch(path(file));
         if(!res.ok)throw Error(file+" ("+res.status+")");
         return expand(await res.json());
       }
       async function expand(value){
-        if(typeof value==="string" && /\.(webp|png|jpg|svg)$/i.test(value))sprites.add(value);
         if(!value || typeof value!=="object")return value;
         if(value.file)return read(value.file);
         await Promise.all(Object.keys(value).map(async key=>{
@@ -136,20 +145,9 @@ function createLore({app, header, esc, render}) {
         }));
         return value;
       }
-      const next=await read("book.json");
-      const queue=[...sprites];
-      let done=0;
-      progress(0,queue.length);
-      async function preload(){
-        while(queue.length){
-          const img=new Image();
-          img.src=path(queue.pop());
-          try{await img.decode()}catch{console.warn("Лор",img.src)}
-          progress(++done,sprites.size);
-        }
-      }
-      await Promise.all(Array.from({length:4},preload));
-      book=next;
+      // Only the active view creates images. Do not decode all worlds on entry.
+      book=await read("book.json");
+      progress(1,1);
     },
     reset() {
       page = listTop = 0;

@@ -104,6 +104,14 @@ def digest(path):
             h.update(chunk)
     return h.hexdigest()
 
+# One versioned read for the book, its chapters and maps. Keep source JSON editable.
+lore = out / "lore"
+if (lore / "book.json").is_file():
+    bundle = lore / "book-index.json"
+    documents = {file.relative_to(lore).as_posix(): json.loads(file.read_text(encoding="utf-8-sig"))
+                 for file in sorted(lore.rglob("*.json")) if file != bundle}
+    bundle.write_text(json.dumps(documents, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
 versions = {}
 for path in sorted(out.rglob("*")):
     if not path.is_file():
@@ -111,7 +119,10 @@ for path in sorted(out.rglob("*")):
     name = path.relative_to(out).as_posix()
     if name in {"sw.js", "cache-manifest.json", "cache-version.json"}:
         continue
-    if path.suffix.lower() in {".mp4", ".webm", ".mov", ".zip", ".rar", ".7z"} or path.stat().st_size > 32*1024*1024:
+    suffix = path.suffix.lower()
+    if suffix in {".mp4", ".webm", ".mov"} and not name.startswith("lore/video/"):
+        continue
+    if suffix in {".zip", ".rar", ".7z"} or path.stat().st_size > 32*1024*1024:
         continue
     versions[quote(name, safe="/-._~")] = digest(path)
 
