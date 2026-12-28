@@ -1,0 +1,5 @@
+{
+  "skeleton": "bridge_driver_myth_side.skel.bytes",
+  "texture": "bridge_driver_myth.png",
+  "atlas": "bridge_driver_myth.atlas.txt"
+}

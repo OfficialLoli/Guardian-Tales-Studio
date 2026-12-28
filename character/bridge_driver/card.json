@@ -1,0 +1,10 @@
+{
+  "name": "Ви (src)",
+  "element": "Тьма",
+  "role": "Воин",
+  "stars": 3,
+  "myth": true,
+  "progress": 100,
+  "ascension": false,
+  "teamBuffs": ["Нормальный урон АТК", "Урон навыка"]
+}

@@ -1,0 +1,15 @@
+{
+  "limited_item": false,
+  "name": "Ви из детского сада",
+  "category": "hero_skin",
+  "owned": true,
+  "icon": "icon.png",
+  "book": true,
+  "sprite": "bridge_driver_kindergartener",
+  "model": "./chibi/bridge_driver_kindergartener.json",
+  "loop": "idle_side",
+  "wearers": [
+    "bridge_driver"
+  ],
+  "needsName": true
+}

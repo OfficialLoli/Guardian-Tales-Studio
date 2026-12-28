@@ -1,0 +1,5 @@
+{
+  "skeleton": "illust_bridge_driver_myth.skel.bytes",
+  "texture": "illust_bridge_driver_myth.rgba4444.png",
+  "atlas": "illust_bridge_driver_myth.atlas.txt"
+}
