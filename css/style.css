@@ -1851,7 +1851,7 @@ button:active {
 }
 
 /* Скрываем только управление, воспроизведение музыки не меняем. */
-body:has(#equipment.large8[open]) :is(#sound, #rotate-view) {
+body:has(#light[open], #equipment.large8[open]) :is(#sound, #rotate-view) {
   display:none !important;
 }
 

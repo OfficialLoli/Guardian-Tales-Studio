@@ -67,7 +67,6 @@ html[data-lore-lock] #rotate-view {display:none}
 .lr-cards:has(.lr-card:nth-child(7)){grid-template-rows:repeat(3,minmax(170px,1fr));overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ccdcff #162541}
 .lr-stories .lr-tabs:has(button:only-child){grid-template:1fr / 1fr}
 .lr-row small{display:block;color:#ffecbe;font-size:14px;margin-bottom:3px}
-#app.landscape[data-page=lore]:has(.lr-video){inset:0;transform:none;width:100vw;height:100dvh}
 .lr-video {inset:0;touch-action:none;user-select:none}
 .lr-video video {pointer-events:none;object-fit:cover}
 dialog.hf[open]{margin:46px auto auto;height:calc(100dvh - 55px);max-height:89dvh}
@@ -257,9 +256,3 @@ dialog.hf #sound{top:2px;right:10px}
 .lr-book {max-width:980px;margin-inline:auto}
 .lr-card img[src$="/expedition.webp"] {object-position:50% 36%}
 .lr-card img[src$="/orbit.webp"] {object-position:50% 9%}
-
-/* Звук остаётся на месте и во время просмотра видео. */
-#app[data-page=lore]:has(.lr-video) .top {
-  top:var(--studio-top);
-  height:var(--studio-height);
-}

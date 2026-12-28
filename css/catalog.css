@@ -264,12 +264,15 @@ select {
 .category8 .on {
   background: linear-gradient(90deg, #53b5ff88, #209fee);
 }
-.item-grid {
+.item-grid,
+.set-list section {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: 5px;
   padding: 9px;
   align-content: start;
+}
+.item-grid {
   background: #a4b8d652;
   flex: 1;
 }
@@ -333,7 +336,7 @@ select {
   font-size: 11px;
 }
 .set-list {
-  padding: 8px;
+  padding: 8px 0;
   flex: 1;
 }
 .set-list article {
@@ -355,20 +358,12 @@ select {
   float: right;
 }
 .set-list section {
-  display: flex;
-  gap: 6px;
-  padding: 9px;
   align-items: center;
-  flex-wrap: wrap;
-}
-.set-list button {
-  width: 74px;
 }
 .set-list strong {
-  margin-left: auto;
+  grid-column: -3 / -1;
   text-align: center;
-  padding: 16px;
-  width: 165px;
+  padding: 1.25em 0;
   color: #e3eaf4aa;
   background: #26355645;
   border-radius: 4px;
@@ -682,7 +677,8 @@ select {
     padding: 8px;
     gap: 8px;
   }
-  .item-grid {
+  .item-grid,
+  .set-list section {
     grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
     padding: 5px;
   }
@@ -719,11 +715,7 @@ select {
     display: none;
   }
   .set-list strong {
-    width: auto;
-    padding: 8px;
-  }
-  .set-list button {
-    width: 52px;
+    padding: 6px 0;
   }
   .set-list h4 {
     display: grid;
@@ -924,11 +916,8 @@ select {
 #equipment.large8 .model8.equipped canvas{top:36%;left:23%}
 #equipment.large8 .model8.equipped:not(:has(canvas.ready)) .held{visibility:hidden}
 .set-list article{content-visibility:auto;contain-intrinsic-size:auto 128px}
-.set-list section .item-btn{width:min(10.3%,100px)}
-.set-list section strong{width:23%;padding:1.25em 0}
 .set-list h4{display:flex;justify-content:space-between;gap:.6em}
 .set-list h4 b{white-space:nowrap}
-@media(max-width:750px){.set-list section .item-btn{width:15%}.set-list section strong{width:auto;padding:6px}.set-list h4{flex-wrap:wrap}}
 
 .voice-tabs{display:flex;flex:none;gap:4px;padding:4px 5px;background:#182237}
 .voice-tabs button{flex:1;color:#9bd7fd;padding:6px 2px;background:#283855;font-size:clamp(12px,1.8vh,17px);border-radius:3px}
