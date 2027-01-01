@@ -528,10 +528,15 @@ projectFiles.ready.then(() => {
           <div class="bonuses">${row.bonuses.map((x) => `<p>${highlight(x)}</p>`).join("")}</div></div></div>
           <div class="skill-row">${skills.map((entry,index)=>entry&&entry.visible!==false?button(skillIcon(index,entry),"skill:"+index,"hex"+(entry.locked&&index!==3?" unavailable":"")+(index===3?(entry.icon==="groggy"?" groggy":" paired"):"")+(i===index?" selected":""),skillAttrs(entry,index)):"").join("")}
           <p>Совместимое снаряжение: ${esc(a.snapshot.equipment)}</p>
-          ${skill ? `<article class="skill-tip"><small>${esc(a.skillTypes?.[i])}</small><h3>${locked ? "???" : esc(skill.name)}${button("×", "skill:" + state.skill, "", 'aria-label="Закрыть"')}</h3><p class="${locked ? "blocked" : ""}">${esc(locked?(skill.lockReason||"Навык недоступен"):description||"")}</p>${i===3&&!locked&&chain(skill).text?`<div class="statuses">${esc(chain(skill).text)}</div>`:""}${i===0&&leader&&!locked&&variants(skill).length>1 ? button(esc(leader) + ' <img src="media/ui/ic_item_change_00.png" alt="Сменить режим">', "leader", "tip-mode") : i === 3 && !locked ? button("?", "chain-help", "tip-mode info8", 'aria-label="Помощь"') : ""}</article>` : ""}</div>`;
+          ${skill ? `<article class="skill-tip"><small>${esc(a.skillTypes?.[i])}</small><h3><span>${locked ? "???" : esc(skill.name)}</span>${i === 3 && !locked ? button("?", "chain-help", "tip-mode info8", 'aria-label="Помощь"') : ""}${button("×", "skill:" + state.skill, "", 'aria-label="Закрыть"')}</h3><p class="${locked ? "blocked" : ""}">${esc(locked?(skill.lockReason||"Навык недоступен"):description||"")}</p>${i===3&&!locked&&chain(skill).text?`<div class="statuses">${esc(chain(skill).text)}</div>`:""}${i===0&&leader&&!locked&&variants(skill).length>1 ? button(esc(leader) + ' <img src="media/ui/ic_item_change_00.png" alt="Сменить режим">', "leader", "tip-mode") : ""}</article>` : ""}</div>`;
+  }
+  function progressReward(reward) {
+    if (/^\d+$/.test(reward)) return ui("gem") + "<b>" + esc(reward) + "</b>";
+    const bonus = /^(.*(?:HP|ЗАЩ|АТК|ATK))\s+([+−-]?[\d.,]+%?)$/iu.exec(reward);
+    return bonus ? `<span>${esc(bonus[1])}</span><span>${esc(bonus[2])}</span>` : esc(reward);
   }
   function progressTab(h) {
-    return `<div class="progress-content scroll">${(h.progress.entries || []).map((e) => `<article><h3>${esc(e.title)}</h3><div class="progress-row"><section><div>Прогресс <b>${percentage(e)}%</b><b>${esc(e.count)}</b></div>${bar(percentage(e))}</section><span class="reward">${/^\d+$/.test(e.reward) ? ui("gem") + "<b>" + esc(e.reward) + "</b>" : esc(e.reward)}</span>${button(percentage(e) === 100 ? "Завершено" : "В процессе", "none", "disabled")}</div></article>`).join("")}</div>`;
+    return `<div class="progress-content scroll">${(h.progress.entries || []).map((e) => `<article><h3>${esc(e.title)}</h3><div class="progress-row"><section><div>Прогресс <b>${percentage(e)}%</b><b>${esc(e.count)}</b></div>${bar(percentage(e))}</section><span class="reward">${progressReward(e.reward)}</span>${button(percentage(e) === 100 ? "Завершено" : "В процессе", "none", "disabled")}</div></article>`).join("")}</div>`;
   }
   function profile() {
     const h = hero(),
@@ -585,6 +590,7 @@ projectFiles.ready.then(() => {
       .querySelector(".gallery-shell")
       .classList.toggle("gallery-full", state.galleryMode === "full");
     app.querySelector(".gallery-actions").innerHTML = galleryActions();
+    window.GTStage?.fit();
     subtitle.hidden = state.phrase === null;
     subtitle.textContent =
       state.phrase === null

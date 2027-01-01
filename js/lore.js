@@ -49,7 +49,7 @@ function createLore({app, header, esc, render}) {
   }
   function stories() {
     const rows = entries(), entry = rows[selected];
-    return header(card.title) + `<section class="lr-stage lr-stories ${card.layout==="list"?"lr-plain":""}">
+    return header(card.title) + `<section data-story="${esc(card.id || "")}" class="lr-stage lr-stories ${card.layout==="list"?"lr-plain":""}">
       ${card.layout==="list"?"":image(entry?.cover || card.cover,"lr-cover")}
       <div class="lr-panel">
         ${tabs(card.groups, group, "group")}

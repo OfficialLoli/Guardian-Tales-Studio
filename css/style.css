@@ -757,10 +757,14 @@ b {
   font-size: 14px;
 }
 .stats > div:first-child > div {
-  display: flex;
-  justify-content: space-between;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) max-content;
+  align-items:center;
+  column-gap:6px;
+  overflow-wrap:anywhere;
   line-height: 23px;
 }
+.stats > div:first-child b, .progress-row .reward {white-space:nowrap;flex-shrink:0}
 .stats span {
   color: #a1bbdc;
 }
@@ -1091,6 +1095,8 @@ b {
   background-size: 100% 100%;
 }
 .gallery-art {
+  overflow:visible;
+  min-width:0;
   background: transparent;
 }
 .gallery-actions button {
@@ -1133,7 +1139,7 @@ b {
     padding: 12px 0 0;
   }
   .gallery-shell.gallery-full {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0,1fr);
   }
   .gallery-full .gallery-actions {
     position: absolute;
@@ -1243,11 +1249,8 @@ b {
   color: #29230c;
 }
 @media (max-aspect-ratio: 1/1) {
-  .gallery-page .gallery-art {
-    container-type: size;
-  }
   .gallery-page .live-gallery {
-    max-height: 154cqw;
+    max-height: 154vw;
     align-self: center;
   }
   .gallery-shell.gallery-full .gallery-actions button:not(:last-child) {
@@ -1949,4 +1952,21 @@ body {
     aspect-ratio:1;
   }
   #guide[open] section {max-height:calc(100dvh - 115px)}
+}
+
+/* Фон сохраняет размер кадра. Только холст Spine занимает окно галереи. */
+.gallery-art .live-gallery canvas {
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100dvh;
+}
+.gallery-panel, .gallery-actions {z-index:2}
+@media (max-aspect-ratio:6/5) {
+  .hero-art.live-art {mask-image:none}
+  .hero-art.live-art canvas {
+    mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
+    top:-45px;
+    height:calc(100% + 45px);
+  }
 }

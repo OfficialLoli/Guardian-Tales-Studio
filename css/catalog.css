@@ -124,12 +124,17 @@ select {
 .skill-tip .blocked {
   color: #ff788b;
 }
-.info8 {
-  position: absolute;
-  right: 10px;
-  top: 9px;
-  padding: 2px 8px;
+.skill-tip h3 {gap:6px;align-items:center}
+.skill-tip h3 span {flex:1;min-width:0;overflow-wrap:anywhere}
+.skill-tip h3 button {
+  flex:0 0 28px;
+  height:28px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  line-height:1;
 }
+.skill-tip h3 .info8 {font-size:17px;border-radius:4px}
 .statuses {
   margin-top: auto;
   padding: 10px;
@@ -959,7 +964,20 @@ select {
 .summary10 h2{margin-top:.35em}
 .display10,.stage10{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:0}
 .display10 img{width:33%;height:24%;object-fit:contain;object-position:center bottom;image-rendering:pixelated}
-#equipment:has(.summary10 .tile.game_icon) .display10 > img:first-child{width:66%;height:48%}
+/* Скругляем только рисунок иконки. Рамка слота, метки и подставка остаются прежними. */
+.tile.game_icon > .sprite,
+#equipment.pair10:has(.summary10 .tile.game_icon) .display10 > img:first-child {
+  border-radius:20%;
+  aspect-ratio:1;
+  height:auto;
+}
+#equipment.pair10:has(.summary10 .tile.game_icon) .display10 {
+  container-type:size;
+}
+#equipment.pair10:has(.summary10 .tile.game_icon) .display10 > img:first-child {
+  width:min(66cqw,48cqh);
+  flex:none;
+}
 .display10 img+img{width:40%;height:auto;margin-top:-3%}
 #equipment.gem10{width:min(90vw,65vh)}
 #equipment.cost10{height:71vh;width:min(94vw,108vh)}
@@ -1199,7 +1217,6 @@ select {
     flex-basis:calc(60% - 2.55em);
   }
   #equipment.pair10:has(.summary10 .tile.game_icon) .display10 > img:first-child {
-    width:min(80cqh, 96cqw);
-    height:69cqh;
+    width:min(69cqh,96cqw);
   }
 }

@@ -1577,9 +1577,7 @@
           "y": 0.2
         },
         "galleryCamera": {
-          "height": 3980,
-          "x": 0.49,
-          "y": 0.17
+          "auto": true
         }
       }
     },
@@ -1601,9 +1599,7 @@
           "y": 0.2
         },
         "galleryCamera": {
-          "height": 3980,
-          "x": 0.49,
-          "y": 0.17
+          "auto": true
         }
       }
     }

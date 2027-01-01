@@ -118,7 +118,8 @@ window.GTStage = (() => {
   }
   function fit() {
     if (!view || !portrait) return;
-    const box = view.getBoundingClientRect();
+    const frame = view.getBoundingClientRect();
+    const box = artRenderer.view.getBoundingClientRect();
     const ratio = Math.min(
       devicePixelRatio * 2,
       2200 / Math.max(1, box.height, box.width),
@@ -134,10 +135,14 @@ window.GTStage = (() => {
     // Дополнительная высота холста расширяет обзор вокруг исходного кадра.
     const wideProfile = !gallery && view.classList.contains("hero-art") &&
       matchMedia("(aspect-ratio > 6/5)").matches;
-    const frameHeight = wideProfile ? w * 590 / 570 : h;
-    const scale = gallery ? h / cam.height : (frameHeight / 590) * cam.scale;
+    // Масштаб и точка привязки относятся к фону даже при расширенном холсте.
+    const frameHeight = wideProfile ? w * 590 / 570 : frame.height * ratio;
+    const scale = gallery ? frameHeight / cam.height : (frameHeight / 590) * cam.scale;
     portrait.rig.scale.set(scale, -scale);
-    portrait.rig.position.set(w * cam.x, (h - frameHeight) / 2 + frameHeight * cam.y);
+    portrait.rig.position.set(
+      (frame.left - box.left + frame.width * cam.x) * ratio,
+      (frame.top - box.top) * ratio + (wideProfile ? (h - frameHeight) / 2 : 0) + frameHeight * cam.y,
+    );
   }
   const observer = new ResizeObserver(fit);
 
@@ -221,6 +226,7 @@ window.GTStage = (() => {
           portrait = { config, rig };
           fit();
           observer.observe(view);
+          observer.observe(artRenderer.view);
         })(),
       );
     for (const canvas of root.querySelectorAll("canvas[data-skin]")) {
