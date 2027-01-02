@@ -567,8 +567,11 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
     current = it;
     dialog.dataset.file=it.path+"item.json";
     fromHero = !!profile;
-    position = tab ?? (fromHero && it.id==="cwp_claude" ? Math.max(0,it.levels?.findIndex(l=>l.level===115)??0) : 0);
     if(categories.find(x=>x.id===it.category)?.view!=="weapon")return special10(it);
+    const targetLevel = fromHero ? (Number(it.rank) === 6 ? 135 : 115) : 1;
+    const levels = it.levels || [];
+    const start = levels.findIndex(row => !row.split && Number(row.level) === targetLevel);
+    position = tab ?? (start >= 0 ? start : Math.max(0, levels.findIndex(row => !row.split && Number(row.level) === 1)));
     dialog.className="large8";
     dialog.setAttribute("aria-label",it.name);
     dialog.innerHTML =
@@ -581,8 +584,10 @@ window.createLibrary = ({ header, esc, button, app, loadHero, openHero }) => {
       if(!profile&&it.hero)profile=(await loadHero(it.hero))?.profile;
       if(!profile||token!==revision||!dialog.open)return;
       const pose={...it.pose,...it.pose.byHero?.[heroId||it.hero]};
-      const stage=skin??pose.previewSkin??5;
+      // При эволюции сохраняем этап из способностей. В каталоге скин задаёт предмет.
+      const stage=(fromHero ? skin : null) ?? it.previewSkin ?? pose.previewSkin ?? 5;
       const settings={...pose,...pose.bySkin?.[stage],camera:heroFrame40.equipment,normalize:false};
+      settings.weaponCategory=it.category;
       settings.gauntletPair=it.category==="gauntlet" && settings.mounts?.length===2;
       await GTStage.preview(box,profile,stage,settings);
     }else if(it.attachment){

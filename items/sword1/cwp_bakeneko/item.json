@@ -61,7 +61,7 @@
   "subRange": "Предоставляет 0 - 1 способностей",
   "status": "down",
   "pose": {
-    "previewSkin": 6,
+    "previewSkin": 5,
     "loop": "idle_side",
     "mounts": []
   }

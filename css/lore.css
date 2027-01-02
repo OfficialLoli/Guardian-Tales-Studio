@@ -271,3 +271,18 @@ dialog.hf #sound{top:2px;right:10px}
   grid-column:2;
   background:#141721db;
 }
+
+.lr-comic {container-type:size}
+/* Общее правило .lr-video video заполняет экран как в заставке. */
+.lr-comic .lr-comic-subtitle {
+  position:absolute;bottom:2.6%;left:3%;right:3%;text-align:center;
+  white-space:pre-line;pointer-events:none;color:white;
+  font-size:min(2.42cqw,4.35cqh);font-weight:700;line-height:1.2;
+  -webkit-text-stroke:.09em #17171b;paint-order:stroke fill;
+}
+.lr-comic .lr-retry {
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:.46em .8em;
+  color:#fff;background:#10162099;border:1px solid #ffffff80;
+  border-radius:.3em;font-size:min(1.7cqw,3.3cqh);font-weight:700;
+}
+.lr-comic .lr-retry[hidden] {display:none}

@@ -262,6 +262,91 @@ window.GTStage = (() => {
   }
   // Своя поза для примерки. Основная анимация в профиле остаётся на месте.
   // Оружие занимает место слота в текущем порядке отрисовки Spine.
+  // Desired visible long side in units of chibi height, not screen pixels.
+  const weaponRatios = {
+    sword1:1.12, sword2:1.55, rifle:1.32, bow:1.15, basket:.72,
+    staff:1.48, gauntlet:.55, claw:.74, shield:.88
+  };
+  const measuredHeights = new WeakMap();
+  function previewHeight(rig) {
+    if(measuredHeights.has(rig))return measuredHeights.get(rig);
+    // Render once at a fixed resolution, excluding the external weapon.
+    const size=280, unit=2;
+    const sample=document.createElement("canvas");
+    sample.width=sample.height=size;
+    const context=sample.getContext("2d");
+    const {x,y}=rig.position, sx=rig.scale.x, sy=rig.scale.y;
+    try{
+      spriteRenderer.resize(size,size);
+      rig.scale.set(unit,-unit);
+      rig.position.set(size/2,size*.75);
+      spriteRenderer.render(rig);
+      context.drawImage(spriteRenderer.view,0,0);
+      const pixels=context.getImageData(0,0,size,size).data;
+      const rows=new Uint16Array(size);
+      let total=0;
+      for(let i=3;i<pixels.length;i+=4){
+        if(pixels[i]>=64){rows[Math.floor(i/(size*4))]++;total++}
+      }
+      if(!total)return 36;
+      // Trim sparse effects above the head and below the feet.
+      let first=0,last=size-1,trim=total*.01;
+      while(trim>=rows[first])trim-=rows[first++];
+      trim=total*.01;
+      while(trim>=rows[last])trim-=rows[last--];
+      const height=Math.max(16,Math.min(76,(last-first+1)/unit));
+      measuredHeights.set(rig,height);
+      return height;
+    }finally{
+      rig.scale.set(sx,sy);
+      rig.position.set(x,y);
+    }
+  }
+
+  function weaponMounts(rig,held,settings,mounts){
+    const kind=settings.weaponCategory;
+    if(!kind || !held || !mounts.length)return mounts;
+    if(settings.scale!=null && settings.mounts)
+      mounts=mounts.map(m=>({...m,scale:m.scale??settings.scale}));
+    const automatic=m=>settings.auto!==false &&
+      (m.auto??settings.auto??(m.scale==null));
+    if(!mounts.some(automatic))return mounts;
+    const w=held.naturalWidth,h=held.naturalHeight;
+    if(!w||!h)return mounts;
+    const longSide=Math.max(w,h);
+    // Transparent padding must not shrink the visible weapon.
+    const sample=document.createElement("canvas");
+    const ratio=Math.min(1,256/longSide);
+    const sw=sample.width=Math.max(1,Math.round(w*ratio));
+    const sh=sample.height=Math.max(1,Math.round(h*ratio));
+    const ctx=sample.getContext("2d");
+    ctx.drawImage(held,0,0,sw,sh);
+    const pixels=ctx.getImageData(0,0,sw,sh).data;
+    let left=sw,right=-1,top=sh,bottom=-1;
+    for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+      if(pixels[(y*sw+x)*4+3]<32)continue;
+      left=Math.min(left,x);right=Math.max(right,x);
+      top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+    if(right<left)return mounts;
+    const width=(right-left+1)*w/sw, height=(bottom-top+1)*h/sh;
+    const desired=previewHeight(rig)*(weaponRatios[kind]??1);
+    const factor=desired/Math.max(width,height);
+    return mounts.map(m=>{
+      if(!automatic(m))return m;
+      // Grip uses local PNG pixels. Other mounts use fractions of 64 Spine units.
+      let scale=factor*(settings.gauntletPair?w:longSide)/64;
+      if(m.grip){
+        const slot=rig.skeleton.findSlot(m.slot||m.bone);
+        const bone=rig.skeleton.findBone(m.bone||m.slot)||slot?.bone;
+        const mat=bone?.matrix;
+        const stretch=mat?Math.max(Math.hypot(mat.a,mat.b),Math.hypot(mat.c,mat.d)):1;
+        scale=factor/(stretch>.05?stretch:1);
+      }
+      return {...m,scale};
+    });
+  }
+
   async function preview(box, profile, skin, settings) {
     const config=profile.chibi.variants?.[skin]||profile.chibi.base;
     const rig=await model(config,profile.chibi.skins[skin],settings.loop,"preview");
@@ -276,10 +361,15 @@ window.GTStage = (() => {
       helmet.src=settings.helmet;
       await helmet.decode();
     }
-    const mounts=settings.mounts||[settings];
+    let mounts=settings.mounts||[settings];
     const camera=settings.camera;
     let span=camera?.span||settings.span||92, frame12=null;
-    if(held)await held.decode();
+    if(held){
+      await held.decode();
+      if(!active())return;
+      try{mounts=weaponMounts(rig,held,settings,mounts)}
+      catch(error){console.warn("Автомасштаб оружия недоступен",error)}
+    }
     let prev=performance.now()-32;
     function update(now){
       if(!active())return;

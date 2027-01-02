@@ -4,7 +4,9 @@
     "label": "Эпизод 1",
     "title": "Встречайте пирата",
     "cover": "art/comics.webp",
-    "locked": true
+    "locked": false,
+    "video": "video/comics_episode1_sfxonly.h265.mp4",
+    "timeline": { "file": "comics/pirate/timeline.json" }
   },
   {
     "id": "comics-2",

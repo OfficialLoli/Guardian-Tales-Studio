@@ -49,7 +49,7 @@
     "cooldown": "8,2"
   },
   "pose": {
-    "previewSkin": 6,
+    "previewSkin": 5,
     "loop": "staff_idle_side",
     "slot": "[base]weapon1_side",
     "layer": "slot",

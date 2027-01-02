@@ -1,5 +1,6 @@
 function createLore({app, header, esc, render}) {
   let book, page = 0, card, movie, group = 0, selected = 0, mode = "normal";
+  let stopComic;
   let world, listTop = 0;
   const path = file => "lore/" + file;
   const image = (file, cls = "") => file
@@ -63,6 +64,12 @@ function createLore({app, header, esc, render}) {
   function view() {
     if (world) return header("Карта мира") +
       loreMapView(world.maps[mode],world,esc,book.modes[mode]);
+    if (movie?.timeline) return header("") + `<section class="lr-video lr-comic">
+      <video playsinline disablepictureinpicture disableremoteplayback
+        aria-label="${esc(movie.title)}"></video>
+      <div class="lr-comic-subtitle"></div>
+      <button type="button" class="lr-retry" hidden>Воспроизвести</button>
+    </section>`;
     if (movie) return header("") +
       `<section class="lr-video"><video disablepictureinpicture disableremoteplayback tabindex="-1" autoplay muted playsinline loop poster="${esc(path(movie.cover))}" src="${esc(path(movie.video))}"></video></section>`;
     if (!card) return contents();
@@ -150,11 +157,13 @@ function createLore({app, header, esc, render}) {
       progress(1,1);
     },
     reset() {
+      stopComic?.(); stopComic=null;
       page = listTop = 0;
       mode = "normal";
       card = movie = world = null;
     },
     music() {
+      if(movie?.timeline) return null; // Приостановить фоновую музыку
       const file=(movie || world || card || book.pages[page]).music;
       return file ? path(file) : "";
     },
@@ -162,9 +171,12 @@ function createLore({app, header, esc, render}) {
       if(world)attachLoreMap(app.querySelector(".lr-local"),world.maps[mode],world,book.modes[mode],esc);
       const list=app.querySelector(".lr-map .lr-list");
       if(list){list.scrollTop=listTop;floatKnight(app.querySelector(".lr-knight"))}
+      stopComic?.(); stopComic=null;
+      if(movie?.timeline) stopComic=playComic(app.querySelector(".lr-comic"),movie.timeline,path(movie.video));
       if(movie)app.querySelector(".lr-video").oncontextmenu=e=>e.preventDefault();
     },
     back() {
+      stopComic?.(); stopComic=null;
       if (world) world = null;
       else if (movie) movie = null;
       else if (card) {card = null; mode = "normal";}
@@ -201,4 +213,106 @@ function floatKnight(sprite) {
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+}
+
+// Звук уже встроен в MP4. Субтитры следуют за временем плеера.
+function playComic(panel, timeline, original) {
+  const video=panel.querySelector("video"), caption=panel.querySelector(".lr-comic-subtitle");
+  const sound=document.getElementById("sound"), retry=panel.querySelector(".lr-retry");
+  const controller=new AbortController(), {signal}=controller;
+  const hevc=original.endsWith(".h265.mp4");
+  const fallback=hevc ? original.replace(/\.h265\.mp4$/, ".h264.mp4") : null;
+  const supportsHEVC=hevc && (video.canPlayType('video/mp4; codecs="hvc1.1.6.L123.90"') ||
+    video.canPlayType('video/mp4; codecs="hvc1"'));
+  const sources=!hevc ? [original] : supportsHEVC ? [original,fallback] : [fallback,original];
+  let frame, index=0, generation=0, position=0, failed=false;
+  function syncSound() {
+    video.muted=sound.getAttribute("aria-pressed")!=="true";
+  }
+  video.volume=Number.isFinite(timeline.volume)?Math.max(0,Math.min(1,timeline.volume)):1;
+  sound.addEventListener("click",syncSound,{signal});
+
+  function updateCaption() {
+    const t=video.currentTime;
+    const line=timeline.subtitles?.find(c=>c.start<=t && t<c.end)?.text || "";
+    if(caption.textContent!==line)caption.textContent=line;
+  }
+  function tick() {
+    updateCaption();
+    frame=requestAnimationFrame(tick);
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+  }
+  function play() {
+    if(failed || signal.aborted || document.hidden)return;
+    const attempt=generation;
+    syncSound();
+    video.play().catch(error=>{
+      if(signal.aborted || attempt!==generation || error.name==="AbortError")return;
+      // A blocked autoplay needs a tap, not a codec change.
+      if(error.name==="NotAllowedError"){
+        retry.textContent="Воспроизвести";
+        retry.hidden=false;
+      } else if(!video.error) unavailable();
+    });
+  }
+  function loadSource() {
+    generation++;
+    retry.hidden=true;
+    video.src=sources[index];
+    play();
+  }
+  function unavailable() {
+    if(signal.aborted || failed)return;
+    stop();
+    position=Math.max(position,video.currentTime || 0);
+    if(index+1<sources.length) {
+      index++;
+      loadSource();
+      return;
+    }
+    failed=true;
+    generation++;
+    video.pause();
+    caption.textContent="";
+    retry.textContent=hevc ? "Не удалось открыть H.265 и H.264. Проверить ещё раз" :
+      "Видео недоступно. Повторить загрузку";
+    retry.hidden=false;
+  }
+  video.addEventListener("loadedmetadata",()=>{
+    if(position>0 && position<video.duration)video.currentTime=position;
+    position=0;
+  },{signal});
+  video.addEventListener("loadeddata",()=>{
+    // Some browsers decode only the AAC track of an unsupported MP4.
+    if(!video.videoWidth && video.readyState>=2)unavailable();
+  },{signal});
+  video.addEventListener("playing",()=>{
+    stop();
+    retry.hidden=true;
+    tick();
+  },{signal});
+  for(const name of ["pause","waiting"])video.addEventListener(name,stop,{signal});
+  for(const name of ["seeked","timeupdate"])video.addEventListener(name,updateCaption,{signal});
+  video.onended=()=>panel.parentElement?.querySelector('.top [data-action="back"]')?.click();
+  video.onerror=unavailable;
+  retry.onclick=()=>{
+    if(!failed)return play();
+    failed=false;
+    index=0;
+    loadSource();
+  };
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)video.pause();else play();
+  },{signal});
+  loadSource();
+  return ()=>{
+    controller.abort();
+    stop();
+    video.onended=video.onerror=retry.onclick=null;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  };
 }

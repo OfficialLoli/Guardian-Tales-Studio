@@ -23,7 +23,22 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - run: python3 .github/build_pages.py "$RUNNER_TEMP/site"
+      - name: Prepare FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/comic-cache
+          key: gt-comics-v1-${{ hashFiles('.github/comic_video.py', 'lore/lists/comics.json', 'lore/video/**/*.mp4') }}
+          restore-keys: |
+            gt-comics-v1-
+      - name: Build site and comic videos
+        env:
+          GT_COMIC_CACHE: ${{ runner.temp }}/comic-cache
+        run: python3 .github/build_pages.py "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/site

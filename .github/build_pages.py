@@ -112,6 +112,9 @@ if (lore / "book.json").is_file():
                  for file in sorted(lore.rglob("*.json")) if file != bundle}
     bundle.write_text(json.dumps(documents, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+from comic_video import build_comics
+build_comics(lore)
+
 versions = {}
 for path in sorted(out.rglob("*")):
     if not path.is_file():

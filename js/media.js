@@ -2,6 +2,7 @@
   const base = new Audio();
   let music = base;
   let section = "";
+  const inComic = () => section === null;
   window.sectionMusic = source => {
     if (section === source) return;
     section = source;
@@ -15,6 +16,8 @@
     music.loop = true;
     music.volume = .18;
     if (source) music.onerror = () => window.sectionMusic("");
+    if(inComic()) blocked=false;
+    sync();
     start();
   };
   music.loop = true;
@@ -26,11 +29,11 @@
   function sync(){
     const active=enabled&&!blocked;
     toggle.setAttribute("aria-pressed",String(active));
-    toggle.title=active?"Выключить музыку":"Включить музыку";
+    toggle.title=(active?"Выключить ":"Включить ")+(inComic()?"звук":"музыку");
     toggle.setAttribute("aria-label",toggle.title);
   }
   async function start(){
-    if(!music.src||!enabled||!music.paused)return;
+    if(inComic()||!music.src||!enabled||!music.paused)return;
     const current=music;
     try{await current.play();if(current===music)blocked=false}
     catch(err){if(current===music&&err.name!=="AbortError")blocked=true}

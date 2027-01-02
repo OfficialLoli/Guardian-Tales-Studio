@@ -39,19 +39,28 @@ projectFiles.ready.then(() => {
   function actor(h,v) {
     return v?.actors?.[selectedVoice] || h.actors?.[selectedVoice] || v?.voice || h.profile["voice-actor"];
   }
+  function voiceLanguage(h) {
+    return h.voices?.[selectedVoice] ? selectedVoice : "en";
+  }
+  function hasVoice(line, lang) {
+    return !!line?.waf && (!line.justJa || lang === "ja") && (!line.justENG || lang === "en");
+  }
   function voiceTabs(h) {
     const choices=Object.entries(h.voices || {});
     if(choices.length<2) return "";
     return '<nav class="voice-tabs" aria-label="Озвучка">'+choices.map(([code,label])=> {
-      const active=code===(h.voices[selectedVoice]?selectedVoice:"en");
+      const active=code===voiceLanguage(h);
       return button(esc(label),"voice:"+code,active?"on":"",`aria-pressed="${active}"`);
     }).join("")+'</nav>';
   }
   function speak() {
     voice.pause();
     const h=hero(), line=h[currentIllust().phrases]?.[state.phrase];
-    if(!line?.waf) return;
-    const lang=h.voices?.[selectedVoice]?selectedVoice:"en";
+    const lang=voiceLanguage(h);
+    if(!hasVoice(line,lang)) {
+      state.phrase=null;
+      return;
+    }
     const file=new URL(line.waf);
     if(lang!=="en") file.pathname=file.pathname.replace(/\/([^/]+)$/, "/"+lang+"/$1");
     voice.src=file.href;
@@ -390,7 +399,11 @@ projectFiles.ready.then(() => {
   }
   function abilityControls(h) {
     const a = h.ability;
-    if (!a?.stages?.length) return "";
+    if (!a?.stages?.length) {
+      if (!a?.weaponIcons?.some(Boolean)) return "";
+      const skin = ranks(h)[0]?.skin || 5;
+      return `<div class="ability-card"><div class="crest">${chibi(h.profile, skin, "large-chibi")}</div>${weaponPanel(a)}</div>`;
+    }
     const row = currentStage(a);
     const options = [
       ["Этап улучшения", stars(row.stars,rankCard(h),Number(row.stars)===5 && (row.ascended||row.skin==="asc5")), "stars"],
@@ -560,7 +573,7 @@ projectFiles.ready.then(() => {
     if (state.galleryMode === "choose")
       return `<h3>Иллюстрация</h3><div class="gallery-list">${h.illustrations.map((i) => button(`${img(i.image, "gallery-thumb")}<div><small>[${esc(i.label)}]</small><b>${esc(i.name)}</b></div>`, `variant:${i.id}`, `variant ${v.id === i.id ? "selected" : ""}`, i.ready ? "" : 'disabled title="Иллюстрация пока недоступна"')).join("")}</div>`;
     if (state.galleryMode === "phrases")
-      return `<h3>Список речи</h3>${voiceTabs(h)}<div class="gallery-list">${phrases.map((p, i) => button(`${ui("ic_voice_00")}<span>${esc(p.name)}</span>`, `phrase:${i}`, `phrase ${state.phrase === i ? "selected" : ""}`)).join("")}</div>`;
+      return `<h3>Список речи</h3>${voiceTabs(h)}<div class="gallery-list">${phrases.map((p, i) => !hasVoice(p, voiceLanguage(h)) ? "" : button(`${ui("ic_voice_00")}<span>${esc(p.name)}</span>`, `phrase:${i}`, `phrase ${state.phrase === i ? "selected" : ""}`)).join("")}</div>`;
     return "";
   }
   function galleryActions() {
@@ -746,7 +759,8 @@ projectFiles.ready.then(() => {
         const id =
           a.itemIds?.[weaponChoice.get(state.hero) ?? a.itemIds.length - 1];
         if (id) {
-          lib.inspect(id, hero().profile, currentStage(a).stars, state.hero);
+          const skin = a.stages?.length ? currentStage(a).stars : ranks(hero())[0]?.skin;
+          lib.inspect(id, hero().profile, skin, state.hero);
           return;
         }
         const dialog = document.getElementById("equipment");
@@ -825,6 +839,7 @@ projectFiles.ready.then(() => {
         selectedVoice=value;
         try { localStorage.setItem("galleryVoice",value); } catch {}
         if(state.phrase!==null) speak();
+        else voice.pause();
         updateGallery();
         return;
       case "phrase":
